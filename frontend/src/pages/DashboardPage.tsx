@@ -1,0 +1,31 @@
+import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
+import DashboardOverview from "@/components/dashboard/DashboardOverview";
+import DashboardApplication from "@/components/dashboard/DashboardApplication";
+import DashboardPortfolio from "@/components/dashboard/DashboardPortfolio";
+import DashboardEvents from "@/components/dashboard/DashboardEvents";
+import DashboardMessages from "@/components/dashboard/DashboardMessages";
+import DashboardSettings from "@/components/dashboard/DashboardSettings";
+
+const DashboardPage = () => {
+  const [collapsed, setCollapsed] = useState(false);
+
+  return (
+    <div className="flex min-h-[calc(100vh-4rem)]">
+      <DashboardSidebar collapsed={collapsed} setCollapsed={setCollapsed} />
+      <main className="flex-1 p-6 md:p-8 overflow-y-auto">
+        <Routes>
+          <Route index element={<DashboardOverview />} />
+          <Route path="application" element={<DashboardApplication />} />
+          <Route path="portfolio" element={<DashboardPortfolio />} />
+          <Route path="events" element={<DashboardEvents />} />
+          <Route path="messages" element={<DashboardMessages />} />
+          <Route path="settings" element={<DashboardSettings />} />
+        </Routes>
+      </main>
+    </div>
+  );
+};
+
+export default DashboardPage;

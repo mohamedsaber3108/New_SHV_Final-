@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Start Hub Ventures</title>
+  <style>
+    body { margin: 0; padding: 0; background: #0a0a0f; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .wrapper { max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    .card { background: #111118; border: 1px solid rgba(232,146,42,0.15); border-radius: 16px; padding: 48px 40px; }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; }
+    .logo-icon { width: 32px; height: 32px; }
+    .logo-text { font-size: 18px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px; }
+    h1 { color: #ffffff; font-size: 28px; font-weight: 800; margin: 0 0 12px; }
+    p { color: #8b9ab0; font-size: 15px; line-height: 1.7; margin: 0 0 20px; }
+    .highlight { color: #e8922a; font-weight: 600; }
+    .btn { display: inline-block; background: #e8922a; color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 10px; font-weight: 600; font-size: 15px; margin: 24px 0; }
+    .divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 32px 0; }
+    .footer { color: #4a5568; font-size: 12px; text-align: center; margin-top: 32px; }
+    .footer a { color: #e8922a; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L30 16L16 30L2 16L16 2Z" stroke="#e8922a" stroke-width="1.5"/>
+          <path d="M16 8L24 16L16 24L8 16L16 8Z" fill="#e8922a" opacity="0.4"/>
+        </svg>
+        <span class="logo-text">Start Hub Ventures</span>
+      </div>
+
+      <h1>Welcome to SHV, {{ first_name }} 👋</h1>
+      <p>
+        Your account has been created successfully. You're now part of the
+        <span class="highlight">Start Hub Ventures</span> ecosystem — a global network of
+        founders, investors, and partners building the next generation of startups.
+      </p>
+      <p>Here's what you can do next:</p>
+      <ul style="color:#8b9ab0; font-size:15px; line-height:2; padding-left:20px;">
+        <li>Submit your startup application at <span class="highlight">/apply</span></li>
+        <li>Explore upcoming events and programs</li>
+        <li>Access your personalized dashboard</li>
+      </ul>
+
+      <a href="{{ dashboard_url }}" class="btn">Go to Dashboard →</a>
+
+      <hr class="divider" />
+      <p style="font-size:13px; color:#4a5568;">
+        If you didn't create this account, you can safely ignore this email.
+      </p>
+    </div>
+    <div class="footer">
+      <p>© 2025 Start Hub Ventures · <a href="{{ frontend_url }}">starthubventures.com</a></p>
+    </div>
+  </div>
+</body>
+</html>

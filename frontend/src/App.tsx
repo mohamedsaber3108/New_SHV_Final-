@@ -1,0 +1,107 @@
+import { useState, useCallback, lazy, Suspense } from "react";
+import { HelmetProvider } from "react-helmet-async";
+import Layout from "@/components/Layout";
+import PageTransition from "@/components/PageTransition";
+import ProtectedRoute from "@/components/ProtectedRoute";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import ScrollProgressBar from "@/components/ScrollProgressBar";
+import CookieBanner from "@/components/CookieBanner";
+import OfflineIndicator from "@/components/OfflineIndicator";
+import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import LoadingScreen from "@/components/LoadingScreen";
+
+/* Code-split routes */
+const HomePage = lazy(() => import("./pages/HomePage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
+const EcosystemPage = lazy(() => import("./pages/EcosystemPage"));
+const ProgramsPage = lazy(() => import("./pages/ProgramsPage"));
+const InvestPage = lazy(() => import("./pages/InvestPage"));
+const InsightsPage = lazy(() => import("./pages/InsightsPage"));
+const EventsPage = lazy(() => import("./pages/EventsPage"));
+const ApplyPage = lazy(() => import("./pages/ApplyPage"));
+const LoginPage = lazy(() => import("./pages/LoginPage"));
+const SignupPage = lazy(() => import("./pages/SignupPage"));
+const DashboardPage = lazy(() => import("./pages/DashboardPage"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+const queryClient = new QueryClient();
+
+const LazyPage = ({ children }: { children: React.ReactNode }) => (
+  <Suspense fallback={<PageLoadingSkeleton />}>
+    <PageTransition>{children}</PageTransition>
+  </Suspense>
+);
+
+const AnimatedRoutes = () => {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<LazyPage><HomePage /></LazyPage>} />
+        <Route path="/about" element={<LazyPage><AboutPage /></LazyPage>} />
+        <Route path="/portfolio" element={<LazyPage><PortfolioPage /></LazyPage>} />
+        <Route path="/ecosystem" element={<LazyPage><EcosystemPage /></LazyPage>} />
+        <Route path="/programs" element={<LazyPage><ProgramsPage /></LazyPage>} />
+        <Route path="/invest" element={<LazyPage><InvestPage /></LazyPage>} />
+        <Route path="/insights" element={<LazyPage><InsightsPage /></LazyPage>} />
+        <Route path="/events" element={<LazyPage><EventsPage /></LazyPage>} />
+        <Route path="/apply" element={<LazyPage><ApplyPage /></LazyPage>} />
+        <Route path="/login" element={<LazyPage><LoginPage /></LazyPage>} />
+        <Route path="/signup" element={<LazyPage><SignupPage /></LazyPage>} />
+        <Route
+          path="/dashboard/*"
+          element={
+            <LazyPage>
+              <ProtectedRoute><DashboardPage /></ProtectedRoute>
+            </LazyPage>
+          }
+        />
+        <Route path="*" element={<LazyPage><NotFound /></LazyPage>} />
+      </Routes>
+    </AnimatePresence>
+  );
+};
+
+const App = () => {
+  const [loading, setLoading] = useState(true);
+  const handleLoadingComplete = useCallback(() => setLoading(false), []);
+
+  return (
+    <ErrorBoundary>
+      <HelmetProvider>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <AnimatePresence>
+              {loading && <LoadingScreen onComplete={handleLoadingComplete} />}
+            </AnimatePresence>
+            {!loading && (
+              <BrowserRouter>
+                <AuthProvider>
+                  <ScrollProgressBar />
+                  <OfflineIndicator />
+                  <Layout>
+                    <AnimatedRoutes />
+                  </Layout>
+                  <CookieBanner />
+                </AuthProvider>
+              </BrowserRouter>
+            )}
+          </TooltipProvider>
+        </QueryClientProvider>
+      </HelmetProvider>
+    </ErrorBoundary>
+  );
+};
+
+export default App;

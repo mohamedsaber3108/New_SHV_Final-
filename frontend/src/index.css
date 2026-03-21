@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ─── Dark Mode (default) ─── cinematic & rich ─── */
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 30 10% 95%;
+
+    --surface: 0 0% 8%;
+    --surface-high: 0 0% 13%;
+
+    --cyan: 27 87% 54%;
+    --cyan-foreground: 0 0% 4%;
+
+    --blue: 12 72% 48%;
+    --blue-foreground: 0 0% 95%;
+
+    --purple: 12 72% 48%;
+    --purple-foreground: 0 0% 95%;
+
+    --gold: 27 87% 54%;
+    --gold-foreground: 0 0% 4%;
+
+    --text-primary: 30 10% 95%;
+    --text-secondary: 30 5% 58%;
+    --text-muted: 30 5% 40%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 30 10% 95%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 30 10% 95%;
+
+    --primary: 27 87% 54%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 12 72% 48%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 13%;
+    --muted-foreground: 30 5% 58%;
+
+    --accent: 0 0% 13%;
+    --accent-foreground: 30 10% 95%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 96%;
+
+    --border: 30 20% 50% / 0.1;
+    --input: 0 0% 13%;
+    --ring: 27 87% 54%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 30 10% 95%;
+    --sidebar-primary: 27 87% 54%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 13%;
+    --sidebar-accent-foreground: 30 10% 95%;
+    --sidebar-border: 30 20% 50% / 0.1;
+    --sidebar-ring: 27 87% 54%;
+  }
+
+  /* ─── Light Mode ─── warm, elegant, refined ─── */
+  .light {
+    --background: 36 30% 98%;
+    --foreground: 25 15% 12%;
+
+    --surface: 36 20% 95%;
+    --surface-high: 36 15% 92%;
+
+    --cyan: 27 87% 46%;
+    --cyan-foreground: 0 0% 100%;
+
+    --blue: 12 72% 40%;
+    --blue-foreground: 0 0% 100%;
+
+    --purple: 12 72% 40%;
+    --purple-foreground: 0 0% 100%;
+
+    --gold: 27 87% 46%;
+    --gold-foreground: 0 0% 100%;
+
+    --text-primary: 25 15% 12%;
+    --text-secondary: 25 8% 42%;
+    --text-muted: 25 5% 58%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 15% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 15% 12%;
+
+    --primary: 27 87% 46%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 12 72% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 36 18% 94%;
+    --muted-foreground: 25 8% 42%;
+
+    --accent: 36 20% 95%;
+    --accent-foreground: 25 15% 12%;
+
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 10% 40% / 0.1;
+    --input: 36 18% 94%;
+    --ring: 27 87% 46%;
+
+    --sidebar-background: 36 25% 97%;
+    --sidebar-foreground: 25 15% 12%;
+    --sidebar-primary: 27 87% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 36 18% 94%;
+    --sidebar-accent-foreground: 25 15% 12%;
+    --sidebar-border: 25 10% 40% / 0.08;
+    --sidebar-ring: 27 87% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Dark mode body */
+  body {
+    @apply bg-background text-foreground font-body transition-colors duration-300;
+    background-color: #0A0A0A;
+  }
+
+  /* Light mode body — warm off-white */
+  .light body {
+    background-color: #FAF8F5 !important;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+
+  .light ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  /* Custom scrollbar — dark */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.2);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.4);
+  }
+
+  /* Scrollbar — light */
+  .light ::-webkit-scrollbar-track {
+    background: hsl(36 30% 96%);
+  }
+  .light ::-webkit-scrollbar-thumb {
+    background: hsl(25 10% 40% / 0.15);
+  }
+  .light ::-webkit-scrollbar-thumb:hover {
+    background: hsl(25 10% 40% / 0.3);
+  }
+}
+
+@layer utilities {
+  /* ─── Glass — Dark ─── */
+  .glass {
+    @apply backdrop-blur-md border;
+    background: hsl(var(--primary) / 0.03);
+    border-color: hsl(var(--foreground) / 0.06);
+  }
+
+  /* ─── Glass — Light: premium white card surface ─── */
+  .light .glass {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: hsl(25 10% 40% / 0.08);
+    box-shadow:
+      0 1px 3px hsl(25 10% 40% / 0.04),
+      0 4px 16px hsl(25 10% 40% / 0.03);
+  }
+
+  /* ─── Glows — Dark ─── */
+  .glow-cyan {
+    box-shadow: 0 0 24px rgba(232, 146, 42, 0.14);
+  }
+  .glow-purple {
+    box-shadow: 0 0 24px rgba(217, 81, 43, 0.14);
+  }
+
+  /* ─── Glows — Light: warm soft shadows ─── */
+  .light .glow-cyan {
+    box-shadow: 0 4px 20px rgba(232, 146, 42, 0.1);
+  }
+  .light .glow-purple {
+    box-shadow: 0 4px 20px rgba(217, 81, 43, 0.1);
+  }
+
+  /* ─── Text gradient — works in both modes ─── */
+  .text-gradient {
+    background: linear-gradient(135deg, #E8922A 0%, #D9512B 50%, #E8922A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #E8922A 0%, #D9512B 50%, #E8922A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── Border glow — Dark ─── */
+  .border-glow {
+    border: 1px solid hsl(var(--primary) / 0.12);
+    box-shadow: inset 0 0 16px hsl(var(--primary) / 0.03), 0 0 16px hsl(var(--secondary) / 0.05);
+  }
+
+  /* ─── Border glow — Light: refined warm shadow ─── */
+  .light .border-glow {
+    border: 1px solid hsl(var(--primary) / 0.12);
+    box-shadow:
+      0 1px 4px hsl(25 10% 40% / 0.04),
+      0 6px 24px hsl(25 10% 40% / 0.04),
+      0 0 0 1px hsl(var(--primary) / 0.04);
+  }
+
+  /* ─── Gradient underline link ─── */
+  .gradient-link {
+    @apply relative inline-block;
+  }
+  .gradient-link::after {
+    content: '';
+    @apply absolute left-0 bottom-0 w-0 h-[2px];
+    background: linear-gradient(90deg, hsl(var(--cyan)), hsl(var(--purple)), hsl(var(--cyan)));
+    transition: width 0.3s ease;
+  }
+  .gradient-link:hover::after {
+    width: 100%;
+  }
+
+  /* ─── Shimmer loading ─── */
+  .shimmer {
+    @apply relative overflow-hidden;
+    background: hsl(var(--surface));
+  }
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+  .light .shimmer::after {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* ─── Reduced motion ─── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ─── Light mode: keep all animated backgrounds clearly visible ─── */
+  .light canvas {
+    opacity: 0.45 !important;
+  }
+
+  .light .gradient-orbs-container {
+    opacity: 0.55;
+  }
+
+  .light .grid-bg-container {
+    opacity: 0.5;
+  }
+
+  /* ─── Orb theme switching ─── */
+  .dark-orb {
+    display: block;
+  }
+  .light-orb {
+    display: none;
+  }
+  .light .dark-orb {
+    display: none;
+  }
+  .light .light-orb {
+    display: block;
+  }
+}
