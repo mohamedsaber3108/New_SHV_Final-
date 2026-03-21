@@ -172,6 +172,7 @@ const SignupPage = () => {
                 </button>
               </motion.div>
 
+              {/* Google OAuth hidden until configured
               <motion.div variants={fadeUp} className="flex items-center gap-3">
                 <div className="flex-1 h-px bg-cyan/10" />
                 <span className="font-body text-xs text-text-secondary">or continue with</span>
@@ -189,6 +190,7 @@ const SignupPage = () => {
                   Continue with Google
                 </button>
               </motion.div>
+              */}
 
               <motion.p variants={fadeUp} className="text-center font-body text-sm text-text-secondary">
                 Already have an account? <Link to="/login" className="text-cyan hover:underline">Sign In</Link>
