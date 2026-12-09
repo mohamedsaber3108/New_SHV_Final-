@@ -1,20 +1,23 @@
 import { Link } from "react-router-dom";
 import { Linkedin, Twitter, Instagram, Send } from "lucide-react";
 import { useState } from "react";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useT } from "@/i18n";
 
+// Interim lists: replaced by the new IA in task 7.1.
 const footerLinks = {
   company: [
-    { label: "About Us", path: "/about" },
-    { label: "Portfolio", path: "/portfolio" },
-    { label: "Ecosystem", path: "/ecosystem" },
-    { label: "Programs", path: "/programs" },
-    { label: "Invest", path: "/invest" },
+    { key: "nav.about", path: "/about" },
+    { key: "nav.portfolio", path: "/portfolio" },
+    { key: "nav.network", path: "/ecosystem" },
+    { key: "nav.cohorts", path: "/programs" },
+    { key: "nav.invest", path: "/invest" },
   ],
   resources: [
-    { label: "Insights", path: "/insights" },
-    { label: "Events", path: "/events" },
-    { label: "Apply", path: "/apply" },
-    { label: "Dashboard", path: "/dashboard" },
+    { key: "nav.insights", path: "/insights" },
+    { key: "nav.events", path: "/events" },
+    { key: "nav.apply", path: "/apply" },
+    { key: "footer.dashboard", path: "/dashboard" },
   ],
 };
 
@@ -26,6 +29,7 @@ const socialLinks = [
 
 const Footer = () => {
   const [email, setEmail] = useState("");
+  const t = useT();
 
   return (
     <footer className="relative z-10 mt-20">
@@ -50,8 +54,7 @@ const Footer = () => {
               </span>
             </div>
             <p className="font-body text-sm text-text-secondary leading-relaxed">
-              Building and investing in the ventures shaping tomorrow's world.
-              A global Venture Studio & Venture Lab.
+              {t("footer.tagline")}
             </p>
             <div className="flex gap-3">
               {socialLinks.map(({ icon: Icon, href, label }) => (
@@ -69,7 +72,7 @@ const Footer = () => {
 
           <div>
             <h4 className="font-display font-semibold text-sm uppercase tracking-widest text-foreground mb-5">
-              Company
+              {t("footer.company")}
             </h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
@@ -78,7 +81,7 @@ const Footer = () => {
                     to={link.path}
                     className="font-body text-sm text-text-secondary hover:text-cyan transition-colors duration-200"
                   >
-                    {link.label}
+                    {t(link.key)}
                   </Link>
                 </li>
               ))}
@@ -87,7 +90,7 @@ const Footer = () => {
 
           <div>
             <h4 className="font-display font-semibold text-sm uppercase tracking-widest text-foreground mb-5">
-              Resources
+              {t("footer.resources")}
             </h4>
             <ul className="space-y-3">
               {footerLinks.resources.map((link) => (
@@ -96,7 +99,7 @@ const Footer = () => {
                     to={link.path}
                     className="font-body text-sm text-text-secondary hover:text-cyan transition-colors duration-200"
                   >
-                    {link.label}
+                    {t(link.key)}
                   </Link>
                 </li>
               ))}
@@ -105,10 +108,10 @@ const Footer = () => {
 
           <div>
             <h4 className="font-display font-semibold text-sm uppercase tracking-widest text-foreground mb-5">
-              Newsletter
+              {t("footer.newsletterTitle")}
             </h4>
             <p className="font-body text-sm text-text-secondary mb-4">
-              Stay ahead with venture insights and ecosystem updates.
+              {t("footer.newsletterBody")}
             </p>
             <form
               className="flex gap-2"
@@ -121,14 +124,16 @@ const Footer = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
+                placeholder={t("footer.emailPlaceholder")}
+                aria-label={t("footer.emailPlaceholder")}
+                dir="ltr"
                 className="flex-1 px-4 py-2 rounded-lg bg-surface border border-cyan/10 text-foreground font-body text-sm placeholder:text-text-secondary focus:outline-none focus:border-cyan/40 transition-colors"
               />
               <button
                 type="submit"
                 className="px-4 py-2 rounded-lg bg-cyan text-cyan-foreground font-body text-sm font-medium hover:shadow-[0_0_16px_rgba(232,146,42,0.14)] transition-all duration-300 flex items-center gap-1"
               >
-                <Send size={14} />
+                <Send size={14} className="rtl:-scale-x-100" aria-label={t("footer.subscribe")} />
               </button>
             </form>
           </div>
@@ -136,13 +141,14 @@ const Footer = () => {
 
         <div className="mt-16 pt-6 border-t border-cyan/10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-body text-text-secondary">
-            <span>© {new Date().getFullYear()} Start Hub Ventures. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Start Hub Ventures. {t("footer.rights")}</span>
             <span className="font-mono text-cyan/40 uppercase tracking-widest text-[10px]">
-              Built for Global Ecosystems
+              {t("footer.built")}
             </span>
             <div className="flex gap-4">
-              <a href="#" className="hover:text-cyan transition-colors">Privacy</a>
-              <a href="#" className="hover:text-cyan transition-colors">Terms</a>
+              <LanguageSwitcher />
+              <a href="#" className="hover:text-cyan transition-colors">{t("footer.privacy")}</a>
+              <a href="#" className="hover:text-cyan transition-colors">{t("footer.terms")}</a>
             </div>
           </div>
         </div>

@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "gateway": "Gateway",
+    "cohorts": "Cohorts",
+    "vendors": "Vendors",
+    "network": "Network",
+    "solutions": "Solutions",
+    "portfolio": "Portfolio",
+    "games": "Games",
+    "about": "About",
+    "insights": "Insights",
+    "events": "Events",
+    "invest": "Invest",
+    "more": "More",
+    "apply": "Apply",
+    "login": "Login",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "main": "Main navigation"
+  },
+  "common": {
+    "language": "Language",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "skipToContent": "Skip to content",
+    "termsApply": "Terms apply"
+  },
+  "footer": {
+    "tagline": "The gateway for global technology into MENA & Africa's startups.",
+    "company": "Company",
+    "resources": "Resources",
+    "products": "Gateway",
+    "newsletterTitle": "Newsletter",
+    "newsletterBody": "Cohort dates and new programs, no spam.",
+    "emailPlaceholder": "your@email.com",
+    "subscribe": "Subscribe",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "dashboard": "Dashboard",
+    "built": "Cairo · MENA · Africa"
+  }
+}

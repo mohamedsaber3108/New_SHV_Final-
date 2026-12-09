@@ -9,6 +9,7 @@ import CookieBanner from "@/components/CookieBanner";
 import OfflineIndicator from "@/components/OfflineIndicator";
 import PageLoadingSkeleton from "@/components/PageLoadingSkeleton";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { I18nProvider } from "@/i18n";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -79,6 +80,7 @@ const App = () => {
     <ErrorBoundary>
       <HelmetProvider>
         <QueryClientProvider client={queryClient}>
+          <I18nProvider>
           <TooltipProvider>
             <Toaster />
             <Sonner />
@@ -98,6 +100,7 @@ const App = () => {
               </BrowserRouter>
             )}
           </TooltipProvider>
+          </I18nProvider>
         </QueryClientProvider>
       </HelmetProvider>
     </ErrorBoundary>

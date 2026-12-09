@@ -3,14 +3,17 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useT } from "@/i18n";
 
+// Interim list: replaced by the new IA in task 7.1.
 const navLinks = [
-  { label: "About", path: "/about" },
-  { label: "Portfolio", path: "/portfolio" },
-  { label: "Ecosystem", path: "/ecosystem" },
-  { label: "Programs", path: "/programs" },
-  { label: "Events", path: "/events" },
-  { label: "Insights", path: "/insights" },
+  { key: "nav.about", path: "/about" },
+  { key: "nav.portfolio", path: "/portfolio" },
+  { key: "nav.network", path: "/ecosystem" },
+  { key: "nav.cohorts", path: "/programs" },
+  { key: "nav.events", path: "/events" },
+  { key: "nav.insights", path: "/insights" },
 ];
 
 const DiamondIcon = () => (
@@ -36,6 +39,7 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoHovered, setLogoHovered] = useState(false);
   const location = useLocation();
+  const t = useT();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -50,7 +54,7 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
           scrolled
             ? "glass border-b border-cyan/15 backdrop-blur-xl"
             : "bg-transparent"
@@ -59,6 +63,7 @@ const Navbar = () => {
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             to="/"
+            dir="ltr"
             className="flex items-center gap-2 group"
             onMouseEnter={() => setLogoHovered(true)}
             onMouseLeave={() => setLogoHovered(false)}
@@ -88,13 +93,13 @@ const Navbar = () => {
                     isActive ? "text-cyan" : "text-text-secondary hover:text-foreground"
                   }`}
                 >
-                  {link.label}
+                  {t(link.key)}
                   <span
-                    className={`absolute bottom-0 left-0 h-px bg-cyan transition-all duration-300 ${
+                    className={`absolute bottom-0 start-0 h-px bg-cyan transition-all duration-300 ${
                       isActive ? "w-full" : "w-0"
                     }`}
                   />
-                  <span className="absolute bottom-0 left-0 h-px bg-cyan w-0 group-hover:w-full transition-all duration-300 hover:w-full" 
+                  <span className="absolute bottom-0 start-0 h-px bg-cyan w-0 group-hover:w-full transition-all duration-300 hover:w-full" 
                     style={{ width: isActive ? '100%' : undefined }}
                   />
                 </Link>
@@ -103,23 +108,26 @@ const Navbar = () => {
           </div>
 
           <div className="hidden lg:flex items-center gap-4">
+            <LanguageSwitcher />
             <ThemeToggle />
             <Link
               to="/login"
               className="font-body text-sm text-text-secondary hover:text-foreground transition-colors"
             >
-              Login
+              {t("nav.login")}
             </Link>
             <Link
               to="/apply"
               className="glass border-glow px-5 py-2 rounded-lg font-body text-sm text-cyan hover:glow-cyan transition-all duration-300 hover:shadow-[0_0_20px_rgba(232,146,42,0.12)]"
             >
-              Apply Now
+              {t("nav.apply")}
             </Link>
           </div>
 
           <button
             className="lg:hidden text-foreground p-2"
+            aria-label={mobileOpen ? t("nav.close") : t("nav.menu")}
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -136,7 +144,7 @@ const Navbar = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            {[...navLinks, { label: "Apply Now", path: "/apply" }, { label: "Login", path: "/login" }].map(
+            {[...navLinks, { key: "nav.apply", path: "/apply" }, { key: "nav.login", path: "/login" }].map(
               (link, i) => (
                 <motion.div
                   key={link.path}
@@ -154,7 +162,7 @@ const Navbar = () => {
                     } transition-colors`}
                     onClick={() => setMobileOpen(false)}
                   >
-                    {link.label}
+                    {t(link.key)}
                   </Link>
                 </motion.div>
               )

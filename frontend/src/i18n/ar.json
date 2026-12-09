@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "gateway": "البوابة",
+    "cohorts": "الراوندات",
+    "vendors": "للشركات العالمية",
+    "network": "شبكة الشركاء",
+    "solutions": "التنفيذ",
+    "portfolio": "المحفظة",
+    "games": "الألعاب",
+    "about": "عن SHV",
+    "insights": "مقالات",
+    "events": "فعاليات",
+    "invest": "استثمر",
+    "more": "المزيد",
+    "apply": "قدّم الآن",
+    "login": "تسجيل الدخول",
+    "menu": "افتح القائمة",
+    "close": "اقفل القائمة",
+    "main": "التنقل الرئيسي"
+  },
+  "common": {
+    "language": "اللغة",
+    "switchToLight": "التبديل إلى الوضع الفاتح",
+    "switchToDark": "التبديل إلى الوضع الداكن",
+    "skipToContent": "تخطَّ إلى المحتوى",
+    "termsApply": "تُطبَّق الشروط"
+  },
+  "footer": {
+    "tagline": "بوابة التكنولوجيا العالمية لستارت أبس المينا وأفريقيا.",
+    "company": "الشركة",
+    "resources": "مصادر",
+    "products": "البوابة",
+    "newsletterTitle": "النشرة البريدية",
+    "newsletterBody": "مواعيد الراوندات والبرامج الجديدة، بدون إزعاج.",
+    "emailPlaceholder": "your@email.com",
+    "subscribe": "اشترك",
+    "rights": "جميع الحقوق محفوظة.",
+    "privacy": "الخصوصية",
+    "terms": "الشروط",
+    "dashboard": "لوحة التحكم",
+    "built": "القاهرة · المينا · أفريقيا"
+  }
+}
