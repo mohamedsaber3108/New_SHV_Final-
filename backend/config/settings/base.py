@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.applications",
     "apps.events",
+    "apps.gateway",
 ]
 
 MIDDLEWARE = [
@@ -144,6 +145,8 @@ REST_FRAMEWORK = {
         "anon": "100/hour",
         "user": "1000/hour",
         "auth": "10/minute",
+        "leads": "10/hour",
+        "applications": "20/hour",
     },
 }
 

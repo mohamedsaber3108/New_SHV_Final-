@@ -22,5 +22,11 @@ PASSWORD_HASHERS = [
 REST_FRAMEWORK = {
     **REST_FRAMEWORK,  # noqa: F405
     "DEFAULT_THROTTLE_CLASSES": [],
-    "DEFAULT_THROTTLE_RATES": {},
+    # Scoped throttles (auth, leads, applications) need a rate; make them generous
+    # here. Throttle tests override these rates explicitly.
+    "DEFAULT_THROTTLE_RATES": {
+        "auth": "1000/minute",
+        "leads": "1000/hour",
+        "applications": "1000/hour",
+    },
 }
