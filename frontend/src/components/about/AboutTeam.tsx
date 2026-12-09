@@ -1,38 +1,21 @@
 import { motion } from "framer-motion";
 import { Linkedin } from "lucide-react";
 
-const team = [
-  {
-    name: "John Carter",
-    role: "CEO & Co-Founder",
-    bio: "Serial entrepreneur with 15+ years building ventures across MENA and global markets.",
-    tags: ["Strategy", "Ventures", "MENA"],
-    gradient: "from-cyan via-blue to-purple",
-  },
-  {
-    name: "Sarah Al-Hassan",
-    role: "CIO & Co-Founder",
-    bio: "Former VC at leading Gulf fund. Deep expertise in deal structuring and portfolio growth.",
-    tags: ["Investment", "Deal Flow", "Growth"],
-    gradient: "from-purple via-blue to-cyan",
-  },
-  {
-    name: "Marcus Webb",
-    role: "Head of Studio",
-    bio: "Product builder and startup operator. Led 10+ ventures from zero to market.",
-    tags: ["Product", "Engineering", "MVP"],
-    gradient: "from-cyan via-blue to-purple",
-  },
-  {
-    name: "Layla Ibrahim",
-    role: "Head of Ecosystems",
-    bio: "Ecosystem connector spanning 12 countries. Partnerships and community builder.",
-    tags: ["Ecosystems", "Partnerships", "Community"],
-    gradient: "from-purple via-blue to-cyan",
-  },
-];
+import teamData from "@/data/team.json";
 
-const TeamCard = ({ member, index }: { member: typeof team[0]; index: number }) => (
+interface Member {
+  name: string;
+  role: string;
+  bio: string;
+  tags: string[];
+  gradient: string;
+  verified?: boolean;
+}
+
+/** Only people the owner has confirmed (verified: true in team.json). */
+const team = (teamData.team as Member[]).filter((m) => m.verified === true);
+
+const TeamCard = ({ member, index }: { member: Member; index: number }) => (
   <motion.div
     className="group [perspective:1000px]"
     initial={{ opacity: 0, y: 30 }}
@@ -71,7 +54,8 @@ const TeamCard = ({ member, index }: { member: typeof team[0]; index: number }) 
   </motion.div>
 );
 
-const AboutTeam = () => (
+const AboutTeam = () =>
+  team.length === 0 ? null : (
   <section className="relative z-10 py-24">
     <div className="container mx-auto px-6">
       <div className="text-center mb-16">
@@ -92,6 +76,6 @@ const AboutTeam = () => (
       </div>
     </div>
   </section>
-);
+  );
 
 export default AboutTeam;

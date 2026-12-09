@@ -1,17 +1,23 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-const milestones = [
-  { year: "2021", title: "The Spark", desc: "Founded with a vision to create a new venture model — customized, ecosystem-first, global." },
-  { year: "2022", title: "First Portfolio", desc: "Launched the Studio and backed our first 6 companies across 3 countries." },
-  { year: "2023", title: "Ecosystem Growth", desc: "Partnered with USAM and RAISE Summit. Expanded to 10 countries." },
-  { year: "2024", title: "Scale Phase", desc: "24 portfolio companies, $50M+ in value created. Launched Flowly AI partnership." },
-  { year: "2025", title: "What's Next", desc: "Cohort programs, new ecosystems, and our first fund vehicle. The future is being built." },
-];
+import timelineData from "@/data/timeline.json";
+
+interface Milestone {
+  year: string;
+  title: string;
+  desc: string;
+  verified?: boolean;
+}
+
+/** Only milestones the owner has confirmed (verified: true in timeline.json). */
+const milestones = (timelineData.milestones as Milestone[]).filter((m) => m.verified === true);
 
 const AboutTimeline = () => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
+
+  if (milestones.length === 0) return null;
 
   return (
     <section className="relative z-10 py-24">

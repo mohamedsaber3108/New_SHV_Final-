@@ -1,93 +1,62 @@
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { Search, Hammer, Rocket } from "lucide-react";
+import { Fragment } from "react";
+import { ArrowRight } from "lucide-react";
+import Section from "@/components/sections/Section";
+import SectionHeader from "@/components/sections/SectionHeader";
+import { useEcosystem } from "@/services/gateway";
 
-const steps = [
-  {
-    icon: Search,
-    title: "Identify",
-    desc: "We map high-potential sectors and ecosystems globally, spotting opportunities before the market catches on.",
-    color: "text-cyan",
-    border: "border-t-cyan",
-    glow: "group-hover:shadow-[0_0_24px_rgba(232,146,42,0.08)]",
-  },
-  {
-    icon: Hammer,
-    title: "Build & Invest",
-    desc: "We co-create or invest with custom support packages — cloud credits, consulting, programs, and more.",
-    color: "text-blue",
-    border: "border-t-blue",
-    glow: "group-hover:shadow-[0_0_24px_rgba(217,81,43,0.08)]",
-  },
-  {
-    icon: Rocket,
-    title: "Scale & Connect",
-    desc: "We connect ventures to our partner ecosystems, opening doors to markets, capital, and networks worldwide.",
-    color: "text-purple",
-    border: "border-t-purple",
-    glow: "group-hover:shadow-[0_0_24px_rgba(217,81,43,0.08)]",
-  },
+// English-first copy from content/pages/about.md. Arabic follows in a later pass.
+const STEPS = [
+  { title: "Gateway", body: "We operate global tech programs and bring startups in with one application." },
+  { title: "Implementation", body: "SHV Solutions deploys the technology with each startup." },
+  { title: "Cohorts", body: "Themed cohorts bring startups and vendors together." },
+  { title: "Portfolio", body: "The strongest startups join the SHV portfolio." },
 ];
 
 const AboutModel = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const { data: ecosystem = [] } = useEcosystem();
+  // Only entries marked "active" come back from the API (or the static fallback). Logos only when we have one.
+  const named = ecosystem.filter((e) => e.name);
 
   return (
-    <section className="relative z-10 py-24">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <motion.span className="font-mono text-xs tracking-[0.3em] uppercase text-cyan block mb-4"
-            initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
-            How We Work
-          </motion.span>
-          <motion.h2 className="font-display font-bold text-3xl md:text-5xl text-gradient"
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
-            Our Model in Three Steps
-          </motion.h2>
-        </div>
+    <Section labelledBy="about-model">
+      <SectionHeader
+        title={<span id="about-model">Gateway → Implementation → Cohorts → Portfolio</span>}
+        subtitle="Powered by a network of partners in every market."
+      />
+      <ol className="mt-10 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
+        {STEPS.map((s, i) => (
+          <Fragment key={s.title}>
+            <li className="rounded-xl border border-border bg-card p-6">
+              <span className="font-mono text-xs text-primary">0{i + 1}</span>
+              <h3 className="mt-2 font-display text-lg font-semibold text-foreground">{s.title}</h3>
+              <p className="mt-2 font-body text-sm leading-relaxed text-text-secondary">{s.body}</p>
+            </li>
+            {i < STEPS.length - 1 && (
+              <li aria-hidden="true" className="hidden items-center justify-center md:flex">
+                <ArrowRight size={18} className="text-primary/60 rtl:-scale-x-100" />
+              </li>
+            )}
+          </Fragment>
+        ))}
+      </ol>
 
-        <div ref={ref} className="grid md:grid-cols-3 gap-6 relative">
-          <div className="hidden md:block absolute top-1/2 left-[33%] w-[34%] -translate-y-1/2 z-0">
-            <svg viewBox="0 0 300 20" className="w-full" fill="none">
-              <motion.path
-                d="M0 10 H140 M140 10 L130 5 M140 10 L130 15"
-                stroke="hsl(27 87% 54%)" strokeWidth="1" opacity="0.3"
-                initial={{ pathLength: 0 }} animate={inView ? { pathLength: 1 } : {}} transition={{ duration: 0.8, delay: 0.5 }}
-              />
-            </svg>
-          </div>
-          <div className="hidden md:block absolute top-1/2 left-[66%] w-[34%] -translate-y-1/2 z-0">
-            <svg viewBox="0 0 300 20" className="w-full" fill="none">
-              <motion.path
-                d="M0 10 H140 M140 10 L130 5 M140 10 L130 15"
-                stroke="hsl(12 72% 48%)" strokeWidth="1" opacity="0.3"
-                initial={{ pathLength: 0 }} animate={inView ? { pathLength: 1 } : {}} transition={{ duration: 0.8, delay: 0.8 }}
-              />
-            </svg>
-          </div>
-
-          {steps.map((step, i) => (
-            <motion.div
-              key={i}
-              className={`group relative z-10 glass rounded-xl ${step.border} border-t-2 p-8 transition-all duration-300 ${step.glow}`}
-              initial={{ opacity: 0, y: 40 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className={`w-10 h-10 rounded-lg bg-surface-high flex items-center justify-center ${step.color}`}>
-                  <step.icon size={20} />
-                </div>
-                <span className="font-mono text-xs text-text-secondary">Step {i + 1}</span>
-              </div>
-              <h3 className="font-display font-bold text-xl text-foreground mb-3">{step.title}</h3>
-              <p className="font-body text-sm text-text-secondary leading-relaxed">{step.desc}</p>
-            </motion.div>
-          ))}
+      {named.length > 0 && (
+        <div className="mt-12">
+          <h3 className="font-mono text-[11px] uppercase tracking-widest text-text-secondary">Ecosystem</h3>
+          <ul className="mt-4 flex flex-wrap items-center gap-6">
+            {named.map((e) => (
+              <li key={e.name}>
+                {e.logo ? (
+                  <img src={e.logo} alt={e.name} className="h-8 w-auto" loading="lazy" />
+                ) : (
+                  <span className="font-display text-lg font-semibold text-foreground">{e.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </section>
+      )}
+    </Section>
   );
 };
 
