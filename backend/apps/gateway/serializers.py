@@ -1,7 +1,7 @@
 """Public read serializers for the gateway app. Only public fields are exposed."""
 from rest_framework import serializers
 
-from .models import Cohort, EcosystemEntry, Offering, Program, Stat
+from .models import Cohort, EcosystemEntry, ImplementationMilestone, Offering, Program, Stat
 
 
 class ProgramSerializer(serializers.ModelSerializer):
@@ -175,3 +175,9 @@ class LeadCreateSerializer(serializers.Serializer):
 
         validated_data.pop("hp", None)
         return Lead.objects.create(**validated_data)
+
+
+class MilestoneSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ImplementationMilestone
+        fields = ["title", "status", "due_on", "done_on"]

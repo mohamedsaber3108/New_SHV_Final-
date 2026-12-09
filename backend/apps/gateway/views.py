@@ -135,3 +135,55 @@ class LeadCreateView(APIView):
             {"success": True, "data": {"uuid": str(lead.uuid)}, "message": "Received.", "errors": None},
             status=status.HTTP_201_CREATED,
         )
+
+
+# ── Startup dashboard (phase 2) ────────────────────────────────────────────────
+from apps.applications.models import Application  # noqa: E402
+
+from .serializers import CohortSerializer as _CohortSerializer  # noqa: E402
+from .serializers import MilestoneSerializer  # noqa: E402
+
+
+@extend_schema(tags=["Gateway"], responses={200: None})
+class StartupDashboardView(APIView):
+    """
+    GET /api/v1/dashboard/startup/
+    The signed-in startup's latest application: enrolled programs with activation status,
+    implementation milestones and cohort. `data` is null when the user has not applied.
+    """
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        application = (
+            Application.objects.filter(user=request.user)
+            .select_related("cohort")
+            .prefetch_related("enrollments__program__vendor", "milestones")
+            .order_by("-created_at")
+            .first()
+        )
+        if application is None:
+            return Response({"success": True, "data": None, "message": "", "errors": None})
+        programs = [
+            {
+                "id": e.program.key,
+                "name": e.program.name,
+                "vendor": e.program.vendor.name,
+                "activated_on": e.activated_on,
+                "converted_on": e.converted_on,
+                "status": "converted" if e.converted_on else "activated" if e.activated_on else "pending",
+            }
+            for e in application.enrollments.all()
+        ]
+        cohort = application.cohort
+        data = {
+            "application": {
+                "startup_name": application.startup_name,
+                "status": application.status,
+                "track": application.track,
+            },
+            "cohort": _CohortSerializer(cohort).data if cohort and cohort.public_status() else None,
+            "programs": programs,
+            "milestones": MilestoneSerializer(application.milestones.all(), many=True).data,
+        }
+        return Response({"success": True, "data": data, "message": "", "errors": None})

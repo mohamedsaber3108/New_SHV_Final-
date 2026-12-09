@@ -306,3 +306,28 @@ class EcosystemEntry(TimeStampedModel):
 
     def __str__(self):
         return f"{self.name} ({self.status})"
+
+
+class ImplementationMilestone(TimeStampedModel):
+    """A step in a startup's implementation plan, shown on the startup dashboard."""
+
+    class Status(models.TextChoices):
+        TODO = "todo", "To do"
+        IN_PROGRESS = "in_progress", "In progress"
+        DONE = "done", "Done"
+
+    application = models.ForeignKey(
+        "applications.Application", on_delete=models.CASCADE, related_name="milestones"
+    )
+    title = models.CharField(max_length=200)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.TODO, db_index=True)
+    due_on = models.DateField(null=True, blank=True)
+    done_on = models.DateField(null=True, blank=True)
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        db_table = "shv_gateway_milestone"
+        ordering = ["order", "due_on", "created_at"]
+
+    def __str__(self):
+        return f"{self.title} ({self.status})"

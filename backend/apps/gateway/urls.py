@@ -7,6 +7,7 @@ from .views import (
     EcosystemListView,
     OfferingListView,
     ProgramListView,
+    StartupDashboardView,
     StatListView,
 )
 
@@ -17,4 +18,5 @@ urlpatterns = [
     path("stats/", StatListView.as_view(), name="stat-list"),
     path("ecosystem/", EcosystemListView.as_view(), name="ecosystem-list"),
     path("leads/", LeadCreateView.as_view(), name="lead-create"),
+    path("dashboard/startup/", StartupDashboardView.as_view(), name="startup-dashboard"),
 ]

@@ -11,6 +11,7 @@ from .models import (
     DealRegistration,
     EcosystemEntry,
     Enrollment,
+    ImplementationMilestone,
     Lead,
     Offering,
     Partner,
@@ -131,4 +132,12 @@ class EcosystemEntryAdmin(BaseAdmin):
     list_display = ["name", "type", "status", "url"]
     list_filter = ["status", "type"]
     search_fields = ["name"]
+    readonly_fields = ["uuid", "created_at", "updated_at"]
+
+
+@admin.register(ImplementationMilestone)
+class ImplementationMilestoneAdmin(BaseAdmin):
+    list_display = ["title", "application", "status", "due_on", "done_on", "order"]
+    list_filter = ["status"]
+    search_fields = ["title", "application__startup_name"]
     readonly_fields = ["uuid", "created_at", "updated_at"]
