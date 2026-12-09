@@ -1,0 +1,4 @@
+{"pillars": [
+  {"id": "tech", "name": "SHV Tech", "status": "live", "components": ["Gateway", "Cohorts", "Solutions", "Network", "Portfolio"]},
+  {"id": "games", "name": "SHV Games", "status": "coming-2027", "components": ["Games Gateway", "SHV Studio", "Academy", "Games Cohort"]}
+]}

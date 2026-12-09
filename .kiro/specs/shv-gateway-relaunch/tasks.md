@@ -1,0 +1,38 @@
+# Implementation Plan
+
+- [ ] 1. Backend: create `gateway` app
+  - [ ] 1.1 Models Vendor, Program, Offering, Partner, Cohort, Enrollment, DealRegistration, Lead, Stat + migrations _(R9.1)_
+  - [ ] 1.2 Admin (unfold) with filters and Lead CSV export _(R9.3)_
+  - [ ] 1.3 Read serializers + viewsets + URLs for programs, offerings, cohorts, stats, ecosystem _(R9.2)_
+  - [ ] 1.4 `LeadCreateView` with per-type validation, throttle `10/hour`, honeypot, confirmation email _(R8.5, R8.6)_
+  - [ ] 1.5 Management command `seed_gateway` reading `content/data/*.json` idempotently _(R9.4)_
+  - [ ] 1.6 Tests for 1.1–1.5 _(R12.3)_
+- [ ] 2. Backend: extend `applications.Application`
+  - [ ] 2.1 Add `track`, `cohort` FK, `tools_in_use`, `ai_use_case`, `languages_needed`, M2M `offerings`; deprecate `looking_for` _(R8.1)_
+  - [ ] 2.2 Update serializer, admin, tests
+- [ ] 3. Frontend: i18n foundation
+  - [ ] 3.1 `src/i18n/` provider, `en.json`, `ar.json`, `useT`, language switcher in navbar/footer _(R10.1)_
+  - [ ] 3.2 Set `<html lang dir>`; replace physical spacing utilities with logical ones in Navbar, Footer, PageShell _(R10.2)_
+  - [ ] 3.3 Test direction switch _(R12.3)_
+- [ ] 4. Frontend: data layer
+  - [ ] 4.1 Copy `content/data/*.json` to `src/data/`; `services/gateway.ts` hooks with fallback _(Design)_
+- [ ] 5. Frontend: shared components
+  - [ ] 5.1 `HowItWorks`, `ProgramGrid/Card`, `TrackTable`, `CohortList`, `ModelCards`, `PartnerTypeTable`, `TSDFlow`, `GamesTeaser`
+  - [ ] 5.2 Data-driven `StatsBar` that hides unverified stats _(R2.2)_
+  - [ ] 5.3 `LeadForm` with zod schemas per type _(R8.2–R8.4)_
+- [ ] 6. Frontend: pages
+  - [ ] 6.1 `GatewayPage` _(R3)_
+  - [ ] 6.2 `CohortsPage` (from ProgramsPage, keep FAQ) _(R4)_
+  - [ ] 6.3 `VendorsPage` _(R5)_
+  - [ ] 6.4 `NetworkPage` (from EcosystemPage partner parts) _(R6)_
+  - [ ] 6.5 `SolutionsPage`, `GamesPage` _(R7.1, R7.2)_
+  - [ ] 6.6 Rewrite `HomePage` sections and copy _(R2)_
+  - [ ] 6.7 Update `AboutPage` model + ecosystem filtering _(R7.3)_
+  - [ ] 6.8 `ApplyPage` tabs via `?type=` _(R8)_
+- [ ] 7. Navigation and routing
+  - [ ] 7.1 New routes, navbar items, mobile sheet, footer _(R1)_
+  - [ ] 7.2 Redirects `/programs → /cohorts`, `/ecosystem → /network` _(R1.2)_
+- [ ] 8. Arabic content pass for navbar, footer, Home hero, Gateway, Cohorts, Apply _(R10.3)_
+- [ ] 9. SEO components per page (EN/AR) _(R12.2)_
+- [ ] 10. QA: run backend + frontend tests, Lighthouse mobile on Home and Gateway, RTL check at 375px and 1440px, regression check on existing routes _(R12)_
+- [ ] 11. (Phase 2, behind `VITE_FEATURE_DASHBOARD_V2`) Startup dashboard: programs, activation, milestones _(R11)_

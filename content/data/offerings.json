@@ -1,0 +1,15 @@
+{
+  "_note": "Replaces Application.looking_for options",
+  "offerings": [
+    {"id": "cloud-credits", "label": "Cloud credits", "type": "program"},
+    {"id": "ai-model-credits", "label": "AI model / API credits", "type": "program"},
+    {"id": "cx-ai", "label": "Customer support & AI agents", "type": "program"},
+    {"id": "crm", "label": "CRM & sales tools", "type": "program"},
+    {"id": "devtools", "label": "Developer tools", "type": "program"},
+    {"id": "impl-ai-agent", "label": "Build an AI agent with us", "type": "service"},
+    {"id": "impl-finetune", "label": "Fine-tune a model on our data", "type": "service"},
+    {"id": "impl-cloud", "label": "Cloud setup & cost optimization", "type": "service"},
+    {"id": "cohort", "label": "Join a cohort", "type": "program"},
+    {"id": "network", "label": "Investor & partner introductions", "type": "network"}
+  ]
+}
