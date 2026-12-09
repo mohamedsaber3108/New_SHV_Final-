@@ -5,6 +5,7 @@ from rest_framework import filters, permissions
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 
 from apps.core.pagination import StandardPagination
+from apps.core.throttling import PublicReadThrottle
 
 from .models import Event
 from .serializers import EventSerializer
@@ -18,6 +19,7 @@ class EventListView(ListAPIView):
     """
     serializer_class = EventSerializer
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [PublicReadThrottle]
     pagination_class = StandardPagination
     filter_backends = [DjangoFilterBackend, filters.OrderingFilter]
     filterset_fields = ["is_published"]
@@ -36,6 +38,7 @@ class EventDetailView(RetrieveAPIView):
     """
     serializer_class = EventSerializer
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [PublicReadThrottle]
     lookup_field = "uuid"
 
     def get_queryset(self):

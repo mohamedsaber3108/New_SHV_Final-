@@ -27,6 +27,13 @@ def health_check(request):
 
 ADMIN_URL = getattr(settings, "ADMIN_URL", "admin/")
 
+
+def after_login(request):
+    """Django's default LOGIN_REDIRECT_URL (/accounts/profile/) has no page. Staff go to the admin dashboard."""
+    from django.shortcuts import redirect
+
+    return redirect("admin:index" if request.user.is_staff else "/")
+
 urlpatterns = [
     # Health
     path("health/", health_check),
@@ -42,6 +49,7 @@ urlpatterns = [
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("api/redoc/", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
+    path("accounts/profile/", after_login, name="after-login"),
     # django-allauth (social auth)
     path("accounts/", include("allauth.urls")),
 ]

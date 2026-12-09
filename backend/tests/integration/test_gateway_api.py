@@ -175,3 +175,31 @@ from django.core.mail.backends.base import BaseEmailBackend  # noqa: E402
 class BrokenBackend(BaseEmailBackend):
     def send_messages(self, email_messages):
         raise RuntimeError("smtp down")
+
+
+@pytest.mark.django_db
+class TestThrottleBehindNginx:
+    """deploy/nginx.conf appends the client IP to X-Forwarded-For. Each visitor needs their own bucket."""
+
+    def test_two_visitors_behind_one_proxy_do_not_share_the_lead_limit(self, api_client, monkeypatch, settings):
+        from django.core.cache import cache
+        from rest_framework.throttling import SimpleRateThrottle
+
+        cache.clear()
+        settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}
+        monkeypatch.setattr(SimpleRateThrottle, "THROTTLE_RATES", {**SimpleRateThrottle.THROTTLE_RATES, "leads": "2/hour"})
+        post = lambda ip: api_client.post(  # noqa: E731
+            "/api/v1/leads/", WAITLIST, format="json", REMOTE_ADDR="127.0.0.1", HTTP_X_FORWARDED_FOR=ip
+        ).status_code
+        assert [post("203.0.113.1") for _ in range(3)] == [201, 201, 429]
+        assert post("203.0.113.2") == 201
+        cache.clear()
+
+    def test_public_reads_use_their_own_generous_limit(self, api_client):
+        from apps.core.throttling import PublicReadThrottle
+        from apps.gateway.views import CohortListView, ProgramListView
+        from apps.cms.views import PortfolioListView
+        from apps.events.views import EventListView
+
+        for view in (ProgramListView, CohortListView, PortfolioListView, EventListView):
+            assert view.throttle_classes == [PublicReadThrottle]

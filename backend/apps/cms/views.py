@@ -6,6 +6,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.core.pagination import StandardPagination
+from apps.core.throttling import PublicReadThrottle
 
 from .models import Article, PortfolioCompany, SiteSettings, TeamMember, TimelineEntry
 from .serializers import (
@@ -21,6 +22,7 @@ from .serializers import (
 class _Public:
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
+    throttle_classes = [PublicReadThrottle]
     filter_backends = []
 
 

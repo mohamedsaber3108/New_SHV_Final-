@@ -28,5 +28,6 @@ REST_FRAMEWORK = {
         "auth": "1000/minute",
         "leads": "1000/hour",
         "applications": "1000/hour",
+        "public_read": "100000/hour",
     },
 }

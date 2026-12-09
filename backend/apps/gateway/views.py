@@ -4,6 +4,7 @@ from rest_framework import permissions
 from rest_framework.generics import ListAPIView
 
 from apps.core.pagination import StandardPagination
+from apps.core.throttling import PublicReadThrottle
 
 from .models import Cohort, EcosystemEntry, Offering, Program, Stat
 from .serializers import (
@@ -19,6 +20,7 @@ class PublicListView(ListAPIView):
     permission_classes = [permissions.AllowAny]
     # No JWT: a stale token on a public page must not turn into a 401.
     authentication_classes = []
+    throttle_classes = [PublicReadThrottle]
     pagination_class = StandardPagination
     filter_backends = []
 

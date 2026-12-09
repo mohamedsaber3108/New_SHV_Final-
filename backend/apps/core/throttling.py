@@ -13,3 +13,9 @@ class LeadsThrottle(IPRateThrottle):
 
 class ApplicationsThrottle(IPRateThrottle):
     scope = "applications"
+
+
+class PublicReadThrottle(IPRateThrottle):
+    """Public GET endpoints. A visitor's page load makes several calls, so this is generous."""
+
+    scope = "public_read"

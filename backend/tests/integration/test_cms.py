@@ -96,3 +96,11 @@ class TestAdminDashboard:
 
     def test_dashboard_needs_staff(self, client):
         assert client.get("/admin/").status_code == 302
+
+
+@pytest.mark.django_db
+def test_admin_login_lands_on_the_dashboard(admin_user):
+    c = Client()
+    resp = c.post("/admin/login/", {"username": admin_user.email, "password": "Admin1234!"}, follow=True)
+    assert resp.redirect_chain[-1][0] == "/admin/"
+    assert "What the public site shows" in resp.content.decode()
