@@ -268,6 +268,7 @@ class Stat(TimeStampedModel):
     label = models.CharField(max_length=100)
     value = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     verified = models.BooleanField(default=False)
+    prefix = models.CharField(max_length=10, blank=True, default="")
     suffix = models.CharField(max_length=10, blank=True, default="")
 
     class Meta:

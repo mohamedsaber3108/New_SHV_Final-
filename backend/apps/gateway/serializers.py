@@ -65,7 +65,7 @@ class CohortSerializer(serializers.ModelSerializer):
 class StatSerializer(serializers.ModelSerializer):
     class Meta:
         model = Stat
-        fields = ["key", "label", "value", "suffix"]
+        fields = ["key", "label", "value", "prefix", "suffix"]
 
 
 class EcosystemEntrySerializer(serializers.ModelSerializer):

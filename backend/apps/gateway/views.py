@@ -17,6 +17,8 @@ from .serializers import (
 
 class PublicListView(ListAPIView):
     permission_classes = [permissions.AllowAny]
+    # No JWT: a stale token on a public page must not turn into a 401.
+    authentication_classes = []
     pagination_class = StandardPagination
     filter_backends = []
 

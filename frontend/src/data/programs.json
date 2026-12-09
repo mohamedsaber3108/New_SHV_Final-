@@ -1,0 +1,13 @@
+{
+  "_note": "status: target | applied | active | paused. Website shows only 'active'. Benefits are as published by the vendor; re-check before publishing.",
+  "programs": [
+    {"id": "aws-activate", "vendor": "Amazon Web Services", "program": "AWS Activate", "pillar": ["tech", "games"], "category": "cloud", "public_benefit": "Up to $200K credits via Activate Provider (Portfolio tier)", "shv_role": "Activate Provider", "status": "target"},
+    {"id": "nvidia-inception", "vendor": "NVIDIA", "program": "NVIDIA Inception", "pillar": ["tech", "games"], "category": "ai-infra", "public_benefit": "GPU credits, training, engineering support, GTM", "shv_role": "Ecosystem / VC Alliance partner", "status": "target"},
+    {"id": "ms-startups", "vendor": "Microsoft", "program": "Microsoft for Startups", "pillar": ["tech", "games"], "category": "cloud", "public_benefit": "Azure credits; Investor Network referral path", "shv_role": "Investor Network partner", "status": "target"},
+    {"id": "google-startups", "vendor": "Google", "program": "Google for Startups Cloud Program", "pillar": ["tech", "games"], "category": "cloud", "public_benefit": "Up to $200K (Scale), $350K (AI-first) with institutional funding", "shv_role": "Partner", "status": "target"},
+    {"id": "zendesk-startups", "vendor": "Zendesk", "program": "Zendesk for Startups", "pillar": ["tech"], "category": "cx-ai", "public_benefit": "Up to 2 years Suite Professional, up to 50 agents, incl. AI Agents & Copilot (extended term for partner-affiliated startups)", "shv_role": "Accelerator partner", "status": "target"},
+    {"id": "hubspot-startups", "vendor": "HubSpot", "program": "HubSpot for Startups", "pillar": ["tech"], "category": "crm", "public_benefit": "90% off year one", "shv_role": "HSFS partner (SHV Ventures entity only)", "status": "target"},
+    {"id": "epic-megagrants", "vendor": "Epic Games", "program": "Epic MegaGrants", "pillar": ["games"], "category": "engine-grant", "public_benefit": "Grants for Unreal projects", "shv_role": "Applicant support / ecosystem", "status": "target"},
+    {"id": "gplay-indie-africa", "vendor": "Google Play", "program": "Indie Games Fund Africa", "pillar": ["games"], "category": "grant", "public_benefit": "Fund for African studios", "shv_role": "Applicant support / ecosystem", "status": "target"}
+  ]
+}

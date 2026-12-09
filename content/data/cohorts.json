@@ -7,6 +7,6 @@
   "tracks": [
     {"id": "gateway", "label": "Gateway", "gives": "Program benefits", "asks": "Eligibility only"},
     {"id": "paid", "label": "Paid", "gives": "Benefits + implementation at startup pricing", "asks": "Service fee"},
-    {"id": "portfolio", "label": "Portfolio", "gives": "Benefits + implementation + cohort + network", "asks": "Small equity stake (TBD with counsel)"}
+    {"id": "portfolio", "label": "Portfolio", "gives": "Benefits + implementation + cohort + network", "asks": "Equity terms shared during selection"}
   ]
 }

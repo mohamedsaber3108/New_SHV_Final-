@@ -14,8 +14,8 @@
   - [x] 3.1 `src/i18n/` provider, `en.json`, `ar.json`, `useT`, language switcher in navbar/footer _(R10.1)_
   - [x] 3.2 Set `<html lang dir>`; replace physical spacing utilities with logical ones in Navbar, Footer, PageShell _(R10.2)_
   - [x] 3.3 Test direction switch _(R12.3)_
-- [ ] 4. Frontend: data layer
-  - [ ] 4.1 Copy `content/data/*.json` to `src/data/`; `services/gateway.ts` hooks with fallback _(Design)_
+- [x] 4. Frontend: data layer
+  - [x] 4.1 Copy `content/data/*.json` to `src/data/`; `services/gateway.ts` hooks with fallback _(Design)_
 - [ ] 5. Frontend: shared components
   - [ ] 5.1 `HowItWorks`, `ProgramGrid/Card`, `TrackTable`, `CohortList`, `ModelCards`, `PartnerTypeTable`, `TSDFlow`, `GamesTeaser`
   - [ ] 5.2 Data-driven `StatsBar` that hides unverified stats _(R2.2)_

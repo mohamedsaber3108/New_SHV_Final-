@@ -121,6 +121,7 @@ class Command(BaseCommand):
                     "label": row["label"],
                     "value": row.get("value"),
                     "verified": bool(row.get("verified", False)),
+                    "prefix": row.get("prefix", ""),
                     "suffix": row.get("suffix", ""),
                 },
             )
