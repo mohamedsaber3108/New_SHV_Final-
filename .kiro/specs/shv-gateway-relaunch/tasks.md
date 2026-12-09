@@ -1,12 +1,12 @@
 # Implementation Plan
 
-- [ ] 1. Backend: create `gateway` app
-  - [ ] 1.1 Models Vendor, Program, Offering, Partner, Cohort, Enrollment, DealRegistration, Lead, Stat + migrations _(R9.1)_
-  - [ ] 1.2 Admin (unfold) with filters and Lead CSV export _(R9.3)_
-  - [ ] 1.3 Read serializers + viewsets + URLs for programs, offerings, cohorts, stats, ecosystem _(R9.2)_
-  - [ ] 1.4 `LeadCreateView` with per-type validation, throttle `10/hour`, honeypot, confirmation email _(R8.5, R8.6)_
-  - [ ] 1.5 Management command `seed_gateway` reading `content/data/*.json` idempotently _(R9.4)_
-  - [ ] 1.6 Tests for 1.1–1.5 _(R12.3)_
+- [x] 1. Backend: create `gateway` app
+  - [x] 1.1 Models Vendor, Program, Offering, Partner, Cohort, Enrollment, DealRegistration, Lead, Stat + migrations _(R9.1)_
+  - [x] 1.2 Admin (unfold) with filters and Lead CSV export _(R9.3)_
+  - [x] 1.3 Read serializers + viewsets + URLs for programs, offerings, cohorts, stats, ecosystem _(R9.2)_
+  - [x] 1.4 `LeadCreateView` with per-type validation, throttle `10/hour`, honeypot, confirmation email _(R8.5, R8.6)_
+  - [x] 1.5 Management command `seed_gateway` reading `content/data/*.json` idempotently _(R9.4)_
+  - [x] 1.6 Tests for 1.1–1.5 _(R12.3)_
 - [ ] 2. Backend: extend `applications.Application`
   - [ ] 2.1 Add `track`, `cohort` FK, `tools_in_use`, `ai_use_case`, `languages_needed`, M2M `offerings`; deprecate `looking_for` _(R8.1)_
   - [ ] 2.2 Update serializer, admin, tests
