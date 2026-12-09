@@ -120,5 +120,169 @@
         "body": "We will email you as soon as applications open."
       }
     }
+  },
+  "gateway": {
+    "seo": {
+      "title": "Gateway",
+      "description": "One application unlocks the global tech programs SHV operates in MENA & Africa, implemented with you in 30–60 days."
+    },
+    "hero": {
+      "eyebrow": "SHV Gateway",
+      "title": "One application. The global stack, implemented.",
+      "sub": "SHV operates global tech companies' startup programs in MENA & Africa, and works with you to put the technology to use."
+    },
+    "cta": "Apply",
+    "get": {
+      "title": "What you get",
+      "programs": {
+        "title": "Programs",
+        "body": "Credits and discounts from the vendor programs SHV operates."
+      },
+      "implementation": {
+        "title": "Implementation",
+        "body": "30–60 days with SHV Solutions to deploy at least one real use case, such as an AI support agent or a model trained on your data."
+      },
+      "support": {
+        "title": "Local support",
+        "body": "Arabic and French support, and local payment options."
+      },
+      "community": {
+        "title": "Community",
+        "body": "Founders, partners and investors."
+      }
+    },
+    "programs": {
+      "title": "Programs",
+      "intro": "Only programs SHV is active in are listed here.",
+      "emptyTitle": "Programs announced soon",
+      "emptyBody": "We are finalizing vendor programs in these areas. Apply once and we match you when they go live."
+    },
+    "categories": {
+      "cloud-credits": "Cloud",
+      "ai-model-credits": "AI models",
+      "cx-ai": "Customer support & AI agents",
+      "crm": "CRM",
+      "devtools": "Dev tools"
+    },
+    "tracks": {
+      "title": "Three tracks",
+      "track": "Track",
+      "youGet": "You get",
+      "youGive": "You give"
+    },
+    "eligibility": {
+      "title": "Eligibility",
+      "body": "Tech or tech-enabled startup · HQ or operations in MENA or Africa · Pre-seed to Series A. Each vendor applies its own criteria."
+    },
+    "guarantees": {
+      "title": "Our guarantees to startups",
+      "items": {
+        "data": "Your data and models are yours.",
+        "price": "Price lock after credits.",
+        "lockin": "No lock-in: accounts transfer to you if SHV exits.",
+        "sla": "Written SLA."
+      }
+    }
+  },
+  "cohorts": {
+    "seo": {
+      "title": "Cohorts",
+      "description": "Two themed SHV cohorts a year, built around real technology and a working implementation goal. Join the waitlist."
+    },
+    "hero": {
+      "eyebrow": "Cohorts",
+      "title": "Two themed cohorts a year. Built around real technology, not slide decks."
+    },
+    "format": {
+      "title": "Format",
+      "items": {
+        "length": "10–12 weeks of building, then 6 months of support. 10–15 startups per cohort.",
+        "theme": "Each cohort has a theme tied to vendor partners and a working implementation goal.",
+        "demo": "It ends with a Demo Day for investors and vendors."
+      }
+    },
+    "list": {
+      "title": "Cohorts",
+      "empty": "No cohorts are listed yet. Join the waitlist and we will tell you first."
+    },
+    "group": {
+      "open": "Applications open",
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "size": "{n} startups",
+    "weeks": "{n} weeks",
+    "datesTba": "Applications opening soon. Dates to be announced.",
+    "applyUntil": "Apply by {date}",
+    "appsOpenOn": "Applications open {date}",
+    "applicationsOpen": "Applications open",
+    "apply": "Apply to this cohort",
+    "waitlist": {
+      "title": "Get a note when applications open",
+      "body": "Leave your name and email. We write once, when applications open."
+    },
+    "selection": {
+      "title": "How we select",
+      "items": {
+        "team": "Team",
+        "market": "Market clarity",
+        "traction": "Traction signals",
+        "fit": "Fit with the cohort theme",
+        "ready": "Readiness to implement"
+      }
+    },
+    "faq": {
+      "title": "Questions",
+      "items": {
+        "accelerator": {
+          "q": "Is SHV an accelerator?",
+          "a": "We run cohorts, but our core is operating global tech programs and implementing them with startups."
+        },
+        "reseller": {
+          "q": "Is SHV a reseller?",
+          "a": "We distribute some products, but we also implement, support and invest."
+        },
+        "equity": {
+          "q": "Does SHV take equity?",
+          "a": "Only in the Portfolio track."
+        },
+        "remote": {
+          "q": "Is it remote?",
+          "a": "Hybrid, with Cairo as home base."
+        },
+        "countries": {
+          "q": "Can startups from outside Egypt apply?",
+          "a": "Yes. We work across MENA & Africa: Egypt first, then the GCC, Oman and Africa."
+        },
+        "which": {
+          "q": "Which programs are available?",
+          "a": "See the live list on the Gateway page. It shows only programs SHV is active in."
+        },
+        "ends": {
+          "q": "What happens if a vendor partnership ends?",
+          "a": "Your accounts and data stay yours and transfer directly to you."
+        }
+      }
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "The gateway for global technology into MENA & Africa's startups",
+      "description": "SHV runs global tech companies' startup programs across MENA & Africa, implements the technology with startups, and backs the best through cohorts."
+    },
+    "hero": {
+      "eyebrow": "SHV · Start Hub Ventures",
+      "title": "The gateway for global technology into MENA & Africa's startups.",
+      "sub": "We operate the world's leading startup programs in the region, implement them with you, and back the best founders through our cohorts.",
+      "ctaStartup": "Apply as a startup",
+      "ctaVendor": "Partner as a vendor"
+    },
+    "cohorts": {
+      "title": "Cohorts",
+      "body": "Two themed cohorts a year.",
+      "soon": "applications opening soon",
+      "see": "See cohorts",
+      "waitlistTitle": "Join the waitlist"
+    }
   }
 }

@@ -20,6 +20,12 @@ import LoadingScreen from "@/components/LoadingScreen";
 
 /* Code-split routes */
 const HomePage = lazy(() => import("./pages/HomePage"));
+const GatewayPage = lazy(() => import("./pages/GatewayPage"));
+const CohortsPage = lazy(() => import("./pages/CohortsPage"));
+const VendorsPage = lazy(() => import("./pages/VendorsPage"));
+const NetworkPage = lazy(() => import("./pages/NetworkPage"));
+const SolutionsPage = lazy(() => import("./pages/SolutionsPage"));
+const GamesPage = lazy(() => import("./pages/GamesPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
 const EcosystemPage = lazy(() => import("./pages/EcosystemPage"));
@@ -48,6 +54,12 @@ const AnimatedRoutes = () => {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<LazyPage><HomePage /></LazyPage>} />
+        <Route path="/gateway" element={<LazyPage><GatewayPage /></LazyPage>} />
+        <Route path="/cohorts" element={<LazyPage><CohortsPage /></LazyPage>} />
+        <Route path="/vendors" element={<LazyPage><VendorsPage /></LazyPage>} />
+        <Route path="/network" element={<LazyPage><NetworkPage /></LazyPage>} />
+        <Route path="/solutions" element={<LazyPage><SolutionsPage /></LazyPage>} />
+        <Route path="/games" element={<LazyPage><GamesPage /></LazyPage>} />
         <Route path="/about" element={<LazyPage><AboutPage /></LazyPage>} />
         <Route path="/portfolio" element={<LazyPage><PortfolioPage /></LazyPage>} />
         <Route path="/ecosystem" element={<LazyPage><EcosystemPage /></LazyPage>} />

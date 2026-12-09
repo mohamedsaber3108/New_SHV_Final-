@@ -21,11 +21,11 @@
   - [x] 5.2 Data-driven `StatsBar` that hides unverified stats _(R2.2)_
   - [x] 5.3 `LeadForm` with zod schemas per type _(R8.2–R8.4)_
 - [ ] 6. Frontend: pages
-  - [ ] 6.1 `GatewayPage` _(R3)_
-  - [ ] 6.2 `CohortsPage` (from ProgramsPage, keep FAQ) _(R4)_
-  - [ ] 6.3 `VendorsPage` _(R5)_
-  - [ ] 6.4 `NetworkPage` (from EcosystemPage partner parts) _(R6)_
-  - [ ] 6.5 `SolutionsPage`, `GamesPage` _(R7.1, R7.2)_
+  - [x] 6.1 `GatewayPage` _(R3)_
+  - [x] 6.2 `CohortsPage` (from ProgramsPage, keep FAQ) _(R4)_
+  - [x] 6.3 `VendorsPage` _(R5)_
+  - [x] 6.4 `NetworkPage` (from EcosystemPage partner parts) _(R6)_
+  - [x] 6.5 `SolutionsPage`, `GamesPage` _(R7.1, R7.2)_
   - [ ] 6.6 Rewrite `HomePage` sections and copy _(R2)_
   - [ ] 6.7 Update `AboutPage` model + ecosystem filtering _(R7.3)_
   - [ ] 6.8 `ApplyPage` tabs via `?type=` _(R8)_

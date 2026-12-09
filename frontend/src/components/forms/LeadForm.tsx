@@ -13,6 +13,8 @@ interface LeadFormProps {
   type: LeadType;
   /** Values that are not shown as inputs, e.g. { cohort: "c01" } for the waitlist. */
   hidden?: Record<string, string>;
+  /** Initial values for visible fields, e.g. { interest: "studio_services" }. */
+  defaults?: Record<string, string>;
   submitLabel?: string;
   onSuccess?: () => void;
   className?: string;
@@ -22,14 +24,14 @@ const selectClass =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 /** One form component for every lead type. Schema, fields and API body follow `type`. */
-const LeadForm = ({ type, hidden = {}, submitLabel, onSuccess, className = "" }: LeadFormProps) => {
+const LeadForm = ({ type, hidden = {}, defaults = {}, submitLabel, onSuccess, className = "" }: LeadFormProps) => {
   const { t, lang } = useI18n();
   const location = useLocation();
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "throttled" | "network">("idle");
 
   const form = useForm<FieldValues>({
     resolver: zodResolver(leadSchemas[type]),
-    defaultValues: { ...hidden },
+    defaultValues: { ...defaults, ...hidden },
     mode: "onTouched",
   });
   const {
