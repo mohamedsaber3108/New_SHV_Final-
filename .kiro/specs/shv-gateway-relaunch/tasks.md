@@ -20,7 +20,7 @@
   - [x] 5.1 `HowItWorks`, `ProgramGrid/Card`, `TrackTable`, `CohortList`, `ModelCards`, `PartnerTypeTable`, `TSDFlow`, `GamesTeaser`
   - [x] 5.2 Data-driven `StatsBar` that hides unverified stats _(R2.2)_
   - [x] 5.3 `LeadForm` with zod schemas per type _(R8.2–R8.4)_
-- [ ] 6. Frontend: pages
+- [x] 6. Frontend: pages
   - [x] 6.1 `GatewayPage` _(R3)_
   - [x] 6.2 `CohortsPage` (from ProgramsPage, keep FAQ) _(R4)_
   - [x] 6.3 `VendorsPage` _(R5)_
@@ -28,7 +28,7 @@
   - [x] 6.5 `SolutionsPage`, `GamesPage` _(R7.1, R7.2)_
   - [x] 6.6 Rewrite `HomePage` sections and copy _(R2)_
   - [x] 6.7 Update `AboutPage` model + ecosystem filtering _(R7.3)_
-  - [ ] 6.8 `ApplyPage` tabs via `?type=` _(R8)_
+  - [x] 6.8 `ApplyPage` tabs via `?type=` _(R8)_
 - [ ] 7. Navigation and routing
   - [ ] 7.1 New routes, navbar items, mobile sheet, footer _(R1)_
   - [ ] 7.2 Redirects `/programs → /cohorts`, `/ecosystem → /network` _(R1.2)_
