@@ -61,14 +61,18 @@ describe("i18n", () => {
   });
 });
 
+const flatten = (node: unknown, prefix = ""): string[] =>
+  typeof node === "string"
+    ? [prefix]
+    : Object.entries(node as Record<string, unknown>).flatMap(([k, v]) => flatten(v, prefix ? `${prefix}.${k}` : k));
+
 describe("translation files", () => {
-  it("every English key used in navbar and footer exists in Arabic", async () => {
-    const en = (await import("@/i18n/en.json")).default as Record<string, Record<string, string>>;
-    const ar = (await import("@/i18n/ar.json")).default as Record<string, Record<string, string>>;
-    for (const group of Object.keys(en)) {
-      for (const key of Object.keys(en[group])) {
-        expect(ar[group]?.[key], `ar.${group}.${key}`).toBeTruthy();
-      }
-    }
+  it("Arabic has every key English has, and no empty strings", async () => {
+    const en = (await import("@/i18n/en.json")).default;
+    const ar = (await import("@/i18n/ar.json")).default;
+    const arKeys = new Set(flatten(ar));
+    const missing = flatten(en).filter((k) => !arKeys.has(k));
+    expect(missing).toEqual([]);
+    expect(JSON.stringify(ar)).not.toContain('""');
   });
 });

@@ -179,3 +179,31 @@ export const useCohorts = (status?: CohortStatus) =>
 export const useStats = () => useQuery({ queryKey: ["stats"], queryFn: gatewayApi.stats, staleTime: STALE });
 export const useEcosystem = () =>
   useQuery({ queryKey: ["ecosystem"], queryFn: gatewayApi.ecosystem, staleTime: STALE });
+
+// ── Lead capture ───────────────────────────────────────────────────────────────
+
+export interface LeadResult {
+  ok: boolean;
+  /** Field errors from the server (400), keyed by field name. */
+  fieldErrors?: Record<string, string[]>;
+  /** "throttled" (429) or "network" for everything else that failed. */
+  failure?: "throttled" | "network";
+}
+
+export const leadsApi = {
+  async create(body: Record<string, unknown>): Promise<LeadResult> {
+    try {
+      await publicApi.post("/leads/", body);
+      return { ok: true };
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 400) {
+          const errors = error.response.data?.errors;
+          return { ok: false, fieldErrors: errors && typeof errors === "object" ? errors : {} };
+        }
+        if (error.response?.status === 429) return { ok: false, failure: "throttled" };
+      }
+      return { ok: false, failure: "network" };
+    }
+  },
+};

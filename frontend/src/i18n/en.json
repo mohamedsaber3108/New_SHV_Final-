@@ -39,5 +39,86 @@
     "terms": "Terms",
     "dashboard": "Dashboard",
     "built": "Cairo · MENA · Africa"
+  },
+  "form": {
+    "choose": "Choose…",
+    "sending": "Sending…",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "url": "Enter a full link, starting with https://",
+      "number": "Enter a whole number, 1 or more.",
+      "tooLong": "This is too long.",
+      "throttled": "Too many requests from your network. Please try again in an hour.",
+      "network": "We could not send this. Check your connection and try again."
+    },
+    "fields": {
+      "company": "Company",
+      "website": "Website",
+      "product_category": "Product category",
+      "has_startup_program": "We already run a startup program",
+      "startup_program_url": "Startup program link",
+      "mena_presence": "We have a presence in MENA",
+      "interest": "What are you interested in?",
+      "name": "Your name",
+      "role": "Your role",
+      "email": "Work email",
+      "message": "Anything else we should know?",
+      "country": "Country",
+      "locally_registered": "We are a locally registered company",
+      "partner_type": "Partner type",
+      "team_size": "Team size",
+      "certifications": "Certifications (separate with commas)",
+      "engine": "Game engine"
+    },
+    "options": {
+      "vendorInterest": {
+        "operator": "Program Operator",
+        "channel": "Channel (TSD / master agent)",
+        "distributor": "Regional Distributor",
+        "cohort_partner": "Cohort Partner"
+      },
+      "partnerType": {
+        "advisor": "Technology Advisor",
+        "implementation": "Implementation Partner",
+        "country": "Country Partner",
+        "ecosystem": "Ecosystem Partner"
+      },
+      "gamesInterest": {
+        "gateway": "Games Gateway",
+        "studio_services": "SHV Studio services",
+        "cohort": "Games Cohort"
+      }
+    },
+    "title": {
+      "vendor": "Vendor partnership form",
+      "partner": "Partner application form",
+      "games": "SHV Games interest form",
+      "waitlist": "Cohort waitlist form"
+    },
+    "submit": {
+      "vendor": "Talk to partnerships",
+      "partner": "Apply to join the network",
+      "games": "Register interest",
+      "waitlist": "Join the waitlist"
+    },
+    "success": {
+      "vendor": {
+        "title": "Thanks. We have your request.",
+        "body": "The partnerships team will reply to your email."
+      },
+      "partner": {
+        "title": "Thanks. We have your application.",
+        "body": "We will review it and reply to your email."
+      },
+      "games": {
+        "title": "You are on the list.",
+        "body": "We will write to you when SHV Games opens in 2027."
+      },
+      "waitlist": {
+        "title": "You are on the waitlist.",
+        "body": "We will email you as soon as applications open."
+      }
+    }
   }
 }

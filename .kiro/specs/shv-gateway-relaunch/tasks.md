@@ -16,10 +16,10 @@
   - [x] 3.3 Test direction switch _(R12.3)_
 - [x] 4. Frontend: data layer
   - [x] 4.1 Copy `content/data/*.json` to `src/data/`; `services/gateway.ts` hooks with fallback _(Design)_
-- [ ] 5. Frontend: shared components
-  - [ ] 5.1 `HowItWorks`, `ProgramGrid/Card`, `TrackTable`, `CohortList`, `ModelCards`, `PartnerTypeTable`, `TSDFlow`, `GamesTeaser`
-  - [ ] 5.2 Data-driven `StatsBar` that hides unverified stats _(R2.2)_
-  - [ ] 5.3 `LeadForm` with zod schemas per type _(R8.2–R8.4)_
+- [x] 5. Frontend: shared components
+  - [x] 5.1 `HowItWorks`, `ProgramGrid/Card`, `TrackTable`, `CohortList`, `ModelCards`, `PartnerTypeTable`, `TSDFlow`, `GamesTeaser`
+  - [x] 5.2 Data-driven `StatsBar` that hides unverified stats _(R2.2)_
+  - [x] 5.3 `LeadForm` with zod schemas per type _(R8.2–R8.4)_
 - [ ] 6. Frontend: pages
   - [ ] 6.1 `GatewayPage` _(R3)_
   - [ ] 6.2 `CohortsPage` (from ProgramsPage, keep FAQ) _(R4)_
