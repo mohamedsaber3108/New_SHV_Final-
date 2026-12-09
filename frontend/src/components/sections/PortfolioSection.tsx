@@ -2,21 +2,10 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, X, Globe, TrendingUp } from "lucide-react";
+import { companies, type PortfolioCompany } from "@/data/portfolioData";
+import PortfolioEmpty from "@/components/portfolio/PortfolioEmpty";
 
-const companies = [
-  { name: "NeuralCart", desc: "AI-powered retail automation", sector: "AI", stage: "Seed", flag: "🇸🇦", country: "Saudi Arabia", color: "hsl(27 87% 54%)" },
-  { name: "FinFlow", desc: "B2B payments infrastructure", sector: "FinTech", stage: "Series A", flag: "🇦🇪", country: "UAE", color: "hsl(12 72% 48%)" },
-  { name: "GreenStack", desc: "Climate tech solutions", sector: "Climate", stage: "Pre-Seed", flag: "🇪🇬", country: "Egypt", color: "hsl(27 87% 54%)" },
-  { name: "HealthBridge", desc: "Telemedicine platform", sector: "HealthTech", stage: "Seed", flag: "🇳🇬", country: "Nigeria", color: "hsl(12 72% 48%)" },
-  { name: "EduVerse", desc: "Learning management system", sector: "EdTech", stage: "Seed", flag: "🇵🇰", country: "Pakistan", color: "hsl(12 72% 48%)" },
-  { name: "DataHive", desc: "Enterprise data platform", sector: "SaaS", stage: "Series A", flag: "🇮🇳", country: "India", color: "hsl(27 87% 54%)" },
-  { name: "CargoLink", desc: "Logistics optimization", sector: "Logistics", stage: "Seed", flag: "🇸🇦", country: "KSA", color: "hsl(12 72% 48%)" },
-  { name: "MedSynth", desc: "Drug discovery AI", sector: "AI", stage: "Pre-Series A", flag: "🇺🇸", country: "USA", color: "hsl(12 72% 48%)" },
-  { name: "PayRoute", desc: "Cross-border payments", sector: "FinTech", stage: "Seed", flag: "🇬🇭", country: "Ghana", color: "hsl(27 87% 54%)" },
-  { name: "BuildOS", desc: "Construction SaaS", sector: "SaaS", stage: "Seed", flag: "🇧🇷", country: "Brazil", color: "hsl(12 72% 48%)" },
-  { name: "AgriPulse", desc: "AgriTech insights", sector: "AgriTech", stage: "Pre-Seed", flag: "🇰🇪", country: "Kenya", color: "hsl(27 87% 54%)" },
-  { name: "VaultAI", desc: "AI security layer", sector: "AI", stage: "Seed", flag: "🇩🇪", country: "Germany", color: "hsl(12 72% 48%)" },
-];
+type Company = PortfolioCompany;
 
 const filters = ["All", "SaaS", "AI", "FinTech", "HealthTech", "EdTech", "Climate"];
 
@@ -56,7 +45,7 @@ const CompanySheet = ({
   company,
   onClose,
 }: {
-  company: (typeof companies)[0] | null;
+  company: Company | null;
   onClose: () => void;
 }) => {
   if (!company) return null;
@@ -118,9 +107,9 @@ const CompanySheet = ({
   );
 };
 
-const PortfolioSection = () => {
+const PortfolioGrid = () => {
   const [filter, setFilter] = useState("All");
-  const [selected, setSelected] = useState<(typeof companies)[0] | null>(null);
+  const [selected, setSelected] = useState<Company | null>(null);
 
   const filtered = filter === "All" ? companies : companies.filter((c) => c.sector === filter);
 
@@ -234,5 +223,8 @@ const PortfolioSection = () => {
     </section>
   );
 };
+
+/** Home portfolio band. Until the owner verifies companies it shows the "first cohort is forming" note. */
+const PortfolioSection = () => (companies.length === 0 ? <PortfolioEmpty variant="band" /> : <PortfolioGrid />);
 
 export default PortfolioSection;

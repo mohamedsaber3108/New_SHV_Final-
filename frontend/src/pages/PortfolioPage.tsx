@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
+import PortfolioEmpty from "@/components/portfolio/PortfolioEmpty";
 import { companies, sectors, stages, regions } from "@/data/portfolioData";
 import SpotlightCarousel from "@/components/portfolio/SpotlightCarousel";
 import PortfolioMap from "@/components/portfolio/PortfolioMap";
@@ -69,9 +70,22 @@ const PortfolioPage = () => {
     return true;
   });
 
+  if (companies.length === 0) {
+    return (
+      <div>
+        <SEO title="Portfolio" description="Our first SHV cohort is forming. Apply to be part of it." path="/portfolio" />
+        <PortfolioEmpty variant="page" />
+      </div>
+    );
+  }
+
   return (
     <div>
-      <SEO title="Portfolio" description="Explore our portfolio of 24 companies across 12 countries and 10 sectors." path="/portfolio" />
+      <SEO
+        title="Portfolio"
+        description={`Explore our portfolio of ${companies.length} companies across ${new Set(companies.map((c) => c.country)).size} countries.`}
+        path="/portfolio"
+      />
       <section className="relative pt-12 pb-16 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10">
           <motion.h1
@@ -90,7 +104,7 @@ const PortfolioPage = () => {
           >
             <span><strong className="text-foreground font-display">{companies.length}</strong> Companies</span>
             <span className="text-cyan/25">|</span>
-            <span><strong className="text-foreground font-display">12</strong> Countries</span>
+            <span><strong className="text-foreground font-display">{new Set(companies.map((c) => c.country)).size}</strong> Countries</span>
             <span className="text-cyan/25">|</span>
             <span><strong className="text-foreground font-display">{new Set(companies.map(c => c.sector)).size}</strong> Sectors</span>
           </motion.div>

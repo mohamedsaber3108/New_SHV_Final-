@@ -284,5 +284,11 @@
       "see": "See cohorts",
       "waitlistTitle": "Join the waitlist"
     }
+  },
+  "portfolio": {
+    "empty": {
+      "title": "Our first cohort is forming",
+      "body": "We are putting together the first SHV cohort. Apply now and we will contact you about the next steps."
+    }
   }
 }

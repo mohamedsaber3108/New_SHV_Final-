@@ -1,6 +1,7 @@
-import { useRef, useState, useCallback } from "react";
-import { motion } from "framer-motion";
+import { Fragment, useRef, useState, useCallback } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useT } from "@/i18n";
 
 const MagneticButton = ({
   children,
@@ -53,93 +54,63 @@ const wordVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: 0.6 + i * 0.1, duration: 0.5, ease: "easeOut" as const },
+    transition: { delay: 0.3 + i * 0.06, duration: 0.45, ease: "easeOut" as const },
   }),
 };
 
-const AnimatedWords = ({
-  text,
-  startIndex,
-  className,
-}: {
-  text: string;
-  startIndex: number;
-  className?: string;
-}) => (
-  <span className={className}>
+const AnimatedWords = ({ text, reduce }: { text: string; reduce: boolean }) => (
+  <>
     {text.split(" ").map((word, i) => (
-      <motion.span
-        key={i}
-        className="inline-block mr-[0.3em]"
-        custom={startIndex + i}
-        variants={wordVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {word}
-      </motion.span>
+      // The real space between spans keeps the heading text intact for screen readers and copy/paste.
+      <Fragment key={i}>
+        <motion.span className="inline-block" custom={i} variants={wordVariants} initial={reduce ? false : "hidden"} animate="visible">
+          {word}
+        </motion.span>{" "}
+      </Fragment>
     ))}
-  </span>
+  </>
 );
 
-const BlinkingCursor = () => (
-  <motion.span
-    className="inline-block w-[2px] h-[1em] bg-cyan ml-1 align-middle"
-    animate={{ opacity: [1, 0, 1] }}
-    transition={{ duration: 1, repeat: Infinity }}
-  />
-);
+const focusRing =
+  " focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const HeroContent = () => {
+  const t = useT();
+  const reduce = useReducedMotion() ?? false;
   return (
     <div className="flex flex-col justify-center z-10 max-w-2xl">
-      <motion.div
-        className="mb-6"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-      >
-        <span className="font-mono text-[11px] tracking-[0.35em] uppercase text-primary/80">
-          Venture Studio × Venture Lab
-        </span>
-        <BlinkingCursor />
-      </motion.div>
+      <p className="mb-6 font-mono text-[11px] tracking-[0.35em] uppercase text-primary/80">{t("home.hero.eyebrow")}</p>
 
-      <h1 className="font-display font-bold text-[52px] md:text-[78px] lg:text-[96px] leading-[1.02] tracking-tight mb-8">
-        <AnimatedWords text="Where Ecosystems" startIndex={0} className="text-foreground block" />
-        <AnimatedWords text="Converge," startIndex={2} className="text-primary italic block" />
-        <AnimatedWords text="Ventures Are Born" startIndex={3} className="text-foreground block" />
+      <h1 className="font-display font-bold text-[38px] sm:text-5xl md:text-6xl lg:text-[64px] leading-[1.1] tracking-tight mb-8 text-foreground">
+        <AnimatedWords text={t("home.hero.title")} reduce={reduce} />
       </h1>
 
       <motion.p
         className="font-body text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl"
-        initial={{ opacity: 0, y: 20 }}
+        initial={reduce ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
+        transition={{ delay: 0.9, duration: 0.6 }}
       >
-        We build, invest & scale startups across borders.{" "}
-        <span className="text-primary font-medium">Sector-agnostic.</span>{" "}
-        <span className="text-foreground/80 font-medium">Community-driven.</span>{" "}
-        <span className="text-primary font-medium">Impact-first.</span>
+        {t("home.hero.sub")}
       </motion.p>
 
       <motion.div
         className="flex flex-wrap gap-4"
-        initial={{ opacity: 0, y: 20 }}
+        initial={reduce ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
+        transition={{ delay: 1.1, duration: 0.5 }}
       >
         <MagneticButton
-          to="/portfolio"
-          className="inline-block px-8 py-3.5 rounded-lg bg-gradient-to-r from-cyan via-blue to-purple text-cyan-foreground font-body font-medium text-sm tracking-wide hover:shadow-[0_0_24px_rgba(232,146,42,0.2)] transition-shadow duration-300"
+          to="/apply?type=startup"
+          className={"inline-block px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-body font-medium text-sm tracking-wide hover:opacity-90 transition-opacity duration-300" + focusRing}
         >
-          Explore Our Portfolio
+          {t("home.hero.ctaStartup")}
         </MagneticButton>
         <MagneticButton
-          to="/apply"
-          className="inline-block px-8 py-3.5 rounded-lg glass border-glow font-body text-sm tracking-wide text-cyan hover:shadow-[0_0_20px_rgba(232,146,42,0.12)] transition-shadow duration-300"
+          to="/vendors#contact"
+          className={"inline-block px-8 py-3.5 rounded-lg border border-primary/40 font-body text-sm tracking-wide text-primary hover:bg-primary/10 transition-colors duration-300" + focusRing}
         >
-          Apply for Investment
+          {t("home.hero.ctaVendor")}
         </MagneticButton>
       </motion.div>
     </div>
