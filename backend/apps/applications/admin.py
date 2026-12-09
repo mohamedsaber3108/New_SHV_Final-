@@ -17,10 +17,11 @@ class ApplicationAdmin(UnfoldModelAdmin):
         "user",
         "created_at",
     ]
-    list_filter = ["status", "sector", "stage"]
+    list_filter = ["status", "sector", "stage", "track", "cohort"]
+    filter_horizontal = ["offerings"]
     search_fields = ["startup_name", "founder1_name", "user__email"]
     ordering = ["-created_at"]
-    readonly_fields = ["uuid", "created_at", "updated_at"]
+    readonly_fields = ["uuid", "looking_for", "created_at", "updated_at"]  # looking_for is deprecated
     compressed_fields = True
     warn_unsaved_form = True
 
@@ -47,7 +48,13 @@ class ApplicationAdmin(UnfoldModelAdmin):
         ("Traction & Ask", {
             "fields": (
                 "mrr_arr", "num_users", "key_milestone",
-                "looking_for", "hear_about_us", "anything_else",
+                "looking_for", "offerings", "hear_about_us", "anything_else",
+            )
+        }),
+        ("Gateway", {
+            "fields": (
+                "track", "cohort", "tools_in_use", "ai_use_case",
+                "languages_needed", "contact_email",
             )
         }),
         ("Review", {

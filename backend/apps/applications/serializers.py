@@ -1,11 +1,30 @@
 """Serializers for the applications app."""
 from rest_framework import serializers
 
+from apps.gateway.models import Cohort, Offering
+
 from .models import Application
+
+LANGUAGES = ["en", "ar", "fr"]
 
 
 class ApplicationSerializer(serializers.ModelSerializer):
     """Full application serializer — used for create and read."""
+
+    offerings = serializers.SlugRelatedField(
+        many=True, slug_field="slug", queryset=Offering.objects.all(), required=False
+    )
+    cohort = serializers.SlugRelatedField(
+        slug_field="key", queryset=Cohort.objects.all(), required=False, allow_null=True
+    )
+    tools_in_use = serializers.ListField(
+        child=serializers.CharField(max_length=100), required=False, max_length=50
+    )
+    languages_needed = serializers.ListField(
+        child=serializers.ChoiceField(choices=LANGUAGES), required=False, max_length=5
+    )
+    language = serializers.ChoiceField(choices=["en", "ar"], required=False, write_only=True, default="en")
+    hp = serializers.CharField(required=False, allow_blank=True, write_only=True, default="")
 
     class Meta:
         model = Application
@@ -36,6 +55,15 @@ class ApplicationSerializer(serializers.ModelSerializer):
             "num_users",
             "key_milestone",
             "looking_for",
+            "offerings",
+            "track",
+            "cohort",
+            "tools_in_use",
+            "ai_use_case",
+            "languages_needed",
+            "contact_email",
+            "language",
+            "hp",
             "hear_about_us",
             "anything_else",
             "status",
@@ -43,28 +71,30 @@ class ApplicationSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["uuid", "status", "admin_notes", "created_at", "updated_at"]
+        read_only_fields = [
+            "uuid", "status", "admin_notes", "created_at", "updated_at",
+            "looking_for",  # deprecated, replaced by `offerings`
+        ]
 
     def validate_startup_name(self, value):
         if not value.strip():
             raise serializers.ValidationError("Startup name is required.")
         return value.strip()
 
-    def validate_looking_for(self, value):
-        valid = ["cloud", "consulting", "saas", "program", "network", "cash"]
-        if not isinstance(value, list):
-            raise serializers.ValidationError("Must be a list.")
-        for item in value:
-            if item not in valid:
-                raise serializers.ValidationError(f"'{item}' is not a valid option.")
-        return value
-
     def validate(self, attrs):
-        # Require at least one "looking for" option
-        looking_for = attrs.get("looking_for", [])
-        if not looking_for:
-            raise serializers.ValidationError({"looking_for": "Select at least one option."})
+        # Offerings are required only once the admin has defined at least one.
+        if Offering.objects.exists() and not attrs.get("offerings"):
+            raise serializers.ValidationError({"offerings": "Select at least one option."})
+        # Anonymous applicants need an email so we can confirm receipt.
+        request = self.context.get("request")
+        if request is not None and not request.user.is_authenticated and not attrs.get("contact_email"):
+            raise serializers.ValidationError({"contact_email": "Email is required."})
         return attrs
+
+    def create(self, validated_data):
+        validated_data.pop("language", None)
+        validated_data.pop("hp", None)
+        return super().create(validated_data)
 
 
 class ApplicationStatusUpdateSerializer(serializers.ModelSerializer):

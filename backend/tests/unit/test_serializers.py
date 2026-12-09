@@ -88,6 +88,7 @@ class TestChangePasswordSerializer:
         assert s.is_valid(), s.errors
 
 
+@pytest.mark.django_db
 class TestApplicationSerializer:
     def test_valid_application(self):
         data = {
@@ -112,19 +113,15 @@ class TestApplicationSerializer:
         assert not s.is_valid()
         assert "startup_name" in s.errors
 
-    def test_empty_looking_for(self):
-        data = {
-            "startup_name": "Acme",
-            "looking_for": [],
-        }
-        s = ApplicationSerializer(data=data)
-        assert not s.is_valid()
-        assert "looking_for" in s.errors
+    def test_looking_for_is_ignored_on_input(self):
+        s = ApplicationSerializer(data={"startup_name": "Acme", "looking_for": ["invalid_option"]})
+        assert s.is_valid(), s.errors
+        assert "looking_for" not in s.validated_data
 
-    def test_invalid_looking_for_option(self):
-        data = {
-            "startup_name": "Acme",
-            "looking_for": ["invalid_option"],
-        }
-        s = ApplicationSerializer(data=data)
+    def test_offerings_required_when_catalog_exists(self):
+        from apps.gateway.models import Offering
+
+        Offering.objects.create(slug="crm", label="CRM")
+        s = ApplicationSerializer(data={"startup_name": "Acme"})
         assert not s.is_valid()
+        assert "offerings" in s.errors

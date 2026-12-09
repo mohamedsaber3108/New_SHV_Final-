@@ -7,9 +7,9 @@
   - [x] 1.4 `LeadCreateView` with per-type validation, throttle `10/hour`, honeypot, confirmation email _(R8.5, R8.6)_
   - [x] 1.5 Management command `seed_gateway` reading `content/data/*.json` idempotently _(R9.4)_
   - [x] 1.6 Tests for 1.1–1.5 _(R12.3)_
-- [ ] 2. Backend: extend `applications.Application`
-  - [ ] 2.1 Add `track`, `cohort` FK, `tools_in_use`, `ai_use_case`, `languages_needed`, M2M `offerings`; deprecate `looking_for` _(R8.1)_
-  - [ ] 2.2 Update serializer, admin, tests
+- [x] 2. Backend: extend `applications.Application`
+  - [x] 2.1 Add `track`, `cohort` FK, `tools_in_use`, `ai_use_case`, `languages_needed`, M2M `offerings`; deprecate `looking_for` _(R8.1)_
+  - [x] 2.2 Update serializer, admin, tests
 - [ ] 3. Frontend: i18n foundation
   - [ ] 3.1 `src/i18n/` provider, `en.json`, `ar.json`, `useT`, language switcher in navbar/footer _(R10.1)_
   - [ ] 3.2 Set `<html lang dir>`; replace physical spacing utilities with logical ones in Navbar, Footer, PageShell _(R10.2)_
