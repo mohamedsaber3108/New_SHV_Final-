@@ -32,6 +32,13 @@ class ApplicationSubmitView(APIView):
                 {"success": True, "data": None, "message": "Application submitted successfully.", "errors": None},
                 status=status.HTTP_201_CREATED,
             )
+        from apps.cms.models import SiteSettings
+
+        if SiteSettings.load().applications_paused:
+            return Response(
+                {"success": False, "data": None, "message": "Applications are paused.", "errors": {"detail": ["paused"]}},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
         serializer = ApplicationSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         user = request.user if request.user.is_authenticated else None

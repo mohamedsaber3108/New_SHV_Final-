@@ -7,6 +7,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from decouple import Csv, config
+from django.urls import reverse_lazy
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -49,6 +50,7 @@ INSTALLED_APPS = [
     "apps.applications",
     "apps.events",
     "apps.gateway",
+    "apps.cms",
 ]
 
 MIDDLEWARE = [
@@ -242,6 +244,63 @@ UNFOLD = {
             "900": "103 50 14",
             "950": "55 25 5",
         },
+    },
+    "DASHBOARD_CALLBACK": "apps.cms.dashboard.dashboard_callback",
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": True,
+        "navigation": [
+            {
+                "title": "Overview",
+                "items": [
+                    {"title": "Dashboard", "icon": "dashboard", "link": reverse_lazy("admin:index")},
+                    {"title": "Site settings", "icon": "tune", "link": reverse_lazy("admin:cms_sitesettings_changelist")},
+                ],
+            },
+            {
+                "title": "Inbox",
+                "items": [
+                    {"title": "Startup applications", "icon": "inbox", "link": reverse_lazy("admin:applications_application_changelist")},
+                    {"title": "Leads (vendors, partners, games, waitlist)", "icon": "contact_mail", "link": reverse_lazy("admin:gateway_lead_changelist")},
+                ],
+            },
+            {
+                "title": "Gateway",
+                "items": [
+                    {"title": "Programs", "icon": "apps", "link": reverse_lazy("admin:gateway_program_changelist")},
+                    {"title": "Vendors", "icon": "domain", "link": reverse_lazy("admin:gateway_vendor_changelist")},
+                    {"title": "Offerings (apply form options)", "icon": "checklist", "link": reverse_lazy("admin:gateway_offering_changelist")},
+                    {"title": "Cohorts", "icon": "groups", "link": reverse_lazy("admin:gateway_cohort_changelist")},
+                    {"title": "Enrollments", "icon": "how_to_reg", "link": reverse_lazy("admin:gateway_enrollment_changelist")},
+                    {"title": "Implementation milestones", "icon": "flag", "link": reverse_lazy("admin:gateway_implementationmilestone_changelist")},
+                ],
+            },
+            {
+                "title": "Partner network",
+                "items": [
+                    {"title": "Partners", "icon": "handshake", "link": reverse_lazy("admin:gateway_partner_changelist")},
+                    {"title": "Deal registrations", "icon": "receipt_long", "link": reverse_lazy("admin:gateway_dealregistration_changelist")},
+                ],
+            },
+            {
+                "title": "Site content",
+                "items": [
+                    {"title": "Stats bar", "icon": "bar_chart", "link": reverse_lazy("admin:gateway_stat_changelist")},
+                    {"title": "Ecosystem logos", "icon": "hub", "link": reverse_lazy("admin:gateway_ecosystementry_changelist")},
+                    {"title": "Portfolio companies", "icon": "rocket_launch", "link": reverse_lazy("admin:cms_portfoliocompany_changelist")},
+                    {"title": "Team", "icon": "badge", "link": reverse_lazy("admin:cms_teammember_changelist")},
+                    {"title": "Timeline", "icon": "timeline", "link": reverse_lazy("admin:cms_timelineentry_changelist")},
+                    {"title": "Insights", "icon": "article", "link": reverse_lazy("admin:cms_article_changelist")},
+                    {"title": "Events", "icon": "event", "link": reverse_lazy("admin:events_event_changelist")},
+                ],
+            },
+            {
+                "title": "Users",
+                "items": [
+                    {"title": "Users", "icon": "person", "link": reverse_lazy("admin:accounts_user_changelist")},
+                ],
+            },
+        ],
     },
     "TABS": [],
 }

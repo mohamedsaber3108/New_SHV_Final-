@@ -10,9 +10,12 @@ class EventSerializer(serializers.ModelSerializer):
         fields = [
             "uuid",
             "title",
+            "title_ar",
             "date",
             "location",
             "description",
+            "description_ar",
+            "registration_url",
             "tags",
             "is_published",
             "created_at",

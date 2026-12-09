@@ -32,6 +32,16 @@ class VendorAdmin(BaseAdmin):
     list_filter = ["status", "relationship", "exclusivity"]
     search_fields = ["name", "category"]
     readonly_fields = ["uuid", "created_at", "updated_at"]
+    actions = ["mark_active", "mark_paused"]
+
+    @action(description="Mark selected as active")
+    def mark_active(self, request, queryset):
+        self.message_user(request, f"{queryset.update(status='active')} vendor(s) active.")
+
+    @action(description="Mark selected as paused")
+    def mark_paused(self, request, queryset):
+        self.message_user(request, f"{queryset.update(status='paused')} vendor(s) paused.")
+
 
 
 @admin.register(Program)
@@ -40,6 +50,17 @@ class ProgramAdmin(BaseAdmin):
     list_filter = ["status", "category", "vendor"]
     search_fields = ["name", "key", "vendor__name"]
     readonly_fields = ["uuid", "created_at", "updated_at"]
+    list_editable = ["status"]
+    actions = ["publish", "pause"]
+
+    @action(description="Publish on Gateway (status active)")
+    def publish(self, request, queryset):
+        self.message_user(request, f"{queryset.update(status='active')} program(s) now live on Gateway.")
+
+    @action(description="Remove from Gateway (status paused)")
+    def pause(self, request, queryset):
+        self.message_user(request, f"{queryset.update(status='paused')} program(s) hidden.")
+
 
 
 @admin.register(Offering)
@@ -64,6 +85,8 @@ class CohortAdmin(BaseAdmin):
     list_filter = ["status", "pillar"]
     search_fields = ["name", "theme", "key"]
     readonly_fields = ["uuid", "created_at", "updated_at"]
+    list_editable = ["status", "apply_open", "apply_close"]
+
 
 
 @admin.register(Enrollment)
@@ -87,7 +110,20 @@ class LeadAdmin(BaseAdmin):
     list_filter = ["status", "type", "country"]
     search_fields = ["name", "email", "company"]
     readonly_fields = ["uuid", "created_at", "updated_at"]
-    actions = ["export_csv"]
+    actions = ["export_csv", "mark_contacted", "mark_qualified", "mark_closed"]
+    list_editable = ["status"]
+
+    @action(description="Mark selected as contacted")
+    def mark_contacted(self, request, queryset):
+        self.message_user(request, f"{queryset.update(status='contacted')} lead(s) contacted.")
+
+    @action(description="Mark selected as qualified")
+    def mark_qualified(self, request, queryset):
+        self.message_user(request, f"{queryset.update(status='qualified')} lead(s) qualified.")
+
+    @action(description="Mark selected as closed")
+    def mark_closed(self, request, queryset):
+        self.message_user(request, f"{queryset.update(status='closed')} lead(s) closed.")
 
     @action(description="Export selected leads to CSV")
     def export_csv(self, request, queryset):
@@ -125,6 +161,8 @@ class StatAdmin(BaseAdmin):
     list_display = ["key", "label", "value", "verified"]
     list_filter = ["verified"]
     readonly_fields = ["uuid", "created_at", "updated_at"]
+    list_editable = ["value", "verified"]
+
 
 
 @admin.register(EcosystemEntry)
@@ -133,6 +171,8 @@ class EcosystemEntryAdmin(BaseAdmin):
     list_filter = ["status", "type"]
     search_fields = ["name"]
     readonly_fields = ["uuid", "created_at", "updated_at"]
+    list_editable = ["status"]
+
 
 
 @admin.register(ImplementationMilestone)

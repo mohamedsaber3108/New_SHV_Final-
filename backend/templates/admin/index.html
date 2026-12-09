@@ -1,0 +1,102 @@
+{% extends 'admin/base.html' %}
+{% load i18n %}
+
+{% block breadcrumbs %}{% endblock %}
+{% block title %}Dashboard | {{ site_title|default:_('Django site admin') }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+
+{% block content %}
+<div class="flex flex-col gap-8">
+
+  {# ── Headline numbers ── #}
+  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    {% for k in kpis %}
+      <a href="{{ k.link }}" class="block bg-white border rounded p-6 shadow-sm hover:border-primary-500 dark:bg-base-900 dark:border-base-800">
+        <p class="text-sm text-base-500 dark:text-base-400">{{ k.label }}</p>
+        <p class="mt-2 text-3xl font-semibold text-font-important-light dark:text-font-important-dark">{{ k.value }}</p>
+        <p class="mt-1 text-xs text-base-500 dark:text-base-400">{{ k.sub }}</p>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="grid gap-8 xl:grid-cols-2">
+    {# ── What is live on the site ── #}
+    <div class="bg-white border rounded shadow-sm dark:bg-base-900 dark:border-base-800">
+      <h2 class="border-b px-6 py-4 font-semibold text-font-important-light dark:text-font-important-dark dark:border-base-800">What the public site shows</h2>
+      <p class="px-6 pt-4 text-sm text-base-500 dark:text-base-400">Nothing is shown until you confirm it. "Waiting" opens the items still hidden.</p>
+      <table class="w-full text-sm mt-2">
+        <thead><tr class="text-left text-base-500"><th class="px-6 py-2 font-medium">Section</th><th class="px-6 py-2 font-medium">Live</th><th class="px-6 py-2 font-medium">Waiting</th></tr></thead>
+        <tbody>
+          {% for r in published %}
+            <tr class="border-t dark:border-base-800">
+              <td class="px-6 py-3">{{ r.name }}</td>
+              <td class="px-6 py-3 font-semibold {% if r.live %}text-green-600{% else %}text-base-400{% endif %}">{{ r.live }}</td>
+              <td class="px-6 py-3">{% if r.waiting %}<a class="text-primary-600 underline" href="{{ r.link }}">{{ r.waiting }} to review</a>{% else %}<span class="text-base-400">0</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {# ── Pipeline ── #}
+    <div class="flex flex-col gap-8">
+      <div class="bg-white border rounded shadow-sm dark:bg-base-900 dark:border-base-800">
+        <h2 class="border-b px-6 py-4 font-semibold text-font-important-light dark:text-font-important-dark dark:border-base-800">Leads by type</h2>
+        <div class="grid grid-cols-2 gap-4 p-6 md:grid-cols-4">
+          {% for x in leads_by_type %}
+            <a href="{{ x.link }}" class="block rounded border p-4 hover:border-primary-500 dark:border-base-800">
+              <p class="text-2xl font-semibold">{{ x.value }}</p><p class="text-xs text-base-500">{{ x.label }}</p>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="bg-white border rounded shadow-sm dark:bg-base-900 dark:border-base-800">
+        <h2 class="border-b px-6 py-4 font-semibold text-font-important-light dark:text-font-important-dark dark:border-base-800">Applications by status</h2>
+        <div class="grid grid-cols-2 gap-4 p-6 md:grid-cols-5">
+          {% for x in apps_by_status %}
+            <a href="{{ x.link }}" class="block rounded border p-4 hover:border-primary-500 dark:border-base-800">
+              <p class="text-2xl font-semibold">{{ x.value }}</p><p class="text-xs text-base-500">{{ x.label }}</p>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-8 xl:grid-cols-2">
+    <div class="bg-white border rounded shadow-sm dark:bg-base-900 dark:border-base-800">
+      <h2 class="border-b px-6 py-4 font-semibold text-font-important-light dark:text-font-important-dark dark:border-base-800">Latest leads</h2>
+      <ul class="divide-y dark:divide-base-800">
+        {% for x in latest_leads %}
+          <li><a href="{{ x.link }}" class="flex justify-between px-6 py-3 text-sm hover:bg-base-50 dark:hover:bg-white/[.02]"><span>{{ x.who }} <span class="text-base-500">· {{ x.type }}</span></span><span class="text-base-500">{{ x.when|timesince }}</span></a></li>
+        {% empty %}
+          <li class="px-6 py-4 text-sm text-base-500">No leads yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="bg-white border rounded shadow-sm dark:bg-base-900 dark:border-base-800">
+      <h2 class="border-b px-6 py-4 font-semibold text-font-important-light dark:text-font-important-dark dark:border-base-800">Latest applications</h2>
+      <ul class="divide-y dark:divide-base-800">
+        {% for x in latest_apps %}
+          <li><a href="{{ x.link }}" class="flex justify-between px-6 py-3 text-sm hover:bg-base-50 dark:hover:bg-white/[.02]"><span>{{ x.who }} <span class="text-base-500">· {{ x.type }}</span></span><span class="text-base-500">{{ x.when|timesince }}</span></a></li>
+        {% empty %}
+          <li class="px-6 py-4 text-sm text-base-500">No applications yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  {# ── Site switches ── #}
+  <div class="bg-white border rounded shadow-sm p-6 dark:bg-base-900 dark:border-base-800">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="font-semibold text-font-important-light dark:text-font-important-dark">Site switches</h2>
+        <p class="mt-1 text-sm text-base-500">
+          Games {{ site.show_games|yesno:"on,off" }} · Insights {{ site.show_insights|yesno:"on,off" }} · Events {{ site.show_events|yesno:"on,off" }} · Invest {{ site.show_invest|yesno:"on,off" }} · Applications {{ site.applications_paused|yesno:"paused,open" }}{% if site.announcement %} · Announcement: “{{ site.announcement }}”{% endif %}
+        </p>
+      </div>
+      <a href="{{ site_link }}" class="rounded bg-primary-600 px-4 py-2 text-sm font-medium text-white">Edit site settings</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

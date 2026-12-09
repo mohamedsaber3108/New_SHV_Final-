@@ -18,7 +18,7 @@ class EventAdmin(UnfoldModelAdmin):
 
     fieldsets = (
         (None, {
-            "fields": ("uuid", "title", "date", "location", "description", "tags", "is_published")
+            "fields": ("uuid", "title", "title_ar", "date", "location", "description", "description_ar", "registration_url", "tags", "is_published")
         }),
         ("Metadata", {
             "fields": ("created_at", "updated_at")
