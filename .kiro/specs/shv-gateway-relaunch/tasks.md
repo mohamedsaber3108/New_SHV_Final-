@@ -29,9 +29,9 @@
   - [x] 6.6 Rewrite `HomePage` sections and copy _(R2)_
   - [x] 6.7 Update `AboutPage` model + ecosystem filtering _(R7.3)_
   - [x] 6.8 `ApplyPage` tabs via `?type=` _(R8)_
-- [ ] 7. Navigation and routing
-  - [ ] 7.1 New routes, navbar items, mobile sheet, footer _(R1)_
-  - [ ] 7.2 Redirects `/programs → /cohorts`, `/ecosystem → /network` _(R1.2)_
+- [x] 7. Navigation and routing
+  - [x] 7.1 New routes, navbar items, mobile sheet, footer _(R1)_
+  - [x] 7.2 Redirects `/programs → /cohorts`, `/ecosystem → /network` _(R1.2)_
 - [ ] 8. Arabic content pass for navbar, footer, Home hero, Gateway, Cohorts, Apply _(R10.3)_
 - [ ] 9. SEO components per page (EN/AR) _(R12.2)_
 - [ ] 10. QA: run backend + frontend tests, Lighthouse mobile on Home and Gateway, RTL check at 375px and 1440px, regression check on existing routes _(R12)_

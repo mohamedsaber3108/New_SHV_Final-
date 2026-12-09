@@ -30,15 +30,15 @@
     "company": "Company",
     "resources": "Resources",
     "products": "Gateway",
-    "newsletterTitle": "Newsletter",
-    "newsletterBody": "Cohort dates and new programs, no spam.",
-    "emailPlaceholder": "your@email.com",
-    "subscribe": "Subscribe",
     "rights": "All rights reserved.",
     "privacy": "Privacy",
     "terms": "Terms",
     "dashboard": "Dashboard",
-    "built": "Cairo · MENA · Africa"
+    "built": "Cairo · MENA · Africa",
+    "join": "Join SHV",
+    "joinStartup": "Apply as a startup",
+    "joinVendor": "Partner as a vendor",
+    "joinPartner": "Join the network"
   },
   "form": {
     "choose": "Choose…",
@@ -406,5 +406,14 @@
       "stepOf": "Step {n} of 5 — {name}",
       "doneBody": "We will review your application and be in touch by email."
     }
+  },
+  "legal": {
+    "terms": {
+      "title": "Terms"
+    },
+    "privacy": {
+      "title": "Privacy"
+    },
+    "body": "This page is being prepared. The full text will be published here."
   }
 }

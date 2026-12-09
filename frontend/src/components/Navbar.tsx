@@ -1,176 +1,185 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { ChevronDown, Menu, User } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { useT } from "@/i18n";
-
-// Interim list: replaced by the new IA in task 7.1.
-const navLinks = [
-  { key: "nav.about", path: "/about" },
-  { key: "nav.portfolio", path: "/portfolio" },
-  { key: "nav.network", path: "/ecosystem" },
-  { key: "nav.cohorts", path: "/programs" },
-  { key: "nav.events", path: "/events" },
-  { key: "nav.insights", path: "/insights" },
-];
+import { MORE_NAV, PRIMARY_NAV, isActivePath } from "./navItems";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useI18n } from "@/i18n";
 
 const DiamondIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="shrink-0">
-    <path
-      d="M10 1L19 10L10 19L1 10L10 1Z"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      fill="none"
-      className="text-cyan"
-    />
-    <path
-      d="M10 5L15 10L10 15L5 10L10 5Z"
-      fill="currentColor"
-      className="text-cyan"
-      opacity="0.4"
-    />
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="shrink-0" aria-hidden="true">
+    <path d="M10 1L19 10L10 19L1 10L10 1Z" stroke="currentColor" strokeWidth="1.5" fill="none" className="text-cyan" />
+    <path d="M10 5L15 10L10 15L5 10L10 5Z" fill="currentColor" className="text-cyan" opacity="0.4" />
   </svg>
 );
 
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+const iconButton =
+  "flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:border-primary/30 hover:text-foreground " +
+  focusRing;
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [logoHovered, setLogoHovered] = useState(false);
-  const location = useLocation();
-  const t = useT();
+  const { pathname } = useLocation();
+  const { t, dir } = useI18n();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
+  // Close the sheet after any navigation.
+  useEffect(() => setSheetOpen(false), [pathname]);
+
+  const moreActive = MORE_NAV.some((i) => isActivePath(pathname, i.path));
 
   return (
-    <>
-      <nav
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? "glass border-b border-cyan/15 backdrop-blur-xl"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <Link
-            to="/"
-            dir="ltr"
-            className="flex items-center gap-2 group"
-            onMouseEnter={() => setLogoHovered(true)}
-            onMouseLeave={() => setLogoHovered(false)}
+    <nav
+      aria-label={t("nav.main")}
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        scrolled ? "glass border-b border-cyan/15 backdrop-blur-xl" : "bg-transparent"
+      }`}
+    >
+      <div className="container mx-auto flex h-16 items-center justify-between gap-4 px-6">
+        <Link
+          to="/"
+          dir="ltr"
+          className={`group flex items-center gap-2 rounded ${focusRing}`}
+          onMouseEnter={() => setLogoHovered(true)}
+          onMouseLeave={() => setLogoHovered(false)}
+          aria-label="SHV — Start Hub Ventures"
+        >
+          <DiamondIcon />
+          <span className="font-display text-xl font-bold text-foreground">SHV</span>
+          <motion.span
+            className="hidden overflow-hidden whitespace-nowrap font-display text-sm text-text-secondary lg:inline"
+            initial={false}
+            animate={{ width: logoHovered ? "auto" : 0, opacity: logoHovered ? 1 : 0 }}
+            transition={{ duration: 0.3 }}
+            aria-hidden="true"
           >
-            <DiamondIcon />
-            <span className="font-display font-bold text-xl text-foreground">
-              SHV
-            </span>
-            <motion.span
-              className="font-display text-sm text-text-secondary overflow-hidden whitespace-nowrap"
-              initial={false}
-              animate={{ width: logoHovered ? "auto" : 0, opacity: logoHovered ? 1 : 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              tart Hub Ventures
-            </motion.span>
-          </Link>
+            tart Hub Ventures
+          </motion.span>
+        </Link>
 
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
-              return (
+        {/* Desktop: five sections, a More menu, then Apply and a compact icon group */}
+        <ul className="hidden items-center gap-7 lg:flex">
+          {PRIMARY_NAV.map((item) => {
+            const active = isActivePath(pathname, item.path);
+            return (
+              <li key={item.path}>
                 <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`relative font-body text-sm tracking-wide py-1 transition-colors duration-200 ${
-                    isActive ? "text-cyan" : "text-text-secondary hover:text-foreground"
+                  to={item.path}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative rounded py-1 font-body text-sm tracking-wide transition-colors duration-200 ${focusRing} ${
+                    active ? "text-cyan" : "text-text-secondary hover:text-foreground"
                   }`}
                 >
-                  {t(link.key)}
+                  {t(item.key)}
                   <span
-                    className={`absolute bottom-0 start-0 h-px bg-cyan transition-all duration-300 ${
-                      isActive ? "w-full" : "w-0"
-                    }`}
-                  />
-                  <span className="absolute bottom-0 start-0 h-px bg-cyan w-0 group-hover:w-full transition-all duration-300 hover:w-full" 
-                    style={{ width: isActive ? '100%' : undefined }}
+                    className={`absolute bottom-0 start-0 h-px bg-cyan transition-all duration-300 ${active ? "w-full" : "w-0"}`}
                   />
                 </Link>
-              );
-            })}
-          </div>
+              </li>
+            );
+          })}
+          <li>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                className={`flex items-center gap-1 rounded py-1 font-body text-sm tracking-wide transition-colors duration-200 ${focusRing} ${
+                  moreActive ? "text-cyan" : "text-text-secondary hover:text-foreground"
+                }`}
+              >
+                {t("nav.more")}
+                <ChevronDown size={14} aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-[10rem]">
+                {MORE_NAV.map((item) => (
+                  <DropdownMenuItem key={item.path} asChild>
+                    <Link to={item.path} aria-current={isActivePath(pathname, item.path) ? "page" : undefined}>
+                      {t(item.key)}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </li>
+        </ul>
 
-          <div className="hidden lg:flex items-center gap-4">
-            <LanguageSwitcher />
-            <ThemeToggle />
-            <Link
-              to="/login"
-              className="font-body text-sm text-text-secondary hover:text-foreground transition-colors"
-            >
-              {t("nav.login")}
-            </Link>
-            <Link
-              to="/apply"
-              className="glass border-glow px-5 py-2 rounded-lg font-body text-sm text-cyan hover:glow-cyan transition-all duration-300 hover:shadow-[0_0_20px_rgba(232,146,42,0.12)]"
-            >
-              {t("nav.apply")}
-            </Link>
-          </div>
-
-          <button
-            className="lg:hidden text-foreground p-2"
-            aria-label={mobileOpen ? t("nav.close") : t("nav.menu")}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen(!mobileOpen)}
+        <div className="hidden items-center gap-2 lg:flex">
+          <LanguageSwitcher />
+          <ThemeToggle />
+          <Link to="/login" aria-label={t("nav.login")} title={t("nav.login")} className={iconButton}>
+            <User size={16} aria-hidden="true" />
+          </Link>
+          <Link
+            to="/apply"
+            className={`ms-1 rounded-lg bg-primary px-5 py-2 font-body text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 ${focusRing}`}
           >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            {t("nav.apply")}
+          </Link>
         </div>
-      </nav>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            className="fixed inset-0 z-30 flex flex-col items-center justify-center gap-6 bg-background/98 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+        {/* Below lg: a sheet. Radix gives it a focus trap, Escape to close and focus return. */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            to="/apply"
+            className={`rounded-lg bg-primary px-4 py-2 font-body text-sm font-medium text-primary-foreground ${focusRing}`}
           >
-            {[...navLinks, { key: "nav.apply", path: "/apply" }, { key: "nav.login", path: "/login" }].map(
-              (link, i) => (
-                <motion.div
-                  key={link.path}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ delay: i * 0.06, duration: 0.3 }}
-                >
-                  <Link
-                    to={link.path}
-                    className={`font-display text-2xl ${
-                      location.pathname === link.path
-                        ? "text-cyan"
-                        : "text-foreground hover:text-cyan"
-                    } transition-colors`}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {t(link.key)}
+            {t("nav.apply")}
+          </Link>
+          <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+            <SheetTrigger className={iconButton} aria-label={t("nav.menu")}>
+              <Menu size={20} aria-hidden="true" />
+            </SheetTrigger>
+            {/* Slides in from the reading-start edge's opposite side: right in English, left in Arabic. */}
+            <SheetContent side={dir === "rtl" ? "left" : "right"} className="flex flex-col">
+              <SheetTitle className="font-display text-lg text-foreground">{t("nav.main")}</SheetTitle>
+              <SheetDescription className="sr-only">{t("nav.main")}</SheetDescription>
+              <ul className="mt-4 flex flex-col">
+                {[...PRIMARY_NAV, ...MORE_NAV].map((item) => (
+                  <li key={item.path}>
+                    <SheetClose asChild>
+                      <Link
+                        to={item.path}
+                        aria-current={isActivePath(pathname, item.path) ? "page" : undefined}
+                        className={`block rounded py-3 font-display text-lg transition-colors ${focusRing} ${
+                          isActivePath(pathname, item.path) ? "text-cyan" : "text-foreground hover:text-cyan"
+                        }`}
+                      >
+                        {t(item.key)}
+                      </Link>
+                    </SheetClose>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto flex items-center gap-2 border-t border-border pt-4">
+                <LanguageSwitcher />
+                <ThemeToggle />
+                <SheetClose asChild>
+                  <Link to="/login" aria-label={t("nav.login")} title={t("nav.login")} className={iconButton}>
+                    <User size={16} aria-hidden="true" />
                   </Link>
-                </motion.div>
-              )
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+                </SheetClose>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </nav>
   );
 };
 
