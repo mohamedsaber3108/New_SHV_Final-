@@ -10,10 +10,10 @@
 - [x] 2. Backend: extend `applications.Application`
   - [x] 2.1 Add `track`, `cohort` FK, `tools_in_use`, `ai_use_case`, `languages_needed`, M2M `offerings`; deprecate `looking_for` _(R8.1)_
   - [x] 2.2 Update serializer, admin, tests
-- [ ] 3. Frontend: i18n foundation
-  - [ ] 3.1 `src/i18n/` provider, `en.json`, `ar.json`, `useT`, language switcher in navbar/footer _(R10.1)_
-  - [ ] 3.2 Set `<html lang dir>`; replace physical spacing utilities with logical ones in Navbar, Footer, PageShell _(R10.2)_
-  - [ ] 3.3 Test direction switch _(R12.3)_
+- [x] 3. Frontend: i18n foundation
+  - [x] 3.1 `src/i18n/` provider, `en.json`, `ar.json`, `useT`, language switcher in navbar/footer _(R10.1)_
+  - [x] 3.2 Set `<html lang dir>`; replace physical spacing utilities with logical ones in Navbar, Footer, PageShell _(R10.2)_
+  - [x] 3.3 Test direction switch _(R12.3)_
 - [ ] 4. Frontend: data layer
   - [ ] 4.1 Copy `content/data/*.json` to `src/data/`; `services/gateway.ts` hooks with fallback _(Design)_
 - [ ] 5. Frontend: shared components
