@@ -2,6 +2,7 @@
 from django.urls import path
 
 from .views import (
+    LeadCreateView,
     CohortListView,
     EcosystemListView,
     OfferingListView,
@@ -15,4 +16,5 @@ urlpatterns = [
     path("cohorts/", CohortListView.as_view(), name="cohort-list"),
     path("stats/", StatListView.as_view(), name="stat-list"),
     path("ecosystem/", EcosystemListView.as_view(), name="ecosystem-list"),
+    path("leads/", LeadCreateView.as_view(), name="lead-create"),
 ]

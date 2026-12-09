@@ -34,7 +34,7 @@ class ProgramListView(PublicListView):
     serializer_class = ProgramSerializer
 
     def get_queryset(self):
-        qs = Program.objects.select_related("vendor").filter(status="active", vendor__status="active")
+        qs = Program.objects.select_related("vendor").filter(status="active")
         status_param = self.request.query_params.get("status", "active")
         if status_param != "active":
             return qs.none()
@@ -94,3 +94,42 @@ class EcosystemListView(PublicListView):
 
     def get_queryset(self):
         return EcosystemEntry.objects.filter(status=EcosystemEntry.Status.ACTIVE)
+
+
+# ── Lead capture ───────────────────────────────────────────────────────────────
+from rest_framework import status  # noqa: E402
+from rest_framework.response import Response  # noqa: E402
+from rest_framework.views import APIView  # noqa: E402
+
+from apps.core.throttling import LeadsThrottle  # noqa: E402
+
+from .emails import send_confirmation  # noqa: E402
+from .serializers import LeadCreateSerializer  # noqa: E402
+
+
+@extend_schema(tags=["Gateway"], request=LeadCreateSerializer, responses={201: None})
+class LeadCreateView(APIView):
+    """
+    POST /api/v1/leads/
+    Public, throttled (10/hour/IP). `type` is vendor | partner | games | waitlist.
+    A filled honeypot field (`hp`) is answered with a normal 201 but nothing is stored.
+    """
+
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+    throttle_classes = [LeadsThrottle]
+
+    def post(self, request):
+        serializer = LeadCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        if serializer.validated_data.get("hp"):
+            return Response(
+                {"success": True, "data": None, "message": "Received.", "errors": None},
+                status=status.HTTP_201_CREATED,
+            )
+        lead = serializer.save()
+        send_confirmation(to=lead.email, name=lead.name, kind=lead.type, lang=lead.language)
+        return Response(
+            {"success": True, "data": {"uuid": str(lead.uuid)}, "message": "Received.", "errors": None},
+            status=status.HTTP_201_CREATED,
+        )
