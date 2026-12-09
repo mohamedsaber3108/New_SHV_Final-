@@ -26,6 +26,10 @@ export const translate = (lang: Lang, key: string, vars?: Record<string, string 
 
 export const dirOf = (lang: Lang): "ltr" | "rtl" => (lang === "ar" ? "rtl" : "ltr");
 
+/** True when `key` exists in `lang` or in English. */
+export const hasKey = (lang: Lang, key: string): boolean =>
+  lookup(dictionaries[lang], key) !== undefined || lookup(dictionaries.en, key) !== undefined;
+
 const readStoredLang = (): Lang => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -40,6 +44,8 @@ interface I18nValue {
   dir: "ltr" | "rtl";
   setLang: (lang: Lang) => void;
   t: (key: string, vars?: Record<string, string | number>) => string;
+  /** Like `t`, but returns `fallback` (e.g. copy that came from the API) when the key is missing. */
+  tOr: (key: string, fallback: string) => string;
 }
 
 const I18nContext = createContext<I18nValue | null>(null);
@@ -69,6 +75,7 @@ export const I18nProvider = ({ children, initialLang }: { children: ReactNode; i
       dir: dirOf(lang),
       setLang,
       t: (key, vars) => translate(lang, key, vars),
+      tOr: (key, fallback) => (hasKey(lang, key) ? translate(lang, key) : fallback),
     }),
     [lang, setLang],
   );
