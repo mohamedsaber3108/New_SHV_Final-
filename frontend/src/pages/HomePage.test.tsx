@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
+import { contentApi, DEFAULT_SETTINGS } from "@/services/content";
 import { gatewayApi } from "@/services/gateway";
 import { renderPage } from "@/test/renderPage";
 import HomePage from "./HomePage";
@@ -70,11 +71,18 @@ describe("HomePage", () => {
     expect(screen.getByText("Coming 2027")).toBeInTheDocument();
   });
 
-  it("portfolio: while no company is verified it shows the first-cohort note", () => {
+  it("portfolio: with nothing published it shows the first-cohort note", async () => {
     mockApi();
+    vi.spyOn(contentApi, "portfolio").mockResolvedValue([]);
     renderPage(<HomePage />);
-    expect(screen.getByRole("heading", { name: "Our first cohort is forming" })).toBeInTheDocument();
-    expect(screen.queryByText("NeuralCart")).toBeNull();
+    expect(await screen.findByRole("heading", { name: "Our first cohort is forming" })).toBeInTheDocument();
+  });
+
+  it("hides the games teaser when Site settings turn Games off", async () => {
+    mockApi();
+    vi.spyOn(contentApi, "site").mockResolvedValue({ ...DEFAULT_SETTINGS, show_games: false });
+    renderPage(<HomePage />);
+    await waitFor(() => expect(screen.queryByText("Coming 2027")).toBeNull());
   });
 
   it("renders in Arabic", () => {

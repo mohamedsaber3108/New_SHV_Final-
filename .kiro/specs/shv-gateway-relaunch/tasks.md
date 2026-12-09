@@ -37,8 +37,13 @@
 - [x] 10. QA: run backend + frontend tests, Lighthouse mobile on Home and Gateway, RTL check at 375px and 1440px, regression check on existing routes _(R12)_
 - [x] 11. (Phase 2, behind `VITE_FEATURE_DASHBOARD_V2`) Startup dashboard: programs, activation, milestones _(R11)_
 - [ ] 12. Follow-up: logical Tailwind utilities (ms/me/ps/pe/start/end, text-start/text-end) in files not rewritten by this relaunch _(R10.2, tech.md)_
-  - [ ] 12.1 Components: `CookieBanner`, `CustomCursor`, `ScrollProgressBar`, `about/AboutTimeline`, `portfolio/SpotlightCarousel`, `sections/PortfolioSection`
+  - [ ] 12.1 Components: `CookieBanner`, `CustomCursor`, `ScrollProgressBar`
   - [ ] 12.2 Dashboard: `dashboard/DashboardOverview`, `dashboard/DashboardSettings`, `dashboard/DashboardSidebar`
-  - [ ] 12.3 Pages: `EventsPage`, `InsightsPage`, `LoginPage`, `SignupPage`, `PortfolioPage`
-  - [ ] 12.4 Unused legacy files kept for reference (not routed): `ProgramsPage`, `EcosystemPage`, `sections/EcosystemSection`, `sections/WhatWeDoSection`, `sections/ProgramsSection`, `about/AboutHero`. Delete or convert once the owner confirms.
+  - [ ] 12.3 Pages: `LoginPage`, `SignupPage`
+  - [x] 12.4 Legacy unrouted files and placeholder content deleted (owner order): `ProgramsPage`, `EcosystemPage`, `EcosystemSection`, `WhatWeDoSection`, `ProgramsSection`, `AboutHero`, `AboutValues`, `PortfolioMap`, `SpotlightCarousel`, `portfolioData.ts`, placeholder articles and events
   - [ ] 12.5 Arabic follow-up for English-first pages: Vendors, Network, Solutions, Games, About, Home bands below the hero
+- [x] 13. Owner order: admin controls the site
+  - [x] 13.1 `apps/cms`: PortfolioCompany, TeamMember, TimelineEntry, Article, SiteSettings (publish flag on every row, EN + AR fields)
+  - [x] 13.2 Public read endpoints: `/portfolio/`, `/team/`, `/timeline/`, `/insights/`, `/insights/<slug>/`, `/site/`
+  - [x] 13.3 Admin home dashboard: KPIs, "what the public site shows" (live vs waiting), leads and applications by type/status, latest items, site switches; grouped sidebar; publish and status actions; inline edit
+  - [x] 13.4 Frontend reads Portfolio, About team/timeline, Insights, Events, announcement bar, social links and page switches from the admin

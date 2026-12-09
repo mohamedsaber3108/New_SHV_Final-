@@ -1,13 +1,29 @@
 {
-  "_note": "A stat is shown only when verified is true AND value is not null and not zero. Entries with source 'legacy-site' were hard-coded on the old site; they stay hidden until the owner confirms them.",
-  "stats": [
-    {"key": "vendor_programs", "label": "Vendor programs", "value": null, "verified": false},
-    {"key": "startups_activated", "label": "Startups activated", "value": null, "verified": false},
-    {"key": "countries", "label": "Countries", "value": null, "verified": false},
-    {"key": "activation_rate", "label": "Activation rate", "value": null, "verified": false},
-    {"key": "portfolio_companies", "label": "Portfolio Companies", "value": 24, "suffix": "+", "verified": false, "source": "legacy-site"},
-    {"key": "countries_reached", "label": "Countries Reached", "value": 12, "verified": false, "source": "legacy-site"},
-    {"key": "active_ecosystems", "label": "Active Ecosystems", "value": 4, "verified": false, "source": "legacy-site"},
-    {"key": "value_created", "label": "Total Value Created", "value": 50, "prefix": "$", "suffix": "M+", "verified": false, "source": "legacy-site"}
-  ]
+ "_note": "A stat is shown only when verified is true AND value is not null and not zero. Edit them in the admin: Site content > Stats bar.",
+ "stats": [
+  {
+   "key": "vendor_programs",
+   "label": "Vendor programs",
+   "value": null,
+   "verified": false
+  },
+  {
+   "key": "startups_activated",
+   "label": "Startups activated",
+   "value": null,
+   "verified": false
+  },
+  {
+   "key": "countries",
+   "label": "Countries",
+   "value": null,
+   "verified": false
+  },
+  {
+   "key": "activation_rate",
+   "label": "Activation rate",
+   "value": null,
+   "verified": false
+  }
+ ]
 }

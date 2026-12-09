@@ -31,6 +31,7 @@ const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
 const LegalPage = lazy(() => import("./pages/LegalPage"));
 const InvestPage = lazy(() => import("./pages/InvestPage"));
 const InsightsPage = lazy(() => import("./pages/InsightsPage"));
+const InsightDetail = lazy(() => import("./pages/InsightsPage").then((m) => ({ default: m.InsightDetail })));
 const EventsPage = lazy(() => import("./pages/EventsPage"));
 const ApplyPage = lazy(() => import("./pages/ApplyPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
@@ -93,6 +94,7 @@ export const AnimatedRoutes = () => {
         <Route path="/privacy" element={<LazyPage><LegalPage kind="privacy" /></LazyPage>} />
         <Route path="/invest" element={<LazyPage><InvestPage /></LazyPage>} />
         <Route path="/insights" element={<LazyPage><InsightsPage /></LazyPage>} />
+        <Route path="/insights/:slug" element={<LazyPage><InsightDetail /></LazyPage>} />
         <Route path="/events" element={<LazyPage><EventsPage /></LazyPage>} />
         <Route path="/apply" element={<LazyPage><ApplyPage /></LazyPage>} />
         <Route path="/login" element={<LazyPage><LoginPage /></LazyPage>} />

@@ -23,5 +23,15 @@ export const MORE_NAV: NavItem[] = [
   { key: "nav.invest", path: "/invest" },
 ];
 
+/** Which optional sections Site settings allow. */
+export const visibleNav = (items: NavItem[], s: { show_games: boolean; show_insights: boolean; show_events: boolean; show_invest: boolean }) =>
+  items.filter((i) => {
+    if (i.path === "/games") return s.show_games;
+    if (i.path === "/insights") return s.show_insights;
+    if (i.path === "/events") return s.show_events;
+    if (i.path === "/invest") return s.show_invest;
+    return true;
+  });
+
 export const isActivePath = (pathname: string, path: string) =>
   pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));

@@ -3,21 +3,18 @@
   {
    "name": "USAM",
    "type": "strategic",
-   "status": "unconfirmed",
-   "legacy_description": "Start Hub Ventures serves as the lead investment arm for USAM, driving investments across all USAM products and portfolio — leading rounds and unlocking ecosystem value."
+   "status": "unconfirmed"
   },
   {
    "name": "RAISE Summit",
    "type": "event",
-   "status": "unconfirmed",
-   "legacy_description": "As the official Investment Partner of RAISE Summit, we bridge event-driven deal flow with our portfolio and ecosystem, connecting founders with capital at scale."
+   "status": "unconfirmed"
   },
   {
    "name": "Flowly",
    "type": "ai-partner",
-   "status": "unconfirmed",
-   "legacy_description": "We are the investment arm for Flowly AI Holding Company — leading rounds for all Flowly products, providing cloud credits, and accelerating their AI-first ventures."
+   "status": "unconfirmed"
   }
  ],
- "_note": "Set status to active only after Mohamed confirms the relationship is current. legacy_description is the claim the old site made; it is never shown."
+ "_note": "Set status to active only after Mohamed confirms the relationship is current. Edit in the admin: Site content > Ecosystem logos."
 }

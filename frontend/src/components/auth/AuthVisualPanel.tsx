@@ -43,12 +43,8 @@ const AuthVisualPanel = () => (
       transition={{ delay: 0.5 }}
     >
       <p className="font-display text-2xl text-foreground leading-relaxed mb-6">
-        "Join the ecosystem that builds the future"
+        The gateway for global technology into MENA &amp; Africa's startups.
       </p>
-      <div className="glass rounded-lg px-4 py-2 inline-flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-cyan animate-glow-pulse" />
-        <span className="font-mono text-xs text-text-secondary">24 Portfolio Companies Active</span>
-      </div>
     </motion.div>
   </div>
 );

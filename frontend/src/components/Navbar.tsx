@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { ChevronDown, Menu, User } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { MORE_NAV, PRIMARY_NAV, isActivePath } from "./navItems";
+import { MORE_NAV as ALL_MORE, PRIMARY_NAV, isActivePath, visibleNav } from "./navItems";
+import { DEFAULT_SETTINGS, localized, useSiteSettings } from "@/services/content";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import {
   DropdownMenu,
@@ -33,7 +34,10 @@ const Navbar = () => {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [logoHovered, setLogoHovered] = useState(false);
   const { pathname } = useLocation();
-  const { t, dir } = useI18n();
+  const { t, dir, lang } = useI18n();
+  const { data: site = DEFAULT_SETTINGS } = useSiteSettings();
+  const MORE_NAV = visibleNav(ALL_MORE, site);
+  const announcement = localized(lang, site.announcement, site.announcement_ar);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -47,9 +51,20 @@ const Navbar = () => {
   const moreActive = MORE_NAV.some((i) => isActivePath(pathname, i.path));
 
   return (
+    <>
+    {announcement && (
+      <div className="fixed inset-x-0 top-0 z-50 flex h-8 items-center justify-center gap-2 bg-primary px-4 font-body text-xs text-primary-foreground">
+        <span className="truncate">{announcement}</span>
+        {site.announcement_url && (
+          <Link to={site.announcement_url} className="shrink-0 underline underline-offset-2">
+            {t("common.announcementMore")}
+          </Link>
+        )}
+      </div>
+    )}
     <nav
       aria-label={t("nav.main")}
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+      className={`fixed inset-x-0 ${announcement ? "top-8" : "top-0"} z-40 transition-all duration-300 ${
         scrolled ? "glass border-b border-cyan/15 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
@@ -180,6 +195,7 @@ const Navbar = () => {
         </div>
       </div>
     </nav>
+    </>
   );
 };
 

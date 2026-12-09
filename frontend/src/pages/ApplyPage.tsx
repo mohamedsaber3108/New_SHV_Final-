@@ -5,6 +5,8 @@ import LeadForm from "@/components/forms/LeadForm";
 import StartupApplication from "@/components/apply/StartupApplication";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n } from "@/i18n";
+import { DEFAULT_SETTINGS, useSiteSettings } from "@/services/content";
+import WaitlistForm from "@/components/forms/WaitlistForm";
 
 const TYPES = ["startup", "vendor", "partner", "games"] as const;
 type ApplyType = (typeof TYPES)[number];
@@ -17,6 +19,7 @@ const isType = (v: string | null): v is ApplyType => !!v && (TYPES as readonly s
 const ApplyPage = () => {
   const { t } = useI18n();
   const [params, setParams] = useSearchParams();
+  const { data: site = DEFAULT_SETTINGS } = useSiteSettings();
   const raw = params.get("type");
   const type: ApplyType = isType(raw) ? raw : "startup";
 
@@ -43,7 +46,15 @@ const ApplyPage = () => {
             </TabsList>
 
             <TabsContent value="startup" className="mt-8">
+              {site.applications_paused ? (
+                <div role="status" className="rounded-xl border border-border bg-card p-6">
+                  <h2 className="font-display text-xl font-semibold text-foreground">{t("common.pausedTitle")}</h2>
+                  <p className="mb-5 mt-2 font-body text-sm text-text-secondary">{t("common.pausedBody")}</p>
+                  <WaitlistForm cohort={params.get("cohort") ?? undefined} />
+                </div>
+              ) : (
               <StartupApplication initialCohort={params.get("cohort") ?? ""} initialTrack={TRACKS.includes(params.get("track") ?? "") ? params.get("track")! : ""} />
+              )}
             </TabsContent>
             {(["vendor", "partner", "games"] as const).map((k) => (
               <TabsContent key={k} value={k} className="mt-8">

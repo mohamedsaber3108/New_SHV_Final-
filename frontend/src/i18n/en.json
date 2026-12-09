@@ -23,7 +23,10 @@
     "switchToLight": "Switch to light mode",
     "switchToDark": "Switch to dark mode",
     "skipToContent": "Skip to content",
-    "termsApply": "Terms apply"
+    "termsApply": "Terms apply",
+    "announcementMore": "Learn more",
+    "pausedTitle": "Applications are paused",
+    "pausedBody": "We are not taking new startup applications right now. Join the cohort waitlist and we will tell you when they reopen."
   },
   "footer": {
     "tagline": "The gateway for global technology into MENA & Africa's startups.",
@@ -293,7 +296,11 @@
     "seo": {
       "title": "Portfolio",
       "description": "Our first SHV cohort is forming. Apply to be part of it."
-    }
+    },
+    "title": "SHV portfolio",
+    "filter": "Filter by sector",
+    "all": "All",
+    "seeAll": "See the full portfolio"
   },
   "apply": {
     "seo": {
@@ -454,6 +461,38 @@
     "seo": {
       "title": "About",
       "description": "SHV closes the gap between global technology and MENA & Africa's builders: Gateway, Implementation, Cohorts, Portfolio."
+    },
+    "team": "Team",
+    "timeline": "Our story"
+  },
+  "insights": {
+    "title": "Insights",
+    "empty": "Our first articles are on the way.",
+    "notFound": "Article not found",
+    "back": "Back to Insights",
+    "seo": {
+      "title": "Insights",
+      "description": "Notes from SHV on running global tech programs and implementing them with startups in MENA & Africa."
+    }
+  },
+  "events": {
+    "title": "Events",
+    "upcoming": "Upcoming",
+    "past": "Past events",
+    "empty": "No upcoming events yet. Join the cohort waitlist to hear first.",
+    "register": "Register",
+    "seo": {
+      "title": "Events",
+      "description": "SHV events, demo days and workshops in MENA & Africa."
+    }
+  },
+  "invest": {
+    "title": "Invest alongside SHV",
+    "body": "We share deal flow from our cohorts with investors. Tell us about your fund.",
+    "cta": "Contact us",
+    "seo": {
+      "title": "Invest",
+      "description": "Investors can see deal flow from SHV cohorts. Tell us about your fund."
     }
   }
 }

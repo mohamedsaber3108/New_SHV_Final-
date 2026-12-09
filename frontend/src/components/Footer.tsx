@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { MORE_NAV, PRIMARY_NAV } from "./navItems";
+import { Instagram, Linkedin, Mail, Twitter } from "lucide-react";
+import { MORE_NAV, PRIMARY_NAV, visibleNav } from "./navItems";
+import { DEFAULT_SETTINGS, useSiteSettings } from "@/services/content";
 import { useT } from "@/i18n";
 
 const linkClass =
@@ -32,6 +34,14 @@ const Column = ({ title, items }: { title: string; items: { key: string; path: s
 
 const Footer = () => {
   const t = useT();
+  const { data: site = DEFAULT_SETTINGS } = useSiteSettings();
+  // Only links the owner filled in Site settings are shown.
+  const social = [
+    { href: site.linkedin_url, label: "LinkedIn", Icon: Linkedin },
+    { href: site.x_url, label: "X", Icon: Twitter },
+    { href: site.instagram_url, label: "Instagram", Icon: Instagram },
+    { href: site.contact_email ? `mailto:${site.contact_email}` : "", label: site.contact_email, Icon: Mail },
+  ].filter((s) => s.href);
   return (
     <footer className="relative z-10 mt-20">
       <div
@@ -50,10 +60,22 @@ const Footer = () => {
               <span className="font-display text-lg font-bold text-foreground">Start Hub Ventures</span>
             </div>
             <p className="font-body text-sm leading-relaxed text-text-secondary">{t("footer.tagline")}</p>
+            {social.length > 0 && (
+              <ul className="flex gap-3">
+                {social.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a href={href} aria-label={label} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:text-cyan">
+                      <Icon size={16} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <Column title={t("footer.products")} items={PRIMARY_NAV} />
-          <Column title={t("footer.company")} items={MORE_NAV} />
+          <Column title={t("footer.company")} items={visibleNav(MORE_NAV, site)} />
           <Column title={t("footer.join")} items={JOIN} />
         </div>
 

@@ -9,6 +9,7 @@ import GamesTeaser from "@/components/games/GamesTeaser";
 import PortfolioSection from "@/components/sections/PortfolioSection";
 import { CohortBand, NetworkBand, VendorBand } from "@/components/sections/HomeBands";
 import { useT } from "@/i18n";
+import { DEFAULT_SETTINGS, useSiteSettings } from "@/services/content";
 
 // English-first copy from content/pages/home.md. Arabic follows in a later pass.
 const STEPS = [
@@ -19,6 +20,7 @@ const STEPS = [
 
 const HomePage = () => {
   const t = useT();
+  const { data: site = DEFAULT_SETTINGS } = useSiteSettings();
   return (
     <div>
       <SEO page="home" path="/" />
@@ -40,12 +42,12 @@ const HomePage = () => {
       <VendorBand />
       <CohortBand />
       <NetworkBand />
-      <GamesTeaser
+      {site.show_games && <GamesTeaser
         badge="Coming 2027"
         title="SHV Games"
         body="Games are next. A gateway, studio and academy for the region's game developers."
         cta="Register interest"
-      />
+      />}
       <PortfolioSection />
     </div>
   );
