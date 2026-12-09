@@ -32,7 +32,7 @@
 - [x] 7. Navigation and routing
   - [x] 7.1 New routes, navbar items, mobile sheet, footer _(R1)_
   - [x] 7.2 Redirects `/programs → /cohorts`, `/ecosystem → /network` _(R1.2)_
-- [ ] 8. Arabic content pass for navbar, footer, Home hero, Gateway, Cohorts, Apply _(R10.3)_
+- [x] 8. Arabic content pass for navbar, footer, Home hero, Gateway, Cohorts, Apply _(R10.3)_
 - [ ] 9. SEO components per page (EN/AR) _(R12.2)_
 - [ ] 10. QA: run backend + frontend tests, Lighthouse mobile on Home and Gateway, RTL check at 375px and 1440px, regression check on existing routes _(R12)_
 - [ ] 11. (Phase 2, behind `VITE_FEATURE_DASHBOARD_V2`) Startup dashboard: programs, activation, milestones _(R11)_
