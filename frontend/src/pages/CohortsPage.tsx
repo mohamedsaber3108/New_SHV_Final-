@@ -21,7 +21,7 @@ const CohortsPage = () => {
 
   return (
     <div>
-      <SEO title={t("cohorts.seo.title")} description={t("cohorts.seo.description")} path="/cohorts" />
+      <SEO page="cohorts" path="/cohorts" />
       <PageHero eyebrow={t("cohorts.hero.eyebrow")} title={t("cohorts.hero.title")} />
 
       <Section labelledBy="cohorts-format">

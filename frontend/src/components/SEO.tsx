@@ -1,19 +1,26 @@
 import { Helmet } from "react-helmet-async";
+import { useI18n } from "@/i18n";
 
 interface SEOProps {
+  /** Look up `<page>.seo.title` and `<page>.seo.description` in the active language. */
+  page?: string;
+  /** Or pass already-translated text. These win over `page`. */
   title?: string;
   description?: string;
   path?: string;
 }
 
-const SEO = ({ title, description, path = "" }: SEOProps) => {
+const SEO = ({ page, title, description, path = "" }: SEOProps) => {
+  const { t, lang } = useI18n();
   const siteName = "Start Hub Ventures";
-  const fullTitle = title ? `${title} | ${siteName}` : `${siteName} — Venture Studio & Venture Lab`;
-  const desc = description || "Start Hub Ventures is a global Venture Studio & Venture Lab building and investing at the intersection of ecosystems, capital, and innovation.";
+  const pageTitle = title ?? (page ? t(`${page}.seo.title`) : undefined);
+  const fullTitle = pageTitle ? `${pageTitle} | ${siteName}` : `${siteName} — ${t("seo.default.title")}`;
+  const desc = description ?? (page ? t(`${page}.seo.description`) : t("seo.default.description"));
   const url = `https://starthubventures.com${path}`;
 
   return (
     <Helmet>
+      <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} />
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
       <link rel="canonical" href={url} />
@@ -22,6 +29,7 @@ const SEO = ({ title, description, path = "" }: SEOProps) => {
       <meta property="og:url" content={url} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={siteName} />
+      <meta property="og:locale" content={lang === "ar" ? "ar_AR" : "en_US"} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={desc} />

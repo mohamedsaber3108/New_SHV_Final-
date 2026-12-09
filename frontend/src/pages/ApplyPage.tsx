@@ -27,7 +27,7 @@ const ApplyPage = () => {
 
   return (
     <div>
-      <SEO title={t("apply.seo.title")} description={t("apply.seo.description")} path="/apply" />
+      <SEO page="apply" path="/apply" />
       <Section>
         <div className="mx-auto max-w-2xl">
           <h1 className="font-display text-4xl font-bold text-foreground md:text-5xl">{t("apply.title")}</h1>

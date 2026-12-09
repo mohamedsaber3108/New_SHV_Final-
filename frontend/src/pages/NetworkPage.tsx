@@ -49,8 +49,7 @@ const List = ({ items }: { items: string[] }) => (
 const NetworkPage = () => (
   <div>
     <SEO
-      title="Partner Network"
-      description="One agreement with SHV, access to every technology we carry. Sell, implement and support global AI & SaaS in your market."
+      page="network"
       path="/network"
     />
     <PageHero

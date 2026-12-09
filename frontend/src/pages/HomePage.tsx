@@ -21,7 +21,7 @@ const HomePage = () => {
   const t = useT();
   return (
     <div>
-      <SEO title={t("home.seo.title")} description={t("home.seo.description")} path="/" />
+      <SEO page="home" path="/" />
       <section className="relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden py-12">
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-8 items-center">

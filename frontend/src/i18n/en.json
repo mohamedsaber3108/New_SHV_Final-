@@ -289,6 +289,10 @@
     "empty": {
       "title": "Our first cohort is forming",
       "body": "We are putting together the first SHV cohort. Apply now and we will contact you about the next steps."
+    },
+    "seo": {
+      "title": "Portfolio",
+      "description": "Our first SHV cohort is forming. Apply to be part of it."
     }
   },
   "apply": {
@@ -415,5 +419,41 @@
       "title": "Privacy"
     },
     "body": "This page is being prepared. The full text will be published here."
+  },
+  "seo": {
+    "default": {
+      "title": "The gateway for global technology into MENA & Africa's startups",
+      "description": "SHV runs global tech companies' startup programs across MENA & Africa and implements the technology with startups."
+    }
+  },
+  "vendors": {
+    "seo": {
+      "title": "For Vendors",
+      "description": "Run your startup program, channel and implementation across MENA & Africa with one partner. Activation and conversion reported every quarter."
+    }
+  },
+  "network": {
+    "seo": {
+      "title": "Partner Network",
+      "description": "One agreement with SHV, access to every technology we carry. Sell, implement and support global AI & SaaS in your market."
+    }
+  },
+  "solutions": {
+    "seo": {
+      "title": "Solutions",
+      "description": "SHV Solutions turns program credits into working systems: AI agents, fine-tuned models, cloud setup and CRM implementation."
+    }
+  },
+  "games": {
+    "seo": {
+      "title": "SHV Games",
+      "description": "SHV Games is coming in 2027: a gateway, studio and academy connecting MENA & Africa's game developers to the world's game platforms."
+    }
+  },
+  "about": {
+    "seo": {
+      "title": "About",
+      "description": "SHV closes the gap between global technology and MENA & Africa's builders: Gateway, Implementation, Cohorts, Portfolio."
+    }
   }
 }

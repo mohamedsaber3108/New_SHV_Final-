@@ -73,7 +73,7 @@ const PortfolioPage = () => {
   if (companies.length === 0) {
     return (
       <div>
-        <SEO title="Portfolio" description="Our first SHV cohort is forming. Apply to be part of it." path="/portfolio" />
+        <SEO page="portfolio" path="/portfolio" />
         <PortfolioEmpty variant="page" />
       </div>
     );
@@ -81,11 +81,7 @@ const PortfolioPage = () => {
 
   return (
     <div>
-      <SEO
-        title="Portfolio"
-        description={`Explore our portfolio of ${companies.length} companies across ${new Set(companies.map((c) => c.country)).size} countries.`}
-        path="/portfolio"
-      />
+      <SEO page="portfolio" path="/portfolio" />
       <section className="relative pt-12 pb-16 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10">
           <motion.h1

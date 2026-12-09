@@ -29,8 +29,7 @@ const GamesPage = () => {
   return (
     <div>
       <SEO
-        title="SHV Games"
-        description="SHV Games is coming in 2027: a gateway, studio and academy connecting MENA & Africa's game developers to the world's game platforms."
+        page="games"
         path="/games"
       />
       <PageHero

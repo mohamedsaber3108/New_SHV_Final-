@@ -19,8 +19,7 @@ const PRICING = ["Startup pricing for Gateway members", "Fixed-scope packages", 
 const SolutionsPage = () => (
   <div>
     <SEO
-      title="Solutions"
-      description="SHV Solutions turns program credits into working systems: AI agents, fine-tuned models, cloud setup and CRM implementation."
+      page="solutions"
       path="/solutions"
     />
     <PageHero eyebrow="SHV Solutions" title="From credits to working systems." />

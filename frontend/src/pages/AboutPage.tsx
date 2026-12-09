@@ -8,8 +8,7 @@ import AboutTimeline from "@/components/about/AboutTimeline";
 const AboutPage = () => (
   <div>
     <SEO
-      title="About"
-      description="SHV closes the gap between global technology and MENA & Africa's builders: Gateway, Implementation, Cohorts, Portfolio."
+      page="about"
       path="/about"
     />
     <AboutMission />

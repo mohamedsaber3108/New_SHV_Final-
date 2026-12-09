@@ -19,7 +19,7 @@ const GatewayPage = () => {
 
   return (
     <div>
-      <SEO title={t("gateway.seo.title")} description={t("gateway.seo.description")} path="/gateway" />
+      <SEO page="gateway" path="/gateway" />
       <PageHero
         eyebrow={t("gateway.hero.eyebrow")}
         title={t("gateway.hero.title")}

@@ -33,8 +33,7 @@ const QUARTERLY = [
 const VendorsPage = () => (
   <div>
     <SEO
-      title="For Vendors"
-      description="Run your startup program, channel and implementation across MENA & Africa with one partner. Activation and conversion reported every quarter."
+      page="vendors"
       path="/vendors"
     />
     <PageHero
