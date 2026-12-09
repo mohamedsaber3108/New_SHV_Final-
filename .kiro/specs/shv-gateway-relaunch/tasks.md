@@ -36,3 +36,9 @@
 - [x] 9. SEO components per page (EN/AR) _(R12.2)_
 - [x] 10. QA: run backend + frontend tests, Lighthouse mobile on Home and Gateway, RTL check at 375px and 1440px, regression check on existing routes _(R12)_
 - [x] 11. (Phase 2, behind `VITE_FEATURE_DASHBOARD_V2`) Startup dashboard: programs, activation, milestones _(R11)_
+- [ ] 12. Follow-up: logical Tailwind utilities (ms/me/ps/pe/start/end, text-start/text-end) in files not rewritten by this relaunch _(R10.2, tech.md)_
+  - [ ] 12.1 Components: `CookieBanner`, `CustomCursor`, `ScrollProgressBar`, `about/AboutTimeline`, `portfolio/SpotlightCarousel`, `sections/PortfolioSection`
+  - [ ] 12.2 Dashboard: `dashboard/DashboardOverview`, `dashboard/DashboardSettings`, `dashboard/DashboardSidebar`
+  - [ ] 12.3 Pages: `EventsPage`, `InsightsPage`, `LoginPage`, `SignupPage`, `PortfolioPage`
+  - [ ] 12.4 Unused legacy files kept for reference (not routed): `ProgramsPage`, `EcosystemPage`, `sections/EcosystemSection`, `sections/WhatWeDoSection`, `sections/ProgramsSection`, `about/AboutHero`. Delete or convert once the owner confirms.
+  - [ ] 12.5 Arabic follow-up for English-first pages: Vendors, Network, Solutions, Games, About, Home bands below the hero
