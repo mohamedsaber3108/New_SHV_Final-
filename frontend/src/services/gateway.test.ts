@@ -24,7 +24,7 @@ describe("static fallback follows the same public rules as the API", () => {
 });
 
 describe("src/data stays in sync with content/data", () => {
-  it.each(["programs", "cohorts", "offerings", "stats", "ecosystem", "pillars", "team", "timeline", "portfolio"])("%s.json", (name) => {
+  it.each(["programs", "cohorts", "offerings", "stats", "ecosystem", "pillars", "team", "timeline", "portfolio", "dashboard"])("%s.json", (name) => {
     const source = readFileSync(resolve(__dirname, `../../../content/data/${name}.json`), "utf8");
     const copy = readFileSync(resolve(__dirname, `../data/${name}.json`), "utf8");
     expect(JSON.parse(copy)).toEqual(JSON.parse(source));

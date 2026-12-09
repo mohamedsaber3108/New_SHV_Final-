@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { applicationApi } from "@/services/api";
+import dashboardData from "@/data/dashboard.json";
 
 /* ===== Status Tracker ===== */
 const statuses = ["Submitted", "Under Review", "Interview", "Accepted"];
@@ -63,19 +64,16 @@ const StatCard = ({
 );
 
 /* ===== News Feed ===== */
-const newsItems = [
-  { title: "New Cohort opens in 14 days", desc: "Q2 2025 applications closing soon.", icon: Sparkles },
-  { title: "Event: RAISE Summit 2025", desc: "May 5, 2025 — Dubai. Register now.", icon: Calendar },
-  { title: "Ecosystem Spotlight: USAM Portfolio Day", desc: "Meet our latest portfolio companies.", icon: Newspaper },
-  { title: "Program Guide updated", desc: "New benefits added to the SaaS toolkit.", icon: FileText },
-];
+const ICONS = { Sparkles, Calendar, Newspaper, FileText, Package, ExternalLink, Clock } as const;
+type IconName = keyof typeof ICONS;
+interface Claim { verified?: boolean; icon: string }
 
-/* ===== Resources ===== */
-const resources = [
-  { title: "Investor Deck", icon: FileText },
-  { title: "Program Guide", icon: Package },
-  { title: "Ecosystem Map", icon: ExternalLink },
-];
+/** Items from dashboard.json are shown only after the owner confirms them (verified: true). */
+const confirmed = <T extends Claim>(rows: T[]) => rows.filter((x) => x.verified === true && x.icon in ICONS);
+const newsItems = confirmed(dashboardData.news as (Claim & { title: string; desc: string })[]);
+const resources = confirmed(dashboardData.resources as (Claim & { title: string })[]);
+const extraCards = confirmed(dashboardData.stat_cards as (Claim & { key: string; label: string; value: string; sub: string })[]);
+const iconOf = (name: string) => ICONS[name as IconName];
 
 /* ===== Main ===== */
 const DashboardOverview = () => {
@@ -154,12 +152,12 @@ const DashboardOverview = () => {
       {/* Quick Stats */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard icon={FileText} label="Application" value={appLoading ? "…" : statusLabel} sub={appSubmittedAt ? `Submitted ${formatDate(appSubmittedAt)}` : "Not submitted yet"} />
-        <StatCard icon={Calendar} label="Program" value="Cohort 2" sub="Q2 2025" />
-        <StatCard icon={Clock} label="Response" value="Estimated" sub="5–10 business days" />
-        <StatCard icon={Package} label="Package Estimate" value="$550K+" sub="Cloud + SaaS + Network" />
+        {extraCards.map((c) => (
+          <StatCard key={c.key} icon={iconOf(c.icon)} label={c.label} value={c.value} sub={c.sub} />
+        ))}
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-6">
+      {(newsItems.length > 0 || resources.length > 0) && <div className="grid lg:grid-cols-3 gap-6">
         {/* News Feed */}
         <div className="lg:col-span-2 space-y-3">
           <h2 className="font-display font-semibold text-foreground mb-2">Latest Updates</h2>
@@ -172,7 +170,7 @@ const DashboardOverview = () => {
               transition={{ delay: i * 0.08 }}
             >
               <div className="w-9 h-9 rounded-lg bg-cyan/10 flex items-center justify-center shrink-0">
-                <n.icon size={16} className="text-cyan" />
+                {(() => { const Icon = iconOf(n.icon); return <Icon size={16} className="text-cyan" />; })()}
               </div>
               <div>
                 <p className="font-body text-sm text-foreground font-medium">{n.title}</p>
@@ -193,7 +191,7 @@ const DashboardOverview = () => {
                 whileHover={{ boxShadow: "0 0 20px hsl(var(--cyan) / 0.1)" }}
               >
                 <div className="w-9 h-9 rounded-lg bg-cyan/10 flex items-center justify-center shrink-0 group-hover:bg-cyan/20 transition-colors">
-                  <r.icon size={16} className="text-cyan" />
+                  {(() => { const Icon = iconOf(r.icon); return <Icon size={16} className="text-cyan" />; })()}
                 </div>
                 <span className="font-body text-sm text-foreground flex-1">{r.title}</span>
                 <Download size={14} className="text-text-secondary group-hover:text-cyan transition-colors" />
@@ -201,7 +199,7 @@ const DashboardOverview = () => {
             ))}
           </div>
         </div>
-      </div>
+      </div>}
     </div>
   );
 };

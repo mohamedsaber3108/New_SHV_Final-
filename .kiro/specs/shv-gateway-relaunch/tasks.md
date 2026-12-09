@@ -35,4 +35,4 @@
 - [x] 8. Arabic content pass for navbar, footer, Home hero, Gateway, Cohorts, Apply _(R10.3)_
 - [x] 9. SEO components per page (EN/AR) _(R12.2)_
 - [x] 10. QA: run backend + frontend tests, Lighthouse mobile on Home and Gateway, RTL check at 375px and 1440px, regression check on existing routes _(R12)_
-- [ ] 11. (Phase 2, behind `VITE_FEATURE_DASHBOARD_V2`) Startup dashboard: programs, activation, milestones _(R11)_
+- [x] 11. (Phase 2, behind `VITE_FEATURE_DASHBOARD_V2`) Startup dashboard: programs, activation, milestones _(R11)_

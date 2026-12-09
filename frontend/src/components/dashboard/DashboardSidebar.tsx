@@ -2,12 +2,14 @@ import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   BarChart3, Briefcase, FolderOpen, CalendarDays, Mail, Settings,
-  ChevronLeft, ChevronRight, LogOut,
+  ChevronLeft, ChevronRight, LogOut, Rocket,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { flags } from "@/lib/flags";
 
 const navItems = [
   { label: "Overview", icon: BarChart3, path: "/dashboard" },
+  ...(flags.dashboardV2 ? [{ label: "Programs & Milestones", icon: Rocket, path: "/dashboard/programs" }] : []),
   { label: "My Application", icon: Briefcase, path: "/dashboard/application" },
   { label: "Portfolio Tracker", icon: FolderOpen, path: "/dashboard/portfolio" },
   { label: "Events", icon: CalendarDays, path: "/dashboard/events" },
