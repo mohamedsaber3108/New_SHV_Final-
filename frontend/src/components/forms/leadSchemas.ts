@@ -6,13 +6,13 @@ import { z } from "zod";
 
 export type LeadType = "vendor" | "partner" | "games" | "waitlist";
 
-const required = z.string({ required_error: "form.errors.required" }).trim().min(1, "form.errors.required");
+const required = z.string({ error: "form.errors.required" }).trim().min(1, "form.errors.required");
 const email = z.string().trim().min(1, "form.errors.required").email("form.errors.email");
 const url = z.string().trim().min(1, "form.errors.required").url("form.errors.url");
 const optionalUrl = z.string().trim().url("form.errors.url").or(z.literal("")).default("");
 const optionalText = z.string().trim().max(3000, "form.errors.tooLong").default("");
 const teamSize = z.coerce
-  .number({ invalid_type_error: "form.errors.number" })
+  .number({ error: "form.errors.number" })
   .int("form.errors.number")
   .min(1, "form.errors.number")
   .max(100000, "form.errors.number");
@@ -28,9 +28,7 @@ export const vendorSchema = z
     has_startup_program: z.boolean().default(false),
     startup_program_url: optionalUrl,
     mena_presence: z.boolean().default(false),
-    interest: z.enum(["operator", "channel", "distributor", "cohort_partner"], {
-      errorMap: () => ({ message: "form.errors.required" }),
-    }),
+    interest: z.enum(["operator", "channel", "distributor", "cohort_partner"], { error: "form.errors.required" }),
     role: z.string().trim().max(100).default(""),
     message: optionalText,
   })
@@ -44,9 +42,7 @@ export const partnerSchema = z.object({
   company: required,
   country: required,
   locally_registered: z.boolean().default(false),
-  partner_type: z.enum(["advisor", "implementation", "country", "ecosystem"], {
-    errorMap: () => ({ message: "form.errors.required" }),
-  }),
+  partner_type: z.enum(["advisor", "implementation", "country", "ecosystem"], { error: "form.errors.required" }),
   team_size: teamSize,
   certifications: z.string().trim().max(500).default(""),
   message: optionalText,
@@ -58,9 +54,7 @@ export const gamesSchema = z.object({
   country: required,
   team_size: teamSize,
   engine: required,
-  interest: z.enum(["gateway", "studio_services", "cohort"], {
-    errorMap: () => ({ message: "form.errors.required" }),
-  }),
+  interest: z.enum(["gateway", "studio_services", "cohort"], { error: "form.errors.required" }),
   message: optionalText,
 });
 

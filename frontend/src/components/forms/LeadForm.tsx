@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useForm, type FieldValues } from "react-hook-form";
+import { useForm, type FieldValues, type Resolver } from "react-hook-form";
+import type { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocation } from "react-router-dom";
 import { Input } from "@/components/ui/input";
@@ -30,7 +31,8 @@ const LeadForm = ({ type, hidden = {}, defaults = {}, submitLabel, onSuccess, cl
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "throttled" | "network">("idle");
 
   const form = useForm<FieldValues>({
-    resolver: zodResolver(leadSchemas[type]),
+    // One component serves four schemas, so the resolver is typed for generic field values.
+    resolver: zodResolver(leadSchemas[type] as z.ZodType<FieldValues, FieldValues>) as Resolver<FieldValues>,
     defaultValues: { ...defaults, ...hidden },
     mode: "onTouched",
   });
