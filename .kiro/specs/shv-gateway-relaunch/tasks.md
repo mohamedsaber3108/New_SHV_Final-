@@ -41,7 +41,7 @@
   - [x] 12.2 Dashboard: `dashboard/DashboardOverview`, `dashboard/DashboardSettings`, `dashboard/DashboardSidebar`
   - [x] 12.3 Pages: `LoginPage`, `SignupPage`
   - [x] 12.4 Legacy unrouted files and placeholder content deleted (owner order): `ProgramsPage`, `EcosystemPage`, `EcosystemSection`, `WhatWeDoSection`, `ProgramsSection`, `AboutHero`, `AboutValues`, `PortfolioMap`, `SpotlightCarousel`, `portfolioData.ts`, placeholder articles and events
-  - [ ] 12.5 Arabic follow-up for English-first pages: Vendors, Network, Solutions, Games, About, Home bands below the hero
+  - [x] 12.5 Arabic follow-up for English-first pages: Vendors, Network, Solutions, Games, About, Home bands below the hero
 - [x] 13. Owner order: admin controls the site
   - [x] 13.1 `apps/cms`: PortfolioCompany, TeamMember, TimelineEntry, Article, SiteSettings (publish flag on every row, EN + AR fields)
   - [x] 13.2 Public read endpoints: `/portfolio/`, `/team/`, `/timeline/`, `/insights/`, `/insights/<slug>/`, `/site/`

@@ -2,6 +2,8 @@
 
 Source: `frontend/src/i18n/ar.json`. Style: Egyptian colloquial for body copy, matching `content/00_positioning.md`. The email template `backend/templates/emails/lead_received.html` also has Arabic text.
 
+Total: 474 strings. Phase B added Vendors, Network, Solutions, Games, About and the Home bands.
+
 | Key | English | Arabic |
 |---|---|---|
 | `nav.gateway` | Gateway | البوابة |
@@ -26,6 +28,9 @@ Source: `frontend/src/i18n/ar.json`. Style: Egyptian colloquial for body copy, m
 | `common.switchToDark` | Switch to dark mode | التبديل إلى الوضع الداكن |
 | `common.skipToContent` | Skip to content | تخطَّ إلى المحتوى |
 | `common.termsApply` | Terms apply | تُطبَّق الشروط |
+| `common.announcementMore` | Learn more | اعرف أكتر |
+| `common.pausedTitle` | Applications are paused | التقديم متوقف مؤقتاً |
+| `common.pausedBody` | We are not taking new startup applications right now. Join the cohort waitlist and we will tell you when they reopen. | مش بنستقبل طلبات ستارت أبس جديدة دلوقتي. انضم لقائمة انتظار الراوند وهنعرّفك لما التقديم يرجع. |
 | `footer.tagline` | The gateway for global technology into MENA & Africa's startups. | بوابة التكنولوجيا العالمية لستارت أبس المينا وأفريقيا. |
 | `footer.company` | Company | الشركة |
 | `footer.resources` | Resources | مصادر |
@@ -120,15 +125,15 @@ Source: `frontend/src/i18n/ar.json`. Style: Egyptian colloquial for body copy, m
 | `gateway.tracks.track` | Track | المسار |
 | `gateway.tracks.youGet` | You get | هتاخد |
 | `gateway.tracks.youGive` | You give | هتدّي |
-| `gateway.tracks.gateway.label` | (Arabic-only: English comes from data file) | Gateway |
-| `gateway.tracks.gateway.gives` | (Arabic-only: English comes from data file) | مزايا البرامج |
-| `gateway.tracks.gateway.asks` | (Arabic-only: English comes from data file) | شروط الأهلية بس |
-| `gateway.tracks.paid.label` | (Arabic-only: English comes from data file) | Paid |
-| `gateway.tracks.paid.gives` | (Arabic-only: English comes from data file) | المزايا + التنفيذ بسعر الستارت أبس |
-| `gateway.tracks.paid.asks` | (Arabic-only: English comes from data file) | رسوم خدمة |
-| `gateway.tracks.portfolio.label` | (Arabic-only: English comes from data file) | Portfolio |
-| `gateway.tracks.portfolio.gives` | (Arabic-only: English comes from data file) | المزايا + التنفيذ + الراوند + الشبكة |
-| `gateway.tracks.portfolio.asks` | (Arabic-only: English comes from data file) | شروط الحصة بتتشارك معاك أثناء الاختيار |
+| `gateway.tracks.gateway.label` | (Arabic only: English comes from the data file) | Gateway |
+| `gateway.tracks.gateway.gives` | (Arabic only: English comes from the data file) | مزايا البرامج |
+| `gateway.tracks.gateway.asks` | (Arabic only: English comes from the data file) | شروط الأهلية بس |
+| `gateway.tracks.paid.label` | (Arabic only: English comes from the data file) | Paid |
+| `gateway.tracks.paid.gives` | (Arabic only: English comes from the data file) | المزايا + التنفيذ بسعر الستارت أبس |
+| `gateway.tracks.paid.asks` | (Arabic only: English comes from the data file) | رسوم خدمة |
+| `gateway.tracks.portfolio.label` | (Arabic only: English comes from the data file) | Portfolio |
+| `gateway.tracks.portfolio.gives` | (Arabic only: English comes from the data file) | المزايا + التنفيذ + الراوند + الشبكة |
+| `gateway.tracks.portfolio.asks` | (Arabic only: English comes from the data file) | شروط الحصة بتتشارك معاك أثناء الاختيار |
 | `gateway.eligibility.title` | Eligibility | الأهلية |
 | `gateway.eligibility.body` | Tech or tech-enabled startup · HQ or operations in MENA or Africa · Pre-seed to Series A. Each vendor applies its own criteria. | ستارت أب تقني أو مدعوم بالتكنولوجيا · مقرّه أو عملياته في المينا أو أفريقيا · من Pre-seed لحد Series A. كل شركة بتطبّق معاييرها. |
 | `gateway.guarantees.title` | Our guarantees to startups | ضماناتنا للستارت أبس |
@@ -156,8 +161,8 @@ Source: `frontend/src/i18n/ar.json`. Style: Egyptian colloquial for body copy, m
 | `cohorts.appsOpenOn` | Applications open {date} | التقديم بيفتح {date} |
 | `cohorts.applicationsOpen` | Applications open | التقديم مفتوح |
 | `cohorts.apply` | Apply to this cohort | قدّم على الراوند ده |
-| `cohorts.names.c01.theme` | (Arabic-only: English comes from data file) | الذكاء الاصطناعي لعمليات خدمة العملاء |
-| `cohorts.names.c02.theme` | (Arabic-only: English comes from data file) | الذكاء الاصطناعي المتخصص بالقطاعات |
+| `cohorts.names.c01.theme` | (Arabic only: English comes from the data file) | الذكاء الاصطناعي لعمليات خدمة العملاء |
+| `cohorts.names.c02.theme` | (Arabic only: English comes from the data file) | الذكاء الاصطناعي المتخصص بالقطاعات |
 | `cohorts.waitlist.title` | Get a note when applications open | هنبعتلك لما التقديم يفتح |
 | `cohorts.waitlist.body` | Leave your name and email. We write once, when applications open. | سيب اسمك وإيميلك. هنكتبلك مرة واحدة، لما التقديم يفتح. |
 | `cohorts.selection.title` | How we select | إزاي بنختار |
@@ -193,10 +198,33 @@ Source: `frontend/src/i18n/ar.json`. Style: Egyptian colloquial for body copy, m
 | `home.cohorts.soon` | applications opening soon | التقديم هيفتح قريب |
 | `home.cohorts.see` | See cohorts | شوف الراوندات |
 | `home.cohorts.waitlistTitle` | Join the waitlist | انضم لقائمة الانتظار |
+| `home.how.title` | How it works | إزاي بتشتغل |
+| `home.how.apply.title` | Apply once. | قدّم مرة واحدة. |
+| `home.how.apply.body` | One application unlocks the programs your startup qualifies for. | طلب واحد بيفتح لك البرامج اللي الستارت أب بتاعك مؤهل لها. |
+| `home.how.implement.title` | Get implemented. | خلّينا ننفّذ معاك. |
+| `home.how.implement.body` | Our solutions team deploys the tools with you: AI agents, trained models, cloud setup. | فريق التنفيذ بتاعنا بيطبّق الأدوات معاك: وكلاء ذكاء اصطناعي، نماذج متدرّبة، إعداد السحابة. |
+| `home.how.grow.title` | Grow with us. | اكبر معانا. |
+| `home.how.grow.body` | Join a cohort, our partner network, and the SHV portfolio. | انضم لراوند، ولشبكة الشركاء، ولمحفظة SHV. |
+| `home.vendorBand.eyebrow` | For vendors | للشركات العالمية |
+| `home.vendorBand.title` | Run your startup program in MENA & Africa, without building a team here. | شغّل برنامج الستارت أبس بتاعك في المينا وأفريقيا، من غير ما تبني فريق هنا. |
+| `home.vendorBand.body` | Sourcing · Localization · Activation · Conversion reporting | اختيار · تعريب · تفعيل · تقارير التحويل |
+| `home.vendorBand.cta` | Become a vendor partner | اشترك كشركة تقنية |
+| `home.networkBand.eyebrow` | Network | الشبكة |
+| `home.networkBand.title` | Implementation partners and sub-distributors in every market we serve. | شركاء تنفيذ وموزّعين فرعيين في كل سوق بنخدمه. |
+| `home.networkBand.cta` | Join the network | انضم للشبكة |
+| `home.gamesBand.badge` | Coming 2027 | قريباً في 2027 |
+| `home.gamesBand.title` | SHV Games | SHV Games |
+| `home.gamesBand.body` | Games are next. A gateway, studio and academy for the region's game developers. | الألعاب هي الجاية. بوابة واستوديو وأكاديمية لمطوري الألعاب في المنطقة. |
+| `home.gamesBand.cta` | Register interest | سجّل اهتمامك |
+| `home.scroll` | Scroll to explore | انزل لتحت |
 | `portfolio.empty.title` | Our first cohort is forming | الراوند الأول بيتكوّن دلوقتي |
 | `portfolio.empty.body` | We are putting together the first SHV cohort. Apply now and we will contact you about the next steps. | بنجهّز أول راوند من SHV. قدّم دلوقتي وهنتواصل معاك بخصوص الخطوات الجاية. |
 | `portfolio.seo.title` | Portfolio | المحفظة |
 | `portfolio.seo.description` | Our first SHV cohort is forming. Apply to be part of it. | الراوند الأول من SHV بيتكوّن دلوقتي. قدّم وكون جزء منه. |
+| `portfolio.title` | SHV portfolio | محفظة SHV |
+| `portfolio.filter` | Filter by sector | فلترة حسب القطاع |
+| `portfolio.all` | All | الكل |
+| `portfolio.seeAll` | See the full portfolio | شوف المحفظة كاملة |
 | `apply.seo.title` | Apply | التقديم |
 | `apply.seo.description` | Apply to SHV as a startup, a vendor, a partner or a games studio. | قدّم على SHV كستارت أب، أو شركة تقنية، أو شريك، أو استوديو ألعاب. |
 | `apply.title` | Apply | التقديم |
@@ -215,16 +243,16 @@ Source: `frontend/src/i18n/ar.json`. Style: Egyptian colloquial for body copy, m
 | `apply.lang.en` | English | الإنجليزية |
 | `apply.lang.ar` | Arabic | العربية |
 | `apply.lang.fr` | French | الفرنسية |
-| `apply.offering.cloud-credits` | (Arabic-only: English comes from data file) | كريديت السحابة |
-| `apply.offering.ai-model-credits` | (Arabic-only: English comes from data file) | كريديت نماذج الذكاء الاصطناعي |
-| `apply.offering.cx-ai` | (Arabic-only: English comes from data file) | دعم العملاء ووكلاء الذكاء الاصطناعي |
-| `apply.offering.crm` | (Arabic-only: English comes from data file) | إدارة علاقات العملاء والمبيعات |
-| `apply.offering.devtools` | (Arabic-only: English comes from data file) | أدوات المطورين |
-| `apply.offering.impl-ai-agent` | (Arabic-only: English comes from data file) | ابنوا معايا وكيل ذكاء اصطناعي |
-| `apply.offering.impl-finetune` | (Arabic-only: English comes from data file) | درّبوا نموذج على بياناتنا |
-| `apply.offering.impl-cloud` | (Arabic-only: English comes from data file) | إعداد السحابة وتقليل التكلفة |
-| `apply.offering.cohort` | (Arabic-only: English comes from data file) | انضم لراوند |
-| `apply.offering.network` | (Arabic-only: English comes from data file) | تعارف مع مستثمرين وشركاء |
+| `apply.offering.cloud-credits` | (Arabic only: English comes from the data file) | كريديت السحابة |
+| `apply.offering.ai-model-credits` | (Arabic only: English comes from the data file) | كريديت نماذج الذكاء الاصطناعي |
+| `apply.offering.cx-ai` | (Arabic only: English comes from the data file) | دعم العملاء ووكلاء الذكاء الاصطناعي |
+| `apply.offering.crm` | (Arabic only: English comes from the data file) | إدارة علاقات العملاء والمبيعات |
+| `apply.offering.devtools` | (Arabic only: English comes from the data file) | أدوات المطورين |
+| `apply.offering.impl-ai-agent` | (Arabic only: English comes from the data file) | ابنوا معايا وكيل ذكاء اصطناعي |
+| `apply.offering.impl-finetune` | (Arabic only: English comes from the data file) | درّبوا نموذج على بياناتنا |
+| `apply.offering.impl-cloud` | (Arabic only: English comes from the data file) | إعداد السحابة وتقليل التكلفة |
+| `apply.offering.cohort` | (Arabic only: English comes from the data file) | انضم لراوند |
+| `apply.offering.network` | (Arabic only: English comes from the data file) | تعارف مع مستثمرين وشركاء |
 | `apply.s.startupName` | Startup Name | اسم الستارت أب |
 | `apply.s.oneLiner` | One-liner | وصف في جملة |
 | `apply.s.websiteUrl` | Website URL | رابط الموقع |
@@ -316,11 +344,139 @@ Source: `frontend/src/i18n/ar.json`. Style: Egyptian colloquial for body copy, m
 | `seo.default.description` | SHV runs global tech companies' startup programs across MENA & Africa and implements the technology with startups. | SHV بتشغّل برامج الستارت أبس بتاعة شركات التكنولوجيا العالمية في المينا وأفريقيا، وبننفّذ التكنولوجيا مع الستارت أبس. |
 | `vendors.seo.title` | For Vendors | للشركات العالمية |
 | `vendors.seo.description` | Run your startup program, channel and implementation across MENA & Africa with one partner. Activation and conversion reported every quarter. | شغّل برنامج الستارت أبس والقناة والتنفيذ بتاعك في المينا وأفريقيا مع شريك واحد. تقرير التفعيل والتحويل كل ربع سنة. |
+| `vendors.hero.eyebrow` | For vendors | للشركات العالمية |
+| `vendors.hero.title` | One partner for MENA & Africa: your startup program, your channel, your implementation. | شريك واحد للمينا وأفريقيا: برنامج الستارت أبس بتاعك، وقناة البيع، والتنفيذ. |
+| `vendors.hero.cta` | Talk to partnerships | كلّم فريق الشراكات |
+| `vendors.problem.title` | The problem we solve | المشكلة اللي بنحلها |
+| `vendors.problem.body` | Credits get issued, but startups in the region rarely activate or convert. Reaching SMEs across 20+ countries needs local entities, Arabic and French support, local payments and a partner channel you don't have time to build. | الكريديت بيتوزّع، لكن الستارت أبس في المنطقة نادراً ما بتفعّله أو تتحوّل لعميل دافع. الوصول للشركات الصغيرة في أكتر من 20 دولة محتاج كيانات محلية، ودعم بالعربي والفرنساوي، ودفع محلي، وشبكة شركاء معندكش وقت تبنيها. |
+| `vendors.models.title` | Three ways to work with SHV | تلات طرق للشغل مع SHV |
+| `vendors.models.does` | What SHV does | SHV بتعمل إيه |
+| `vendors.models.commercials` | Commercials | العائد |
+| `vendors.models.operator.title` | Program Operator | مشغّل البرنامج |
+| `vendors.models.operator.does` | Run your startup program in the region: source, vet, onboard, implement, convert, and report quarterly. | بنشغّل برنامج الستارت أبس بتاعك في المنطقة: نختار، ونراجع، ونفعّل، وننفّذ، ونحوّل، ونرفع تقرير كل ربع سنة. |
+| `vendors.models.operator.commercials` | Operator fee and/or conversion commission. | رسوم تشغيل و/أو عمولة على التحويل. |
+| `vendors.models.channel.title` | Channel (TSD / master agent) | قناة توزيع (TSD / وكيل رئيسي) |
+| `vendors.models.channel.does` | SHV holds one agreement and brings a network of advisors, implementers and country partners who sell and deliver your product. | SHV بتمسك اتفاقية واحدة وبتجيب شبكة مستشارين ومنفّذين وشركاء دول بيبيعوا منتجك وبيسلّموه. |
+| `vendors.models.channel.commercials` | Recurring commission or distributor margin, with deal registration. | عمولة متكررة أو هامش توزيع، مع تسجيل الصفقات. |
+| `vendors.models.distributor.title` | Regional Distributor | موزّع إقليمي |
+| `vendors.models.distributor.does` | For products entering MENA: exclusive options with a ramped commitment, Arabic localization and launch. | للمنتجات اللي داخلة المينا: خيارات حصرية بالتزام متدرّج، وتعريب، وإطلاق. |
+| `vendors.models.distributor.commercials` | Margin plus a market-entry fee. Exclusivity is tied to targets. | هامش + رسوم دخول السوق. الحصرية مربوطة بأهداف. |
+| `vendors.quarterly.title` | What you get every quarter | هتاخد إيه كل ربع سنة |
+| `vendors.quarterly.items.activation` | Activation and conversion by country and cohort | التفعيل والتحويل حسب الدولة والراوند |
+| `vendors.quarterly.items.pipeline` | Pipeline and deal registrations | الفرص المفتوحة وتسجيل الصفقات |
+| `vendors.quarterly.items.feedback` | Customer feedback and localization needs | آراء العملاء واحتياجات التعريب |
+| `vendors.cohortPartner.title` | Cohort Partner | شريك راوند |
+| `vendors.cohortPartner.body` | Sponsor a themed cohort and get direct access to 10–15 vetted startups building on your product. | ادعم راوند بموضوع محدد وخد وصول مباشر لـ 10 لـ 15 ستارت أب متراجعين بيبنوا على منتجك. |
+| `vendors.contact.title` | Talk to partnerships | كلّم فريق الشراكات |
 | `network.seo.title` | Partner Network | شبكة الشركاء |
 | `network.seo.description` | One agreement with SHV, access to every technology we carry. Sell, implement and support global AI & SaaS in your market. | اتفاقية واحدة مع SHV وبتوصل لكل التكنولوجيا اللي بنقدمها. بيع ونفّذ وادعم حلول الذكاء الاصطناعي والـ SaaS العالمية في سوقك. |
+| `network.hero.eyebrow` | SHV Partner Network | شبكة شركاء SHV |
+| `network.hero.title` | One agreement with SHV. Access to every technology we carry. | اتفاقية واحدة مع SHV. ووصول لكل التكنولوجيا اللي بنقدمها. |
+| `network.hero.sub` | Sell, implement and support global AI & SaaS in your market, under SHV's vendor agreements. | بيع ونفّذ وادعم حلول الذكاء الاصطناعي والـ SaaS العالمية في سوقك، تحت اتفاقيات SHV مع الشركات. |
+| `network.hero.cta` | Apply to join the network | قدّم للانضمام للشبكة |
+| `network.how.title` | How it works | إزاي بتشتغل |
+| `network.how.s1.title` | SHV signs and manages the vendor agreements | SHV بتوقّع وبتدير الاتفاقيات مع الشركات |
+| `network.how.s1.body` | One contract on your side covers the technology SHV carries. | عقد واحد من ناحيتك بيغطي التكنولوجيا اللي SHV بتقدمها. |
+| `network.how.s2.title` | You bring and serve the customer | إنت بتجيب العميل وبتخدمه |
+| `network.how.s2.body` | As a technology advisor, implementer or country partner, you own the customer relationship. | كمستشار تقني أو منفّذ أو شريك دولة، العلاقة مع العميل بتاعتك. |
+| `network.how.s3.title` | You earn, paid through SHV | بتكسب، والدفع عن طريق SHV |
+| `network.how.s3.body` | The vendor bills the customer (or SHV does, by product). You earn recurring commission or service margin. | الشركة بتفوتر العميل (أو SHV، حسب المنتج). وإنت بتاخد عمولة متكررة أو هامش خدمة. |
+| `network.types.title` | Partner types | أنواع الشركاء |
+| `network.types.type` | Type | النوع |
+| `network.types.does` | You do | بتعمل إيه |
+| `network.types.earns` | You earn | بتكسب إيه |
+| `network.types.advisor.type` | Technology Advisor | مستشار تقني |
+| `network.types.advisor.does` | Recommend and sell products from the SHV portfolio. | بترشّح وبتبيع منتجات من محفظة SHV. |
+| `network.types.advisor.earns` | Recurring commission share. | نسبة من عمولة متكررة. |
+| `network.types.implementation.type` | Implementation Partner | شريك تنفيذ |
+| `network.types.implementation.does` | Deliver implementation projects. | بتسلّم مشاريع التنفيذ. |
+| `network.types.implementation.earns` | Project fees from SHV clients. | رسوم مشاريع من عملاء SHV. |
+| `network.types.country.type` | Country Partner | شريك دولة |
+| `network.types.country.does` | A locally registered entity that resells and supports in your country. | كيان مسجّل محلياً بيعيد البيع وبيدعم في دولتك. |
+| `network.types.country.earns` | Resale margin and territory protection. | هامش إعادة بيع وحماية للمنطقة. |
+| `network.types.ecosystem.type` | Ecosystem Partner | شريك منظومة |
+| `network.types.ecosystem.does` | Accelerators, VCs and universities that bring startups and co-host cohorts. | مسرّعات وصناديق استثمار وجامعات بتجيب ستارت أبس وبتشارك في استضافة الراوندات. |
+| `network.types.ecosystem.earns` | Program access for your portfolio, and co-branding. | وصول للبرامج لمحفظتك، وعلامة مشتركة. |
+| `network.get.title` | What partners get | الشركاء بياخدوا إيه |
+| `network.get.items.contract` | One contract for many vendors | عقد واحد لشركات كتير |
+| `network.get.items.training` | Training and certification | تدريب وشهادات |
+| `network.get.items.deals` | Deal registration | تسجيل الصفقات |
+| `network.get.items.leads` | Leads from cohorts and the Gateway | عملاء محتملين من الراوندات والبوابة |
+| `network.get.items.marketing` | Co-marketing | تسويق مشترك |
+| `network.get.items.backoffice` | Back-office (contracts, commissions) handled by SHV | SHV بتتولّى الشغل الإداري (العقود والعمولات) |
+| `network.expect.title` | What we expect | إحنا متوقعين إيه |
+| `network.expect.items.registration` | Local registration where required | تسجيل محلي لما يكون مطلوب |
+| `network.expect.items.certified` | Certified staff for implementation | فريق معاه شهادات للتنفيذ |
+| `network.expect.items.quality` | Quality and brand standards | معايير جودة وهوية |
+| `network.expect.items.targets` | Agreed targets | أهداف متفق عليها |
+| `network.apply.title` | Apply to join the network | قدّم للانضمام للشبكة |
 | `solutions.seo.title` | Solutions | التنفيذ |
 | `solutions.seo.description` | SHV Solutions turns program credits into working systems: AI agents, fine-tuned models, cloud setup and CRM implementation. | SHV Solutions بتحوّل الكريديت لأنظمة شغّالة: وكلاء ذكاء اصطناعي، نماذج متدرّبة، إعداد السحابة وتنفيذ الـ CRM. |
+| `solutions.hero.eyebrow` | SHV Solutions | SHV Solutions |
+| `solutions.hero.title` | From credits to working systems. | من الكريديت لأنظمة شغّالة. |
+| `solutions.services.title` | Services | الخدمات |
+| `solutions.services.items.agents` | AI agents for support, sales and operations | وكلاء ذكاء اصطناعي للدعم والمبيعات والعمليات |
+| `solutions.services.items.finetune` | Model fine-tuning and evaluation on your data | تدريب وتقييم النماذج على بياناتك |
+| `solutions.services.items.cloud` | Cloud setup and cost optimization | إعداد السحابة وتقليل تكلفتها |
+| `solutions.services.items.crm` | CRM and helpdesk implementation | تنفيذ أنظمة إدارة العملاء والدعم |
+| `solutions.services.items.arabic` | Arabic localization of AI products | تعريب منتجات الذكاء الاصطناعي |
+| `solutions.pricing.title` | How we price | بنسعّر إزاي |
+| `solutions.pricing.items.startup` | Startup pricing for Gateway members | أسعار ستارت أبس لأعضاء البوابة |
+| `solutions.pricing.items.fixed` | Fixed-scope packages | باقات بنطاق محدد |
+| `solutions.pricing.items.monthly` | Monthly support plans | خطط دعم شهرية |
+| `solutions.cta` | Apply for implementation | قدّم على التنفيذ |
 | `games.seo.title` | SHV Games | SHV Games |
 | `games.seo.description` | SHV Games is coming in 2027: a gateway, studio and academy connecting MENA & Africa's game developers to the world's game platforms. | SHV Games جاية في 2027: بوابة واستوديو وأكاديمية بتوصّل مطوري الألعاب في المينا وأفريقيا بمنصات الألعاب العالمية. |
+| `games.hero.eyebrow` | Coming 2027 | قريباً في 2027 |
+| `games.hero.title` | The region's game developers, connected to the world's game platforms. | مطوري الألعاب في المنطقة، متوصّلين بمنصات الألعاب العالمية. |
+| `games.cta.studio` | Register interest as a studio | سجّل اهتمامك كاستوديو |
+| `games.cta.work` | Work with SHV Studio | اشتغل مع SHV Studio |
+| `games.coming.title` | What's coming | إيه اللي جاي |
+| `games.coming.gateway.title` | Games Gateway | بوابة الألعاب |
+| `games.coming.gateway.body` | Access to engine, cloud and platform programs and grants for studios in MENA & Africa. | وصول لبرامج ومنح المحركات والسحابة والمنصات للاستوديوهات في المينا وأفريقيا. |
+| `games.coming.studio.title` | SHV Studio | SHV Studio |
+| `games.coming.studio.body` | Co-development services from Cairo for publishers in the Gulf and Europe. | خدمات تطوير مشترك من القاهرة للناشرين في الخليج وأوروبا. |
+| `games.coming.academy.title` | Academy | الأكاديمية |
+| `games.coming.academy.body` | Train-to-hire for game talent. | تدريب وتوظيف لمواهب الألعاب. |
+| `games.coming.cohort.title` | Games Cohort | راوند الألعاب |
+| `games.coming.cohort.body` | For studios building original IP. | للاستوديوهات اللي بتبني ملكية فكرية أصلية. |
+| `games.interest.title` | Register your interest | سجّل اهتمامك |
 | `about.seo.title` | About | عن SHV |
 | `about.seo.description` | SHV closes the gap between global technology and MENA & Africa's builders: Gateway, Implementation, Cohorts, Portfolio. | SHV بتسد الفجوة بين التكنولوجيا العالمية ومبدعي المينا وأفريقيا: البوابة، التنفيذ، الراوندات، المحفظة. |
+| `about.team` | Team | الفريق |
+| `about.timeline` | Our story | قصتنا |
+| `about.hero.eyebrow` | About SHV | عن SHV |
+| `about.hero.title` | Close the gap between global technology and the region's builders. | بنسد الفجوة بين التكنولوجيا العالمية ومبدعي المنطقة. |
+| `about.why.title` | Why MENA & Africa | ليه المينا وأفريقيا |
+| `about.why.items.growth` | Fast-growing startup ecosystems | منظومات ستارت أبس بتكبر بسرعة |
+| `about.why.items.markets` | Arabic and French markets underserved by global vendors | أسواق عربية وفرنسية الشركات العالمية مش مخدّماها كويس |
+| `about.why.items.rules` | Local registration rules require local partners | قواعد التسجيل المحلي بتحتاج شركاء محليين |
+| `about.model.title` | Gateway → Implementation → Cohorts → Portfolio | البوابة ← التنفيذ ← الراوندات ← المحفظة |
+| `about.model.sub` | Powered by a network of partners in every market. | مدعومة بشبكة شركاء في كل سوق. |
+| `about.model.ecosystem` | Ecosystem | المنظومة |
+| `about.model.gateway.title` | Gateway | البوابة |
+| `about.model.gateway.body` | We operate global tech programs and bring startups in with one application. | بنشغّل برامج التكنولوجيا العالمية وبندخّل الستارت أبس بطلب واحد. |
+| `about.model.implementation.title` | Implementation | التنفيذ |
+| `about.model.implementation.body` | SHV Solutions deploys the technology with each startup. | SHV Solutions بتطبّق التكنولوجيا مع كل ستارت أب. |
+| `about.model.cohorts.title` | Cohorts | الراوندات |
+| `about.model.cohorts.body` | Themed cohorts bring startups and vendors together. | راوندات بموضوع محدد بتجمع الستارت أبس والشركات. |
+| `about.model.portfolio.title` | Portfolio | المحفظة |
+| `about.model.portfolio.body` | The strongest startups join the SHV portfolio. | أقوى الستارت أبس بتنضم لمحفظة SHV. |
+| `insights.title` | Insights | مقالات |
+| `insights.empty` | Our first articles are on the way. | أول مقالاتنا في الطريق. |
+| `insights.notFound` | Article not found | المقال مش موجود |
+| `insights.back` | Back to Insights | الرجوع للمقالات |
+| `insights.seo.title` | Insights | مقالات |
+| `insights.seo.description` | Notes from SHV on running global tech programs and implementing them with startups in MENA & Africa. | ملاحظات من SHV عن تشغيل برامج التكنولوجيا العالمية وتنفيذها مع الستارت أبس في المينا وأفريقيا. |
+| `events.title` | Events | فعاليات |
+| `events.upcoming` | Upcoming | قادمة |
+| `events.past` | Past events | فعاليات سابقة |
+| `events.empty` | No upcoming events yet. Join the cohort waitlist to hear first. | مفيش فعاليات قادمة لسه. انضم لقائمة انتظار الراوند عشان تعرف الأول. |
+| `events.register` | Register | سجّل |
+| `events.seo.title` | Events | فعاليات |
+| `events.seo.description` | SHV events, demo days and workshops in MENA & Africa. | فعاليات SHV وأيام العرض وورش العمل في المينا وأفريقيا. |
+| `invest.title` | Invest alongside SHV | استثمر مع SHV |
+| `invest.body` | We share deal flow from our cohorts with investors. Tell us about your fund. | بنشارك فرص الاستثمار من الراوندات بتاعتنا مع المستثمرين. احكيلنا عن الصندوق بتاعك. |
+| `invest.cta` | Contact us | تواصل معانا |
+| `invest.seo.title` | Invest | استثمر |
+| `invest.seo.description` | Investors can see deal flow from SHV cohorts. Tell us about your fund. | المستثمرين يقدروا يشوفوا فرص الاستثمار من راوندات SHV. احكيلنا عن الصندوق بتاعك. |

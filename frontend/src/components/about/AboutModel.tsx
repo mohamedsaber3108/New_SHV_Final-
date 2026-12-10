@@ -3,33 +3,27 @@ import { ArrowRight } from "lucide-react";
 import Section from "@/components/sections/Section";
 import SectionHeader from "@/components/sections/SectionHeader";
 import { useEcosystem } from "@/services/gateway";
+import { useT } from "@/i18n";
 
-// English-first copy from content/pages/about.md. Arabic follows in a later pass.
-const STEPS = [
-  { title: "Gateway", body: "We operate global tech programs and bring startups in with one application." },
-  { title: "Implementation", body: "SHV Solutions deploys the technology with each startup." },
-  { title: "Cohorts", body: "Themed cohorts bring startups and vendors together." },
-  { title: "Portfolio", body: "The strongest startups join the SHV portfolio." },
-];
+const STEPS = ["gateway", "implementation", "cohorts", "portfolio"] as const;
 
+// Copy from content/pages/about.md (EN) with the Arabic in i18n/ar.json.
 const AboutModel = () => {
+  const t = useT();
   const { data: ecosystem = [] } = useEcosystem();
-  // Only entries marked "active" come back from the API (or the static fallback). Logos only when we have one.
+  // Only entries marked "active" in the admin come back from the API (or the static fallback).
   const named = ecosystem.filter((e) => e.name);
 
   return (
     <Section labelledBy="about-model">
-      <SectionHeader
-        title={<span id="about-model">Gateway → Implementation → Cohorts → Portfolio</span>}
-        subtitle="Powered by a network of partners in every market."
-      />
+      <SectionHeader title={<span id="about-model">{t("about.model.title")}</span>} subtitle={t("about.model.sub")} />
       <ol className="mt-10 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
         {STEPS.map((s, i) => (
-          <Fragment key={s.title}>
+          <Fragment key={s}>
             <li className="rounded-xl border border-border bg-card p-6">
               <span className="font-mono text-xs text-primary">0{i + 1}</span>
-              <h3 className="mt-2 font-display text-lg font-semibold text-foreground">{s.title}</h3>
-              <p className="mt-2 font-body text-sm leading-relaxed text-text-secondary">{s.body}</p>
+              <h3 className="mt-2 font-display text-lg font-semibold text-foreground">{t(`about.model.${s}.title`)}</h3>
+              <p className="mt-2 font-body text-sm leading-relaxed text-text-secondary">{t(`about.model.${s}.body`)}</p>
             </li>
             {i < STEPS.length - 1 && (
               <li aria-hidden="true" className="hidden items-center justify-center md:flex">
@@ -42,7 +36,7 @@ const AboutModel = () => {
 
       {named.length > 0 && (
         <div className="mt-12">
-          <h3 className="font-mono text-[11px] uppercase tracking-widest text-text-secondary">Ecosystem</h3>
+          <h3 className="font-mono text-[11px] uppercase tracking-widest text-text-secondary">{t("about.model.ecosystem")}</h3>
           <ul className="mt-4 flex flex-wrap items-center gap-6">
             {named.map((e) => (
               <li key={e.name}>

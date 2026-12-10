@@ -12,23 +12,26 @@ const Arrow = () => <ArrowRight size={16} aria-hidden="true" className="rtl:-sca
 const bandLink =
   "inline-flex items-center gap-2 font-body text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-/** "For vendors" band. English-first copy from content/pages/home.md. */
-export const VendorBand = () => (
+/** "For vendors" band. Copy from content/pages/home.md. */
+export const VendorBand = () => {
+  const { t } = useI18n();
+  return (
   <Section tone="surface" labelledBy="band-vendors">
     <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
       <div>
         <SectionHeader
-          eyebrow="For vendors"
-          title={<span id="band-vendors">Run your startup program in MENA & Africa, without building a team here.</span>}
+          eyebrow={t("home.vendorBand.eyebrow")}
+          title={<span id="band-vendors">{t("home.vendorBand.title")}</span>}
         />
-        <p className="mt-4 font-body text-text-secondary">Sourcing · Localization · Activation · Conversion reporting</p>
+        <p className="mt-4 font-body text-text-secondary">{t("home.vendorBand.body")}</p>
       </div>
       <div className="lg:justify-self-end">
-        <CtaLink cta={{ label: "Become a vendor partner", to: "/vendors" }} />
+        <CtaLink cta={{ label: t("home.vendorBand.cta"), to: "/vendors" }} />
       </div>
     </div>
   </Section>
-);
+  );
+};
 
 /** The cohort to feature: an open one first, otherwise the first upcoming one. */
 export const nextCohort = (cohorts: Cohort[]): Cohort | undefined =>
@@ -75,17 +78,20 @@ export const CohortBand = () => {
   );
 };
 
-/** "Network" band. English-first copy from content/pages/home.md. */
-export const NetworkBand = () => (
+/** "Network" band. Copy from content/pages/home.md. */
+export const NetworkBand = () => {
+  const { t } = useI18n();
+  return (
   <Section tone="surface" labelledBy="band-network">
     <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
       <SectionHeader
-        eyebrow="Network"
-        title={<span id="band-network">Implementation partners and sub-distributors in every market we serve.</span>}
+        eyebrow={t("home.networkBand.eyebrow")}
+        title={<span id="band-network">{t("home.networkBand.title")}</span>}
       />
       <div className="lg:justify-self-end">
-        <CtaLink cta={{ label: "Join the network", to: "/network", variant: "outline" }} />
+        <CtaLink cta={{ label: t("home.networkBand.cta"), to: "/network", variant: "outline" }} />
       </div>
     </div>
   </Section>
-);
+  );
+};

@@ -13,11 +13,17 @@ import HeroContent from "@/components/hero/HeroContent";
 import GatewayPage from "@/pages/GatewayPage";
 import CohortsPage from "@/pages/CohortsPage";
 import ApplyPage from "@/pages/ApplyPage";
+import VendorsPage from "@/pages/VendorsPage";
+import NetworkPage from "@/pages/NetworkPage";
+import SolutionsPage from "@/pages/SolutionsPage";
+import GamesPage from "@/pages/GamesPage";
+import AboutPage from "@/pages/AboutPage";
+import HomePage from "@/pages/HomePage";
 
 vi.mock("@/components/hero/HeroGlobe", () => ({ default: () => null }));
 
 // Names that stay Latin on purpose: the brand, standard tech terms and proper nouns.
-const ALLOWED = [/^SHV$/, /^Start Hub Ventures/, /^SHV · /, /^(Pre-Seed|Seed|Pre-Series A|Series A)$/, /^[A-Z][A-Za-z]*$/, /^(EN|AR|FR)$/, /^c\d+$/, /^https?:/, /@/, /^©/, /^\d/, /^Cohort \d+/, /^Leave this field empty$/];
+const ALLOWED = [/^SHV$/, /^SHV (Games|Solutions|Studio)$/, /^Start Hub Ventures/, /^SHV · /, /^(Pre-Seed|Seed|Pre-Series A|Series A)$/, /^[A-Z][A-Za-z]*$/, /^(EN|AR|FR)$/, /^c\d+$/, /^https?:/, /@/, /^©/, /^\d/, /^Cohort \d+/, /^Leave this field empty$/];
 
 const englishOnly = (container: HTMLElement) => {
   const bad: string[] = [];
@@ -69,6 +75,22 @@ describe("Arabic coverage", () => {
     vi.spyOn(gatewayApi, "cohorts").mockResolvedValue(fallbackCohorts());
     const { container } = renderPage(<CohortsPage />, { lang: "ar" });
     await screen.findByText("الذكاء الاصطناعي لعمليات خدمة العملاء");
+    expect(englishOnly(container)).toEqual([]);
+  });
+
+  it.each([
+    ["vendors", VendorsPage],
+    ["network", NetworkPage],
+    ["solutions", SolutionsPage],
+    ["games", GamesPage],
+    ["about", AboutPage],
+    ["home", HomePage],
+  ] as const)("%s page", async (_name, Page) => {
+    vi.spyOn(gatewayApi, "cohorts").mockResolvedValue(fallbackCohorts());
+    vi.spyOn(gatewayApi, "stats").mockResolvedValue([]);
+    vi.spyOn(gatewayApi, "ecosystem").mockResolvedValue([]);
+    const { container } = renderPage(<Page />, { lang: "ar" });
+    await new Promise((r) => setTimeout(r, 50));
     expect(englishOnly(container)).toEqual([]);
   });
 

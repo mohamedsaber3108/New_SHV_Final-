@@ -11,12 +11,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { useT } from "@/i18n";
 import { DEFAULT_SETTINGS, useSiteSettings } from "@/services/content";
 
-// English-first copy from content/pages/home.md. Arabic follows in a later pass.
-const STEPS = [
-  { title: "Apply once.", body: "One application unlocks the programs your startup qualifies for." },
-  { title: "Get implemented.", body: "Our solutions team deploys the tools with you: AI agents, trained models, cloud setup." },
-  { title: "Grow with us.", body: "Join a cohort, our partner network, and the SHV portfolio." },
-];
+const STEPS = ["apply", "implement", "grow"] as const;
 
 // three.js is ~600 kB. Load it only where the globe is visible (768px and up), after first paint.
 const HeroGlobe = lazy(() => import("@/components/hero/HeroGlobe"));
@@ -57,15 +52,18 @@ const HomePage = () => {
       </section>
 
       <StatsBar />
-      <HowItWorks title="How it works" steps={STEPS} />
+      <HowItWorks
+        title={t("home.how.title")}
+        steps={STEPS.map((k) => ({ title: t(`home.how.${k}.title`), body: t(`home.how.${k}.body`) }))}
+      />
       <VendorBand />
       <CohortBand />
       <NetworkBand />
       {site.show_games && <GamesTeaser
-        badge="Coming 2027"
-        title="SHV Games"
-        body="Games are next. A gateway, studio and academy for the region's game developers."
-        cta="Register interest"
+        badge={t("home.gamesBand.badge")}
+        title={t("home.gamesBand.title")}
+        body={t("home.gamesBand.body")}
+        cta={t("home.gamesBand.cta")}
       />}
       <PortfolioSection />
     </div>

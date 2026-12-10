@@ -286,7 +286,40 @@
       "soon": "applications opening soon",
       "see": "See cohorts",
       "waitlistTitle": "Join the waitlist"
-    }
+    },
+    "how": {
+      "title": "How it works",
+      "apply": {
+        "title": "Apply once.",
+        "body": "One application unlocks the programs your startup qualifies for."
+      },
+      "implement": {
+        "title": "Get implemented.",
+        "body": "Our solutions team deploys the tools with you: AI agents, trained models, cloud setup."
+      },
+      "grow": {
+        "title": "Grow with us.",
+        "body": "Join a cohort, our partner network, and the SHV portfolio."
+      }
+    },
+    "vendorBand": {
+      "eyebrow": "For vendors",
+      "title": "Run your startup program in MENA & Africa, without building a team here.",
+      "body": "Sourcing · Localization · Activation · Conversion reporting",
+      "cta": "Become a vendor partner"
+    },
+    "networkBand": {
+      "eyebrow": "Network",
+      "title": "Implementation partners and sub-distributors in every market we serve.",
+      "cta": "Join the network"
+    },
+    "gamesBand": {
+      "badge": "Coming 2027",
+      "title": "SHV Games",
+      "body": "Games are next. A gateway, studio and academy for the region's game developers.",
+      "cta": "Register interest"
+    },
+    "scroll": "Scroll to explore"
   },
   "portfolio": {
     "empty": {
@@ -437,24 +470,191 @@
     "seo": {
       "title": "For Vendors",
       "description": "Run your startup program, channel and implementation across MENA & Africa with one partner. Activation and conversion reported every quarter."
+    },
+    "hero": {
+      "eyebrow": "For vendors",
+      "title": "One partner for MENA & Africa: your startup program, your channel, your implementation.",
+      "cta": "Talk to partnerships"
+    },
+    "problem": {
+      "title": "The problem we solve",
+      "body": "Credits get issued, but startups in the region rarely activate or convert. Reaching SMEs across 20+ countries needs local entities, Arabic and French support, local payments and a partner channel you don't have time to build."
+    },
+    "models": {
+      "title": "Three ways to work with SHV",
+      "does": "What SHV does",
+      "commercials": "Commercials",
+      "operator": {
+        "title": "Program Operator",
+        "does": "Run your startup program in the region: source, vet, onboard, implement, convert, and report quarterly.",
+        "commercials": "Operator fee and/or conversion commission."
+      },
+      "channel": {
+        "title": "Channel (TSD / master agent)",
+        "does": "SHV holds one agreement and brings a network of advisors, implementers and country partners who sell and deliver your product.",
+        "commercials": "Recurring commission or distributor margin, with deal registration."
+      },
+      "distributor": {
+        "title": "Regional Distributor",
+        "does": "For products entering MENA: exclusive options with a ramped commitment, Arabic localization and launch.",
+        "commercials": "Margin plus a market-entry fee. Exclusivity is tied to targets."
+      }
+    },
+    "quarterly": {
+      "title": "What you get every quarter",
+      "items": {
+        "activation": "Activation and conversion by country and cohort",
+        "pipeline": "Pipeline and deal registrations",
+        "feedback": "Customer feedback and localization needs"
+      }
+    },
+    "cohortPartner": {
+      "title": "Cohort Partner",
+      "body": "Sponsor a themed cohort and get direct access to 10–15 vetted startups building on your product."
+    },
+    "contact": {
+      "title": "Talk to partnerships"
     }
   },
   "network": {
     "seo": {
       "title": "Partner Network",
       "description": "One agreement with SHV, access to every technology we carry. Sell, implement and support global AI & SaaS in your market."
+    },
+    "hero": {
+      "eyebrow": "SHV Partner Network",
+      "title": "One agreement with SHV. Access to every technology we carry.",
+      "sub": "Sell, implement and support global AI & SaaS in your market, under SHV's vendor agreements.",
+      "cta": "Apply to join the network"
+    },
+    "how": {
+      "title": "How it works",
+      "s1": {
+        "title": "SHV signs and manages the vendor agreements",
+        "body": "One contract on your side covers the technology SHV carries."
+      },
+      "s2": {
+        "title": "You bring and serve the customer",
+        "body": "As a technology advisor, implementer or country partner, you own the customer relationship."
+      },
+      "s3": {
+        "title": "You earn, paid through SHV",
+        "body": "The vendor bills the customer (or SHV does, by product). You earn recurring commission or service margin."
+      }
+    },
+    "types": {
+      "title": "Partner types",
+      "type": "Type",
+      "does": "You do",
+      "earns": "You earn",
+      "advisor": {
+        "type": "Technology Advisor",
+        "does": "Recommend and sell products from the SHV portfolio.",
+        "earns": "Recurring commission share."
+      },
+      "implementation": {
+        "type": "Implementation Partner",
+        "does": "Deliver implementation projects.",
+        "earns": "Project fees from SHV clients."
+      },
+      "country": {
+        "type": "Country Partner",
+        "does": "A locally registered entity that resells and supports in your country.",
+        "earns": "Resale margin and territory protection."
+      },
+      "ecosystem": {
+        "type": "Ecosystem Partner",
+        "does": "Accelerators, VCs and universities that bring startups and co-host cohorts.",
+        "earns": "Program access for your portfolio, and co-branding."
+      }
+    },
+    "get": {
+      "title": "What partners get",
+      "items": {
+        "contract": "One contract for many vendors",
+        "training": "Training and certification",
+        "deals": "Deal registration",
+        "leads": "Leads from cohorts and the Gateway",
+        "marketing": "Co-marketing",
+        "backoffice": "Back-office (contracts, commissions) handled by SHV"
+      }
+    },
+    "expect": {
+      "title": "What we expect",
+      "items": {
+        "registration": "Local registration where required",
+        "certified": "Certified staff for implementation",
+        "quality": "Quality and brand standards",
+        "targets": "Agreed targets"
+      }
+    },
+    "apply": {
+      "title": "Apply to join the network"
     }
   },
   "solutions": {
     "seo": {
       "title": "Solutions",
       "description": "SHV Solutions turns program credits into working systems: AI agents, fine-tuned models, cloud setup and CRM implementation."
-    }
+    },
+    "hero": {
+      "eyebrow": "SHV Solutions",
+      "title": "From credits to working systems."
+    },
+    "services": {
+      "title": "Services",
+      "items": {
+        "agents": "AI agents for support, sales and operations",
+        "finetune": "Model fine-tuning and evaluation on your data",
+        "cloud": "Cloud setup and cost optimization",
+        "crm": "CRM and helpdesk implementation",
+        "arabic": "Arabic localization of AI products"
+      }
+    },
+    "pricing": {
+      "title": "How we price",
+      "items": {
+        "startup": "Startup pricing for Gateway members",
+        "fixed": "Fixed-scope packages",
+        "monthly": "Monthly support plans"
+      }
+    },
+    "cta": "Apply for implementation"
   },
   "games": {
     "seo": {
       "title": "SHV Games",
       "description": "SHV Games is coming in 2027: a gateway, studio and academy connecting MENA & Africa's game developers to the world's game platforms."
+    },
+    "hero": {
+      "eyebrow": "Coming 2027",
+      "title": "The region's game developers, connected to the world's game platforms."
+    },
+    "cta": {
+      "studio": "Register interest as a studio",
+      "work": "Work with SHV Studio"
+    },
+    "coming": {
+      "title": "What's coming",
+      "gateway": {
+        "title": "Games Gateway",
+        "body": "Access to engine, cloud and platform programs and grants for studios in MENA & Africa."
+      },
+      "studio": {
+        "title": "SHV Studio",
+        "body": "Co-development services from Cairo for publishers in the Gulf and Europe."
+      },
+      "academy": {
+        "title": "Academy",
+        "body": "Train-to-hire for game talent."
+      },
+      "cohort": {
+        "title": "Games Cohort",
+        "body": "For studios building original IP."
+      }
+    },
+    "interest": {
+      "title": "Register your interest"
     }
   },
   "about": {
@@ -463,7 +663,40 @@
       "description": "SHV closes the gap between global technology and MENA & Africa's builders: Gateway, Implementation, Cohorts, Portfolio."
     },
     "team": "Team",
-    "timeline": "Our story"
+    "timeline": "Our story",
+    "hero": {
+      "eyebrow": "About SHV",
+      "title": "Close the gap between global technology and the region's builders."
+    },
+    "why": {
+      "title": "Why MENA & Africa",
+      "items": {
+        "growth": "Fast-growing startup ecosystems",
+        "markets": "Arabic and French markets underserved by global vendors",
+        "rules": "Local registration rules require local partners"
+      }
+    },
+    "model": {
+      "title": "Gateway → Implementation → Cohorts → Portfolio",
+      "sub": "Powered by a network of partners in every market.",
+      "ecosystem": "Ecosystem",
+      "gateway": {
+        "title": "Gateway",
+        "body": "We operate global tech programs and bring startups in with one application."
+      },
+      "implementation": {
+        "title": "Implementation",
+        "body": "SHV Solutions deploys the technology with each startup."
+      },
+      "cohorts": {
+        "title": "Cohorts",
+        "body": "Themed cohorts bring startups and vendors together."
+      },
+      "portfolio": {
+        "title": "Portfolio",
+        "body": "The strongest startups join the SHV portfolio."
+      }
+    }
   },
   "insights": {
     "title": "Insights",
