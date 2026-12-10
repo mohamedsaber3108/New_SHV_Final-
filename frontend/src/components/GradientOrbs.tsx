@@ -53,6 +53,8 @@ const GradientOrbs = () => {
             bottom: orb.bottom,
             right: orb.right,
             filter: "blur(80px)",
+            // Own compositor layer: the drift animation moves the blurred layer instead of re-blurring.
+            willChange: "transform",
           }}
           animate={{
             x: [0, 30, -20, 0],

@@ -50,8 +50,8 @@ const CookieBanner = () => {
                 </button>
               </div>
             </div>
-            <button onClick={() => setShow(false)} className="text-text-secondary hover:text-foreground">
-              <X size={14} />
+            <button onClick={() => setShow(false)} aria-label="Close" className="text-text-secondary hover:text-foreground">
+              <X size={14} aria-hidden="true" />
             </button>
           </div>
         </motion.div>

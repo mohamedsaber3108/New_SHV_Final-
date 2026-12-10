@@ -114,7 +114,17 @@ export const AnimatedRoutes = () => {
 };
 
 const App = () => {
-  const [loading, setLoading] = useState(true);
+  // Show the intro once per browser session, never on in-session reloads or for reduced motion.
+  const [loading, setLoading] = useState(() => {
+    try {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+      if (sessionStorage.getItem("shv-intro-seen")) return false;
+      sessionStorage.setItem("shv-intro-seen", "1");
+    } catch {
+      /* storage blocked: show the intro */
+    }
+    return true;
+  });
   const handleLoadingComplete = useCallback(() => setLoading(false), []);
 
   return (

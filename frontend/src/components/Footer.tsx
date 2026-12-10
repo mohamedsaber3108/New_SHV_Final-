@@ -84,7 +84,7 @@ const Footer = () => {
             <span>
               © {new Date().getFullYear()} Start Hub Ventures. {t("footer.rights")}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-widest text-cyan/40">{t("footer.built")}</span>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-text-secondary">{t("footer.built")}</span>
             <div className="flex items-center gap-4">
               <LanguageSwitcher />
               <Link to="/privacy" className="transition-colors hover:text-cyan">

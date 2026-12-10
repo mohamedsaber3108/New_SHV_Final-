@@ -105,51 +105,64 @@ const ParticleBackground = () => {
         ctx.fill();
       }
 
+      // Connection lines. Lines away from the cursor are grouped into opacity steps and stroked
+      // once per step (one path per step instead of one per line). A step is 1/12 of the max
+      // opacity (0.15), too small to see. Lines near the cursor keep their own glow, as before.
+      const BUCKETS = 12;
+      const MAX = 120;
+      const MAX2 = MAX * MAX;
+      const NEAR2 = 150 * 150;
+      const buckets: number[][] = Array.from({ length: BUCKETS }, () => []);
+      const near: number[] = [];
+      const mouseActive = mouse.x > -9000;
       for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
           const b = particles[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            const opacity = (1 - dist / 120) * 0.15;
-            const midX = (a.x + b.x) / 2;
-            const midY = (a.y + b.y) / 2;
-            const mDist = Math.sqrt((midX - mouse.x) ** 2 + (midY - mouse.y) ** 2);
-            const nearCursor = mDist < 150;
-
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-
-            if (isLight) {
-              if (nearCursor) {
-                // Warm amber glow near cursor
-                ctx.strokeStyle = `rgba(232,146,42,${opacity * 3})`;
-                ctx.shadowColor = "rgba(232,146,42,0.15)";
-                ctx.shadowBlur = 4;
-              } else {
-                // Soft bronze connection lines
-                ctx.strokeStyle = `rgba(190,140,80,${opacity * 1.8})`;
-                ctx.shadowBlur = 0;
-              }
-            } else {
-              if (nearCursor) {
-                ctx.strokeStyle = `rgba(232,146,42,${opacity * 2})`;
-                ctx.shadowColor = "rgba(232,146,42,0.2)";
-                ctx.shadowBlur = 4;
-              } else {
-                ctx.strokeStyle = `rgba(217,81,43,${opacity})`;
-                ctx.shadowBlur = 0;
-              }
+          const d2 = dx * dx + dy * dy;
+          if (d2 >= MAX2) continue;
+          const opacity = (1 - Math.sqrt(d2) / MAX) * 0.15;
+          if (mouseActive) {
+            const mx = (a.x + b.x) / 2 - mouse.x;
+            const my = (a.y + b.y) / 2 - mouse.y;
+            if (mx * mx + my * my < NEAR2) {
+              near.push(a.x, a.y, b.x, b.y, opacity);
+              continue;
             }
-            ctx.lineWidth = nearCursor ? 1 : 0.5;
-            ctx.stroke();
-            ctx.shadowBlur = 0;
           }
+          const k = Math.min(BUCKETS - 1, Math.floor((opacity / 0.15) * BUCKETS));
+          buckets[k].push(a.x, a.y, b.x, b.y);
         }
       }
+
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 0.5;
+      for (let k = 0; k < BUCKETS; k++) {
+        const seg = buckets[k];
+        if (seg.length === 0) continue;
+        const opacity = ((k + 0.5) / BUCKETS) * 0.15;
+        ctx.strokeStyle = isLight ? `rgba(190,140,80,${opacity * 1.8})` : `rgba(217,81,43,${opacity})`;
+        ctx.beginPath();
+        for (let n = 0; n < seg.length; n += 4) {
+          ctx.moveTo(seg[n], seg[n + 1]);
+          ctx.lineTo(seg[n + 2], seg[n + 3]);
+        }
+        ctx.stroke();
+      }
+
+      for (let n = 0; n < near.length; n += 5) {
+        ctx.beginPath();
+        ctx.moveTo(near[n], near[n + 1]);
+        ctx.lineTo(near[n + 2], near[n + 3]);
+        ctx.strokeStyle = `rgba(232,146,42,${near[n + 4] * (isLight ? 3 : 2)})`;
+        ctx.shadowColor = isLight ? "rgba(232,146,42,0.15)" : "rgba(232,146,42,0.2)";
+        ctx.shadowBlur = 4;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
 
       animationRef.current = requestAnimationFrame(animate);
     };
