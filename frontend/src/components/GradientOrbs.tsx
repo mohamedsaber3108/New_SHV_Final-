@@ -1,6 +1,17 @@
 import { motion } from "framer-motion";
 
-const orbs = [
+interface Orb {
+  cssColor: string;
+  lightColor: string;
+  size: number;
+  top?: string;
+  left?: string;
+  bottom?: string;
+  right?: string;
+  duration: number;
+}
+
+const orbs: Orb[] = [
   {
     cssColor: "hsl(var(--primary) / 0.05)",
     lightColor: "hsl(27 87% 54% / 0.12)",
@@ -39,8 +50,8 @@ const GradientOrbs = () => {
             height: orb.size,
             top: orb.top,
             left: orb.left,
-            bottom: (orb as any).bottom,
-            right: (orb as any).right,
+            bottom: orb.bottom,
+            right: orb.right,
             filter: "blur(80px)",
           }}
           animate={{
