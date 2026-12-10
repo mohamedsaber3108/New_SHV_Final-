@@ -25,7 +25,7 @@ const StatusTracker = ({ current = 0 }: { current: number }) => (
           <div className="flex-1 h-px relative">
             <div className="absolute inset-0 bg-surface-high" />
             <motion.div
-              className="absolute inset-y-0 left-0 bg-cyan"
+              className="absolute inset-y-0 start-0 bg-cyan"
               initial={{ width: "0%" }}
               animate={{ width: i < current ? "100%" : "0%" }}
               transition={{ delay: i * 0.15, duration: 0.4 }}

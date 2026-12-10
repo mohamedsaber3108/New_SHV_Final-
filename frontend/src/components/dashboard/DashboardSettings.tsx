@@ -193,7 +193,7 @@ const DashboardSettings = () => {
         {!confirmDelete ? (
           <button onClick={() => setConfirmDelete(true)}
             className="px-5 py-2.5 rounded-lg border border-destructive/30 text-destructive font-body text-sm hover:bg-destructive/10 transition-colors">
-            <Trash2 size={14} className="inline mr-2" />Delete Account
+            <Trash2 size={14} className="inline me-2" />Delete Account
           </button>
         ) : (
           <div className="flex gap-3">

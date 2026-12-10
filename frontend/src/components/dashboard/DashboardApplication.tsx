@@ -18,7 +18,7 @@ const Field = ({ label, value }: { label: string; value: string | number | null 
   return (
     <div className="flex justify-between py-2 border-b border-cyan/5 last:border-0">
       <span className="font-body text-xs text-text-secondary">{label}</span>
-      <span className="font-body text-sm text-foreground text-right max-w-[60%]">{String(value)}</span>
+      <span className="font-body text-sm text-foreground text-end max-w-[60%]">{String(value)}</span>
     </div>
   );
 };

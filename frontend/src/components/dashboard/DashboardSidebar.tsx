@@ -30,7 +30,7 @@ const DashboardSidebar = ({
 
   return (
     <motion.aside
-      className="sticky top-0 h-screen glass border-r border-cyan/10 flex flex-col z-20 shrink-0"
+      className="sticky top-0 h-screen glass border-e border-cyan/10 flex flex-col z-20 shrink-0"
       animate={{ width: collapsed ? 64 : 240 }}
       transition={{ duration: 0.2 }}
     >
@@ -64,7 +64,7 @@ const DashboardSidebar = ({
               {active && (
                 <motion.div
                   layoutId="sidebar-active"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-cyan rounded-r"
+                  className="absolute start-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-cyan rounded-e"
                 />
               )}
               <item.icon size={18} className="shrink-0" />
@@ -87,7 +87,7 @@ const DashboardSidebar = ({
           onClick={() => setCollapsed(!collapsed)}
           className="flex items-center justify-center w-full py-2 text-text-secondary hover:text-foreground transition-colors"
         >
-          {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+          {collapsed ? <ChevronRight size={16} className="rtl:-scale-x-100" /> : <ChevronLeft size={16} className="rtl:-scale-x-100" />}
         </button>
       </div>
     </motion.aside>

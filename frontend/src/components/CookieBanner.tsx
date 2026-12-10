@@ -23,7 +23,7 @@ const CookieBanner = () => {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-sm z-50 glass rounded-xl p-4 border-glow"
+          className="fixed bottom-4 inset-x-4 md:start-auto md:end-6 md:max-w-sm z-50 glass rounded-xl p-4 border-glow"
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}

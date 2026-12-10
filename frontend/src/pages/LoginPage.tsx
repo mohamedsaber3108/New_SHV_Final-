@@ -91,18 +91,18 @@ const LoginPage = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
-              className="w-full px-4 py-3 pr-12 rounded-lg bg-background border border-cyan/10 text-foreground font-body text-sm placeholder:text-text-secondary focus:outline-none focus:border-cyan/40 focus:ring-1 focus:ring-cyan/20 transition-all"
+              className="w-full px-4 py-3 pe-12 rounded-lg bg-background border border-cyan/10 text-foreground font-body text-sm placeholder:text-text-secondary focus:outline-none focus:border-cyan/40 focus:ring-1 focus:ring-cyan/20 transition-all"
             />
             <button
               type="button"
               onClick={() => setShowPw(!showPw)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary hover:text-foreground transition-colors"
+              className="absolute end-3 top-1/2 -translate-y-1/2 text-text-secondary hover:text-foreground transition-colors"
             >
               {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="text-right">
+          <motion.div variants={fadeUp} className="text-end">
             <a href="#" className="font-body text-xs text-cyan hover:underline">Forgot Password?</a>
           </motion.div>
 
