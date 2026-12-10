@@ -26,7 +26,9 @@
     "termsApply": "Terms apply",
     "announcementMore": "Learn more",
     "pausedTitle": "Applications are paused",
-    "pausedBody": "We are not taking new startup applications right now. Join the cohort waitlist and we will tell you when they reopen."
+    "pausedBody": "We are not taking new startup applications right now. Join the cohort waitlist and we will tell you when they reopen.",
+    "offlineTitle": "You are offline",
+    "offlineBody": "Check your connection. Some parts of the site may not load."
   },
   "footer": {
     "tagline": "The gateway for global technology into MENA & Africa's startups.",
@@ -727,5 +729,57 @@
       "title": "Invest",
       "description": "Investors can see deal flow from SHV cohorts. Tell us about your fund."
     }
+  },
+  "auth": {
+    "email": "Email address",
+    "password": "Password",
+    "fullName": "Full name",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "forgot": "Forgot password?",
+    "continue": "Continue",
+    "errFields": "Please fill in all fields.",
+    "errPassword": "Password must be at least 6 characters.",
+    "errTerms": "Please agree to the terms.",
+    "agree1": "I agree to the",
+    "agree2": "and the",
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "login": {
+      "title": "Welcome back",
+      "sub": "Sign in to your SHV account",
+      "submit": "Sign in",
+      "noAccount": "No account yet?"
+    },
+    "signup": {
+      "title": "Join SHV",
+      "sub": "Create your account to follow your application and programs",
+      "submit": "Create account",
+      "link": "Sign up",
+      "haveAccount": "Already have an account?"
+    },
+    "role": {
+      "title": "What best describes you?",
+      "sub": "This helps us show you the right programs",
+      "founder": "Founder",
+      "investor": "Investor",
+      "ecosystem_partner": "Ecosystem partner",
+      "other": "Other"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or has moved.",
+    "home": "Go home"
+  },
+  "cookies": {
+    "body": "We use cookies to keep the site working and to understand how it is used.",
+    "accept": "Accept",
+    "dismiss": "Dismiss",
+    "close": "Close"
   }
 }

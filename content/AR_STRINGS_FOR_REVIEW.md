@@ -2,7 +2,7 @@
 
 Source: `frontend/src/i18n/ar.json`. Style: Egyptian colloquial for body copy, matching `content/00_positioning.md`. The email template `backend/templates/emails/lead_received.html` also has Arabic text.
 
-Total: 474 strings. Phase B added Vendors, Network, Solutions, Games, About and the Home bands.
+Total: 514 strings. Covers every public page, including login, sign-up, 404, cookie banner. The signed-in dashboard is still English.
 
 | Key | English | Arabic |
 |---|---|---|
@@ -31,6 +31,8 @@ Total: 474 strings. Phase B added Vendors, Network, Solutions, Games, About and 
 | `common.announcementMore` | Learn more | اعرف أكتر |
 | `common.pausedTitle` | Applications are paused | التقديم متوقف مؤقتاً |
 | `common.pausedBody` | We are not taking new startup applications right now. Join the cohort waitlist and we will tell you when they reopen. | مش بنستقبل طلبات ستارت أبس جديدة دلوقتي. انضم لقائمة انتظار الراوند وهنعرّفك لما التقديم يرجع. |
+| `common.offlineTitle` | You are offline | إنت مش متصل بالإنترنت |
+| `common.offlineBody` | Check your connection. Some parts of the site may not load. | اتأكد من الاتصال. أجزاء من الموقع ممكن ما تحمّلش. |
 | `footer.tagline` | The gateway for global technology into MENA & Africa's startups. | بوابة التكنولوجيا العالمية لستارت أبس المينا وأفريقيا. |
 | `footer.company` | Company | الشركة |
 | `footer.resources` | Resources | مصادر |
@@ -480,3 +482,41 @@ Total: 474 strings. Phase B added Vendors, Network, Solutions, Games, About and 
 | `invest.cta` | Contact us | تواصل معانا |
 | `invest.seo.title` | Invest | استثمر |
 | `invest.seo.description` | Investors can see deal flow from SHV cohorts. Tell us about your fund. | المستثمرين يقدروا يشوفوا فرص الاستثمار من راوندات SHV. احكيلنا عن الصندوق بتاعك. |
+| `auth.email` | Email address | البريد الإلكتروني |
+| `auth.password` | Password | كلمة المرور |
+| `auth.fullName` | Full name | الاسم بالكامل |
+| `auth.showPassword` | Show password | اظهر كلمة المرور |
+| `auth.hidePassword` | Hide password | اخفي كلمة المرور |
+| `auth.forgot` | Forgot password? | نسيت كلمة المرور؟ |
+| `auth.continue` | Continue | كمّل |
+| `auth.errFields` | Please fill in all fields. | من فضلك املأ كل الحقول. |
+| `auth.errPassword` | Password must be at least 6 characters. | كلمة المرور لازم تكون 6 حروف على الأقل. |
+| `auth.errTerms` | Please agree to the terms. | من فضلك وافق على الشروط. |
+| `auth.agree1` | I agree to the | أنا موافق على |
+| `auth.agree2` | and the | و |
+| `auth.strength.weak` | Weak | ضعيفة |
+| `auth.strength.fair` | Fair | مقبولة |
+| `auth.strength.good` | Good | كويسة |
+| `auth.strength.strong` | Strong | قوية |
+| `auth.login.title` | Welcome back | أهلاً بيك تاني |
+| `auth.login.sub` | Sign in to your SHV account | سجّل الدخول لحسابك في SHV |
+| `auth.login.submit` | Sign in | تسجيل الدخول |
+| `auth.login.noAccount` | No account yet? | معندكش حساب؟ |
+| `auth.signup.title` | Join SHV | انضم لـ SHV |
+| `auth.signup.sub` | Create your account to follow your application and programs | اعمل حسابك عشان تتابع طلبك وبرامجك |
+| `auth.signup.submit` | Create account | اعمل الحساب |
+| `auth.signup.link` | Sign up | اعمل حساب |
+| `auth.signup.haveAccount` | Already have an account? | عندك حساب بالفعل؟ |
+| `auth.role.title` | What best describes you? | إيه أكتر حاجة بتوصفك؟ |
+| `auth.role.sub` | This helps us show you the right programs | ده بيساعدنا نوريك البرامج المناسبة |
+| `auth.role.founder` | Founder | مؤسس |
+| `auth.role.investor` | Investor | مستثمر |
+| `auth.role.ecosystem_partner` | Ecosystem partner | شريك منظومة |
+| `auth.role.other` | Other | حاجة تانية |
+| `notFound.title` | Page not found | الصفحة مش موجودة |
+| `notFound.body` | This page does not exist or has moved. | الصفحة دي مش موجودة أو اتنقلت. |
+| `notFound.home` | Go home | ارجع للرئيسية |
+| `cookies.body` | We use cookies to keep the site working and to understand how it is used. | بنستخدم الكوكيز عشان الموقع يشتغل وعشان نفهم إزاي بيتستخدم. |
+| `cookies.accept` | Accept | موافق |
+| `cookies.dismiss` | Dismiss | تجاهل |
+| `cookies.close` | Close | اقفل |

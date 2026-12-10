@@ -1,4 +1,7 @@
+import { useT } from "@/i18n";
 import { motion } from "framer-motion";
+
+const TagLine = () => <>{useT()("footer.tagline")}</>;
 
 const AuthVisualPanel = () => (
   <div className="hidden lg:flex relative flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-background via-primary/5 to-secondary/5">
@@ -43,7 +46,7 @@ const AuthVisualPanel = () => (
       transition={{ delay: 0.5 }}
     >
       <p className="font-display text-2xl text-foreground leading-relaxed mb-6">
-        The gateway for global technology into MENA &amp; Africa's startups.
+        <TagLine />
       </p>
     </motion.div>
   </div>

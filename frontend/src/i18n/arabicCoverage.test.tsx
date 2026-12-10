@@ -19,6 +19,9 @@ import SolutionsPage from "@/pages/SolutionsPage";
 import GamesPage from "@/pages/GamesPage";
 import AboutPage from "@/pages/AboutPage";
 import HomePage from "@/pages/HomePage";
+import LoginPage from "@/pages/LoginPage";
+import SignupPage from "@/pages/SignupPage";
+import NotFound from "@/pages/NotFound";
 
 vi.mock("@/components/hero/HeroGlobe", () => ({ default: () => null }));
 
@@ -85,6 +88,9 @@ describe("Arabic coverage", () => {
     ["games", GamesPage],
     ["about", AboutPage],
     ["home", HomePage],
+    ["login", () => <AuthProvider><LoginPage /></AuthProvider>],
+    ["signup", () => <AuthProvider><SignupPage /></AuthProvider>],
+    ["404", NotFound],
   ] as const)("%s page", async (_name, Page) => {
     vi.spyOn(gatewayApi, "cohorts").mockResolvedValue(fallbackCohorts());
     vi.spyOn(gatewayApi, "stats").mockResolvedValue([]);
