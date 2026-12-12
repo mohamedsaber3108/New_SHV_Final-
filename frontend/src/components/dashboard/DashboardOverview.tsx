@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FileText } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useI18n } from "@/i18n";
 import { applicationApi } from "@/services/api";
 
 /* ===== Status Tracker ===== */
-const statuses = ["Submitted", "Under Review", "Interview", "Accepted"];
+const statuses = ["submitted", "under_review", "interview", "accepted"];
 
 const StatusTracker = ({ current = 0 }: { current: number }) => (
   <div className="flex items-center gap-2 w-full">
@@ -63,7 +64,8 @@ const StatCard = ({
 /* ===== Main ===== */
 const DashboardOverview = () => {
   const { user } = useAuth();
-  const displayName = user?.full_name || user?.email?.split("@")[0] || "there";
+  const { t, lang } = useI18n();
+  const displayName = user?.full_name || user?.email?.split("@")[0] || "";
   const [appStatus, setAppStatus] = useState<string | null>(null);
   const [appSubmittedAt, setAppSubmittedAt] = useState<string | null>(null);
   const [appLoading, setAppLoading] = useState(true);
@@ -85,13 +87,11 @@ const DashboardOverview = () => {
     ? ["submitted", "under_review", "interview", "accepted"].indexOf(appStatus)
     : -1;
 
-  const statusLabel = appStatus
-    ? appStatus.replace("_", " ").replace(/\b\w/g, (c) => c.toUpperCase())
-    : "Not Submitted";
+  const statusLabel = appStatus ? t(`dash.status.${appStatus}`) : t("dash.status.none");
 
   const formatDate = (d: string | null) => {
     if (!d) return "—";
-    try { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+    try { return new Date(d).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { month: "short", day: "numeric", year: "numeric" }); }
     catch { return d; }
   };
 
@@ -100,17 +100,17 @@ const DashboardOverview = () => {
       {/* Welcome */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="font-display font-extrabold text-2xl md:text-3xl text-foreground mb-1">
-          Welcome back, {displayName} 👋
+          {displayName ? t("dash.welcome", { name: displayName }) : t("dash.welcomeNoName")}
         </h1>
-        <p className="font-body text-sm text-text-secondary">Here's what's happening with your application.</p>
+        <p className="font-body text-sm text-text-secondary">{t("dash.overviewSub")}</p>
       </motion.div>
 
       {/* Status Card */}
       <div className="glass rounded-xl p-6 border-glow">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="font-display font-semibold text-foreground">Application Status</h2>
+          <h2 className="font-display font-semibold text-foreground">{t("dash.appStatus")}</h2>
           <span className="px-3 py-1 rounded-full bg-cyan/10 text-cyan font-mono text-[11px]">
-            {appLoading ? "Loading..." : statusLabel}
+            {appLoading ? t("dash.loading") : statusLabel}
           </span>
         </div>
         {appStatus ? (
@@ -119,16 +119,16 @@ const DashboardOverview = () => {
             <div className="flex gap-2 mt-4">
               {statuses.map((s, i) => (
                 <span key={s} className={`flex-1 text-center font-mono text-[9px] tracking-wide ${i <= statusIndex ? "text-cyan" : "text-text-secondary"}`}>
-                  {s}
+                  {t(`dash.status.${s}`)}
                 </span>
               ))}
             </div>
           </>
         ) : (
           <p className="font-body text-sm text-text-secondary py-4">
-            {appLoading ? "Loading application..." : "You haven't submitted an application yet."}{" "}
+            {appLoading ? t("dash.loading") : t("dash.noApp")}{" "}
             {!appLoading && !appStatus && (
-              <a href="/apply" className="text-cyan hover:underline">Apply now →</a>
+              <a href="/apply" className="text-cyan hover:underline">{t("nav.apply")}</a>
             )}
           </p>
         )}
@@ -136,7 +136,7 @@ const DashboardOverview = () => {
 
       {/* Quick Stats */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard icon={FileText} label="Application" value={appLoading ? "…" : statusLabel} sub={appSubmittedAt ? `Submitted ${formatDate(appSubmittedAt)}` : "Not submitted yet"} />
+        <StatCard icon={FileText} label={t("dash.nav.application")} value={appLoading ? "…" : statusLabel} sub={appSubmittedAt ? t("dash.submittedOn", { date: formatDate(appSubmittedAt) }) : t("dash.status.none")} />
       </div>
     </div>
   );

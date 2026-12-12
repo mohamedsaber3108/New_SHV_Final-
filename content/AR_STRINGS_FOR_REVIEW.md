@@ -2,7 +2,7 @@
 
 Source: `frontend/src/i18n/ar.json`. Style: Egyptian colloquial for body copy, matching `content/00_positioning.md`. The email template `backend/templates/emails/lead_received.html` also has Arabic text.
 
-Total: 514 strings. Covers every public page, including login, sign-up, 404, cookie banner. The signed-in dashboard is still English.
+Total: 600 strings. Covers every public page and the signed-in dashboard.
 
 | Key | English | Arabic |
 |---|---|---|
@@ -33,6 +33,7 @@ Total: 514 strings. Covers every public page, including login, sign-up, 404, coo
 | `common.pausedBody` | We are not taking new startup applications right now. Join the cohort waitlist and we will tell you when they reopen. | مش بنستقبل طلبات ستارت أبس جديدة دلوقتي. انضم لقائمة انتظار الراوند وهنعرّفك لما التقديم يرجع. |
 | `common.offlineTitle` | You are offline | إنت مش متصل بالإنترنت |
 | `common.offlineBody` | Check your connection. Some parts of the site may not load. | اتأكد من الاتصال. أجزاء من الموقع ممكن ما تحمّلش. |
+| `common.loading` | Loading | جارٍ التحميل |
 | `footer.tagline` | The gateway for global technology into MENA & Africa's startups. | بوابة التكنولوجيا العالمية لستارت أبس المينا وأفريقيا. |
 | `footer.company` | Company | الشركة |
 | `footer.resources` | Resources | مصادر |
@@ -520,3 +521,88 @@ Total: 514 strings. Covers every public page, including login, sign-up, 404, coo
 | `cookies.accept` | Accept | موافق |
 | `cookies.dismiss` | Dismiss | تجاهل |
 | `cookies.close` | Close | اقفل |
+| `dash.user` | User | مستخدم |
+| `dash.signOut` | Sign out | تسجيل الخروج |
+| `dash.expand` | Expand menu | كبّر القائمة |
+| `dash.collapse` | Collapse menu | صغّر القائمة |
+| `dash.loading` | Loading… | جارٍ التحميل… |
+| `dash.welcome` | Welcome back, {name} | أهلاً بيك تاني يا {name} |
+| `dash.welcomeNoName` | Welcome back | أهلاً بيك تاني |
+| `dash.overviewSub` | Here is where your application stands. | هنا هتلاقي طلبك وصل لفين. |
+| `dash.appStatus` | Application status | حالة الطلب |
+| `dash.noApp` | You have not submitted an application yet. | لسه ما قدّمتش طلب. |
+| `dash.noAppTitle` | No application yet | مفيش طلب لسه |
+| `dash.submittedOn` | Submitted {date} | اتقدّم في {date} |
+| `dash.status.none` | Not submitted | ما اتقدّمش |
+| `dash.status.submitted` | Submitted | اتقدّم |
+| `dash.status.under_review` | Under review | تحت المراجعة |
+| `dash.status.interview` | Interview | مقابلة |
+| `dash.status.accepted` | Accepted | اتقبل |
+| `dash.status.declined` | Declined | اترفض |
+| `dash.nav.overview` | Overview | نظرة عامة |
+| `dash.nav.programs` | Programs & milestones | البرامج والمراحل |
+| `dash.nav.application` | My application | طلبي |
+| `dash.nav.portfolio` | Portfolio tracker | متابعة المحفظة |
+| `dash.nav.events` | Events | فعاليات |
+| `dash.nav.messages` | Messages | الرسائل |
+| `dash.nav.settings` | Settings | الإعدادات |
+| `dash.notesTitle` | Notes from the SHV team | ملاحظات فريق SHV |
+| `dash.notesEmpty` | No notes yet. We will update you once your application is reviewed. | مفيش ملاحظات لسه. هنكلمك أول ما طلبك يتراجع. |
+| `dash.eventsError` | We could not load events. Please try again. | ماقدرناش نحمّل الفعاليات. جرّب تاني. |
+| `dash.noEvents` | No upcoming events yet. | مفيش فعاليات قادمة لسه. |
+| `dash.gridView` | Grid view | عرض شبكي |
+| `dash.listView` | List view | عرض قائمة |
+| `dash.noMessagesTitle` | No messages yet | مفيش رسائل لسه |
+| `dash.noMessages` | Messages from the SHV team will appear here. | رسائل فريق SHV هتظهر هنا. |
+| `dash.comingSoon` | Coming soon | قريباً |
+| `dash.portfolioSoon` | Track your portfolio companies and key numbers here. | تابع شركات محفظتك وأهم أرقامها هنا. |
+| `dash.s.avatarOk` | Photo updated | الصورة اتحدّثت |
+| `dash.s.uploadFail` | Upload failed | الرفع فشل |
+| `dash.s.profileOk` | Profile saved | الملف الشخصي اتحفظ |
+| `dash.s.saveFail` | Save failed | الحفظ فشل |
+| `dash.s.error` | Error | خطأ |
+| `dash.s.pwShort` | Password too short | كلمة المرور قصيرة |
+| `dash.s.pwOk` | Password updated | كلمة المرور اتغيّرت |
+| `dash.s.pwFail` | Could not change the password | ماقدرناش نغيّر كلمة المرور |
+| `dash.s.deleteSentTitle` | Request sent | الطلب اتبعت |
+| `dash.s.deleteSent` | Your account deletion request was sent. | طلب حذف حسابك اتبعت. |
+| `dash.s.profile` | Profile | الملف الشخصي |
+| `dash.s.avatar` | Profile photo | صورة الملف |
+| `dash.s.uploading` | Uploading… | جارٍ الرفع… |
+| `dash.s.changePhoto` | Change photo | غيّر الصورة |
+| `dash.s.photoHint` | JPG or PNG, up to 10 MB. | JPG أو PNG، لحد 10 ميجا. |
+| `dash.s.linkedin` | LinkedIn link | رابط LinkedIn |
+| `dash.s.saving` | Saving… | جارٍ الحفظ… |
+| `dash.s.save` | Save changes | احفظ التغييرات |
+| `dash.s.notifications` | Notifications | الإشعارات |
+| `dash.s.notifEmail` | Email notifications | إشعارات بالإيميل |
+| `dash.s.notifUpdates` | Program updates | تحديثات البرامج |
+| `dash.s.notifEvents` | Event reminders | تذكير بالفعاليات |
+| `dash.s.changePw` | Change password | غيّر كلمة المرور |
+| `dash.s.currentPw` | Current password | كلمة المرور الحالية |
+| `dash.s.newPw` | New password (at least 6 characters) | كلمة مرور جديدة (6 حروف على الأقل) |
+| `dash.s.updating` | Updating… | جارٍ التحديث… |
+| `dash.s.update` | Update | حدّث |
+| `dash.s.danger` | Delete account | حذف الحساب |
+| `dash.s.dangerBody` | Deleting your account cannot be undone. | حذف الحساب مالوش رجوع. |
+| `dash.s.delete` | Delete account | احذف الحساب |
+| `dash.s.confirmDelete` | Yes, delete it | أيوه، احذفه |
+| `dash.s.cancel` | Cancel | إلغاء |
+| `dash.v2.empty` | Apply once and your programs and milestones appear here. | قدّم مرة واحدة وبرامجك ومراحلك هتظهر هنا. |
+| `dash.v2.noPrograms` | No programs yet. We match you when programs go live. | مفيش برامج لسه. هنرشّحك أول ما البرامج تبدأ. |
+| `dash.v2.milestones` | Implementation milestones | مراحل التنفيذ |
+| `dash.v2.noMilestones` | Your implementation plan appears here once SHV Solutions starts. | خطة التنفيذ بتاعتك هتظهر هنا أول ما SHV Solutions تبدأ. |
+| `dash.v2.progress` | {done} of {total} done | {done} من {total} خلصوا |
+| `dash.v2.cohort` | Cohort | الراوند |
+| `dash.v2.datesTba` | Dates to be announced. | المواعيد هتتعلن. |
+| `dash.v2.noCohort` | You are not in a cohort yet. | لسه مش في راوند. |
+| `dash.v2.error` | We could not load your dashboard. Try again later. | ماقدرناش نحمّل لوحتك. جرّب تاني بعدين. |
+| `dash.v2.program.pending` | Waiting for activation | مستني التفعيل |
+| `dash.v2.program.activated` | Activated | اتفعّل |
+| `dash.v2.program.converted` | Converted to paid | اتحوّل لاشتراك مدفوع |
+| `dash.v2.milestone.done` | Done | خلص |
+| `dash.v2.milestone.in_progress` | In progress | شغّالين عليه |
+| `dash.v2.milestone.todo` | To do | لسه |
+| `error.title` | Something went wrong | حصلت مشكلة |
+| `error.body` | An unexpected error happened. Please try again. | حصل خطأ مش متوقع. جرّب تاني من فضلك. |
+| `error.retry` | Try again | جرّب تاني |

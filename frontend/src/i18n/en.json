@@ -28,7 +28,8 @@
     "pausedTitle": "Applications are paused",
     "pausedBody": "We are not taking new startup applications right now. Join the cohort waitlist and we will tell you when they reopen.",
     "offlineTitle": "You are offline",
-    "offlineBody": "Check your connection. Some parts of the site may not load."
+    "offlineBody": "Check your connection. Some parts of the site may not load.",
+    "loading": "Loading"
   },
   "footer": {
     "tagline": "The gateway for global technology into MENA & Africa's startups.",
@@ -781,5 +782,106 @@
     "accept": "Accept",
     "dismiss": "Dismiss",
     "close": "Close"
+  },
+  "dash": {
+    "user": "User",
+    "signOut": "Sign out",
+    "expand": "Expand menu",
+    "collapse": "Collapse menu",
+    "loading": "Loading…",
+    "welcome": "Welcome back, {name}",
+    "welcomeNoName": "Welcome back",
+    "overviewSub": "Here is where your application stands.",
+    "appStatus": "Application status",
+    "noApp": "You have not submitted an application yet.",
+    "noAppTitle": "No application yet",
+    "submittedOn": "Submitted {date}",
+    "status": {
+      "none": "Not submitted",
+      "submitted": "Submitted",
+      "under_review": "Under review",
+      "interview": "Interview",
+      "accepted": "Accepted",
+      "declined": "Declined"
+    },
+    "nav": {
+      "overview": "Overview",
+      "programs": "Programs & milestones",
+      "application": "My application",
+      "portfolio": "Portfolio tracker",
+      "events": "Events",
+      "messages": "Messages",
+      "settings": "Settings"
+    },
+    "notesTitle": "Notes from the SHV team",
+    "notesEmpty": "No notes yet. We will update you once your application is reviewed.",
+    "eventsError": "We could not load events. Please try again.",
+    "noEvents": "No upcoming events yet.",
+    "gridView": "Grid view",
+    "listView": "List view",
+    "noMessagesTitle": "No messages yet",
+    "noMessages": "Messages from the SHV team will appear here.",
+    "comingSoon": "Coming soon",
+    "portfolioSoon": "Track your portfolio companies and key numbers here.",
+    "s": {
+      "avatarOk": "Photo updated",
+      "uploadFail": "Upload failed",
+      "profileOk": "Profile saved",
+      "saveFail": "Save failed",
+      "error": "Error",
+      "pwShort": "Password too short",
+      "pwOk": "Password updated",
+      "pwFail": "Could not change the password",
+      "deleteSentTitle": "Request sent",
+      "deleteSent": "Your account deletion request was sent.",
+      "profile": "Profile",
+      "avatar": "Profile photo",
+      "uploading": "Uploading…",
+      "changePhoto": "Change photo",
+      "photoHint": "JPG or PNG, up to 10 MB.",
+      "linkedin": "LinkedIn link",
+      "saving": "Saving…",
+      "save": "Save changes",
+      "notifications": "Notifications",
+      "notifEmail": "Email notifications",
+      "notifUpdates": "Program updates",
+      "notifEvents": "Event reminders",
+      "changePw": "Change password",
+      "currentPw": "Current password",
+      "newPw": "New password (at least 6 characters)",
+      "updating": "Updating…",
+      "update": "Update",
+      "danger": "Delete account",
+      "dangerBody": "Deleting your account cannot be undone.",
+      "delete": "Delete account",
+      "confirmDelete": "Yes, delete it",
+      "cancel": "Cancel"
+    },
+    "v2": {
+      "empty": "Apply once and your programs and milestones appear here.",
+      "noPrograms": "No programs yet. We match you when programs go live.",
+      "milestones": "Implementation milestones",
+      "noMilestones": "Your implementation plan appears here once SHV Solutions starts.",
+      "progress": "{done} of {total} done",
+      "cohort": "Cohort",
+      "datesTba": "Dates to be announced.",
+      "noCohort": "You are not in a cohort yet.",
+      "error": "We could not load your dashboard. Try again later.",
+      "program": {
+        "pending": "Waiting for activation",
+        "activated": "Activated",
+        "converted": "Converted to paid"
+      },
+      "milestone": {
+        "done": "Done",
+        "in_progress": "In progress",
+        "todo": "To do"
+      }
+    }
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "An unexpected error happened. Please try again.",
+    "retry": "Try again"
   }
 }

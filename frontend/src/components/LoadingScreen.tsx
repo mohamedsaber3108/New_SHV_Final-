@@ -1,10 +1,12 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import { useT } from "@/i18n";
 
 /** How long the intro shows (was 2000 ms). Shown once per browser session. */
 export const LOADING_MS = 1000;
 
 const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
+  const t = useT();
   // The bar fills with one CSS transition instead of ~60 React re-renders.
   const [filled, setFilled] = useState(false);
 
@@ -60,7 +62,7 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
       >
-        Initializing
+        {t("common.loading")}
       </motion.p>
     </motion.div>
   );
