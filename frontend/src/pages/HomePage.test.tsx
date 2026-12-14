@@ -71,6 +71,18 @@ describe("HomePage", () => {
     expect(screen.getByText("Coming 2027")).toBeInTheDocument();
   });
 
+  it("vendor band lists the four services and the network hub names every side", () => {
+    mockApi();
+    renderPage(<HomePage />);
+    for (const s of ["Sourcing", "Localization", "Activation", "Conversion reporting"]) {
+      expect(screen.getByRole("heading", { level: 3, name: s })).toBeInTheDocument();
+    }
+    for (const s of ["Global vendors", "Implementation partners", "Sub-distributors", "Startups"]) {
+      expect(screen.getAllByText(s).length).toBeGreaterThan(0);
+    }
+    for (const s of ["Programs", "Implementation", "Cohorts"]) expect(screen.getAllByText(s).length).toBeGreaterThan(0);
+  });
+
   it("portfolio: with nothing published it shows the first-cohort note", async () => {
     mockApi();
     vi.spyOn(contentApi, "portfolio").mockResolvedValue([]);

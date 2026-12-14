@@ -54,7 +54,7 @@ const wordVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: 0.3 + i * 0.06, duration: 0.45, ease: "easeOut" as const },
+    transition: { delay: 0.05 + i * 0.05, duration: 0.4, ease: "easeOut" as const },
   }),
 };
 
@@ -71,8 +71,10 @@ const AnimatedWords = ({ text, reduce }: { text: string; reduce: boolean }) => (
   </>
 );
 
+const PILLARS = ["programs", "implementation", "cohorts"] as const;
+
 const focusRing =
-  " focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  " btn-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const HeroContent = () => {
   const t = useT();
@@ -113,6 +115,23 @@ const HeroContent = () => {
           {t("home.hero.ctaVendor")}
         </MagneticButton>
       </motion.div>
+
+      <motion.ul
+        className="mt-10 flex flex-wrap gap-2"
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.35, duration: 0.6 }}
+      >
+        {PILLARS.map((k, i) => (
+          <li
+            key={k}
+            className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 font-body text-xs text-text-secondary backdrop-blur"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" style={{ opacity: 1 - i * 0.25 }} aria-hidden="true" />
+            {t(`home.hero.pillars.${k}`)}
+          </li>
+        ))}
+      </motion.ul>
     </div>
   );
 };

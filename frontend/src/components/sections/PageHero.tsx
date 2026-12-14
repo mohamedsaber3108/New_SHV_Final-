@@ -15,7 +15,7 @@ const ctaClass = {
 };
 
 const focus =
-  " focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  " btn-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export const CtaLink = ({ cta }: { cta: Cta }) => (
   <Link to={cta.to} className={ctaClass[cta.variant ?? "primary"] + focus}>
