@@ -1,0 +1,49 @@
+# Implementation Plan
+
+- [x] 1. Backend: create `gateway` app
+  - [x] 1.1 Models Vendor, Program, Offering, Partner, Cohort, Enrollment, DealRegistration, Lead, Stat + migrations _(R9.1)_
+  - [x] 1.2 Admin (unfold) with filters and Lead CSV export _(R9.3)_
+  - [x] 1.3 Read serializers + viewsets + URLs for programs, offerings, cohorts, stats, ecosystem _(R9.2)_
+  - [x] 1.4 `LeadCreateView` with per-type validation, throttle `10/hour`, honeypot, confirmation email _(R8.5, R8.6)_
+  - [x] 1.5 Management command `seed_gateway` reading `content/data/*.json` idempotently _(R9.4)_
+  - [x] 1.6 Tests for 1.1–1.5 _(R12.3)_
+- [x] 2. Backend: extend `applications.Application`
+  - [x] 2.1 Add `track`, `cohort` FK, `tools_in_use`, `ai_use_case`, `languages_needed`, M2M `offerings`; deprecate `looking_for` _(R8.1)_
+  - [x] 2.2 Update serializer, admin, tests
+- [x] 3. Frontend: i18n foundation
+  - [x] 3.1 `src/i18n/` provider, `en.json`, `ar.json`, `useT`, language switcher in navbar/footer _(R10.1)_
+  - [x] 3.2 Set `<html lang dir>`; replace physical spacing utilities with logical ones in Navbar, Footer, PageShell _(R10.2)_
+  - [x] 3.3 Test direction switch _(R12.3)_
+- [x] 4. Frontend: data layer
+  - [x] 4.1 Copy `content/data/*.json` to `src/data/`; `services/gateway.ts` hooks with fallback _(Design)_
+- [x] 5. Frontend: shared components
+  - [x] 5.1 `HowItWorks`, `ProgramGrid/Card`, `TrackTable`, `CohortList`, `ModelCards`, `PartnerTypeTable`, `TSDFlow`, `GamesTeaser`
+  - [x] 5.2 Data-driven `StatsBar` that hides unverified stats _(R2.2)_
+  - [x] 5.3 `LeadForm` with zod schemas per type _(R8.2–R8.4)_
+- [x] 6. Frontend: pages
+  - [x] 6.1 `GatewayPage` _(R3)_
+  - [x] 6.2 `CohortsPage` (from ProgramsPage, keep FAQ) _(R4)_
+  - [x] 6.3 `VendorsPage` _(R5)_
+  - [x] 6.4 `NetworkPage` (from EcosystemPage partner parts) _(R6)_
+  - [x] 6.5 `SolutionsPage`, `GamesPage` _(R7.1, R7.2)_
+  - [x] 6.6 Rewrite `HomePage` sections and copy _(R2)_
+  - [x] 6.7 Update `AboutPage` model + ecosystem filtering _(R7.3)_
+  - [x] 6.8 `ApplyPage` tabs via `?type=` _(R8)_
+- [x] 7. Navigation and routing
+  - [x] 7.1 New routes, navbar items, mobile sheet, footer _(R1)_
+  - [x] 7.2 Redirects `/programs → /cohorts`, `/ecosystem → /network` _(R1.2)_
+- [x] 8. Arabic content pass for navbar, footer, Home hero, Gateway, Cohorts, Apply _(R10.3)_
+- [x] 9. SEO components per page (EN/AR) _(R12.2)_
+- [x] 10. QA: run backend + frontend tests, Lighthouse mobile on Home and Gateway, RTL check at 375px and 1440px, regression check on existing routes _(R12)_
+- [x] 11. (Phase 2, behind `VITE_FEATURE_DASHBOARD_V2`) Startup dashboard: programs, activation, milestones _(R11)_
+- [x] 12. Follow-up: logical Tailwind utilities (ms/me/ps/pe/start/end, text-start/text-end) in files not rewritten by this relaunch _(R10.2, tech.md)_
+  - [x] 12.1 Components: `CookieBanner`, `ScrollProgressBar` (`CustomCursor` keeps `left-0` on purpose: it follows physical mouse coordinates)
+  - [x] 12.2 Dashboard: `dashboard/DashboardOverview`, `dashboard/DashboardSettings`, `dashboard/DashboardSidebar`
+  - [x] 12.3 Pages: `LoginPage`, `SignupPage`
+  - [x] 12.4 Legacy unrouted files and placeholder content deleted (owner order): `ProgramsPage`, `EcosystemPage`, `EcosystemSection`, `WhatWeDoSection`, `ProgramsSection`, `AboutHero`, `AboutValues`, `PortfolioMap`, `SpotlightCarousel`, `portfolioData.ts`, placeholder articles and events
+  - [x] 12.5 Arabic follow-up for English-first pages: Vendors, Network, Solutions, Games, About, Home bands below the hero
+- [x] 13. Owner order: admin controls the site
+  - [x] 13.1 `apps/cms`: PortfolioCompany, TeamMember, TimelineEntry, Article, SiteSettings (publish flag on every row, EN + AR fields)
+  - [x] 13.2 Public read endpoints: `/portfolio/`, `/team/`, `/timeline/`, `/insights/`, `/insights/<slug>/`, `/site/`
+  - [x] 13.3 Admin home dashboard: KPIs, "what the public site shows" (live vs waiting), leads and applications by type/status, latest items, site switches; grouped sidebar; publish and status actions; inline edit
+  - [x] 13.4 Frontend reads Portfolio, About team/timeline, Insights, Events, announcement bar, social links and page switches from the admin

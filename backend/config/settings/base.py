@@ -7,6 +7,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from decouple import Csv, config
+from django.urls import reverse_lazy
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -48,6 +49,8 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.applications",
     "apps.events",
+    "apps.gateway",
+    "apps.cms",
 ]
 
 MIDDLEWARE = [
@@ -96,9 +99,8 @@ SITE_ID = 1
 
 # django-allauth
 ACCOUNT_EMAIL_VERIFICATION = "none"
-ACCOUNT_EMAIL_REQUIRED = True
-ACCOUNT_AUTHENTICATION_METHOD = "email"
-ACCOUNT_USERNAME_REQUIRED = False
+ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
 ACCOUNT_UNIQUE_EMAIL = True
 
 SOCIALACCOUNT_PROVIDERS = {
@@ -114,6 +116,19 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
+
+# ── Email ──────────────────────────────────────────────────────────────────────
+# Console backend by default so a missing SMTP config never breaks form submission.
+EMAIL_BACKEND = config("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default="noreply@starthubventures.com")
+EMAIL_HOST = config("EMAIL_HOST", default="localhost")
+EMAIL_PORT = config("EMAIL_PORT", default=25, cast=int)
+EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = config("EMAIL_USE_TLS", default=False, cast=bool)
+# Seconds. A slow SMTP server must not hold a form request open.
+EMAIL_TIMEOUT = config("EMAIL_TIMEOUT", default=10, cast=int)
 
 
 # ── REST Framework ─────────────────────────────────────────────────────────────
@@ -144,6 +159,9 @@ REST_FRAMEWORK = {
         "anon": "100/hour",
         "user": "1000/hour",
         "auth": "10/minute",
+        "public_read": "2000/hour",
+        "leads": "10/hour",
+        "applications": "20/hour",
     },
 }
 
@@ -228,6 +246,63 @@ UNFOLD = {
             "900": "103 50 14",
             "950": "55 25 5",
         },
+    },
+    "DASHBOARD_CALLBACK": "apps.cms.dashboard.dashboard_callback",
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": True,
+        "navigation": [
+            {
+                "title": "Overview",
+                "items": [
+                    {"title": "Dashboard", "icon": "dashboard", "link": reverse_lazy("admin:index")},
+                    {"title": "Site settings", "icon": "tune", "link": reverse_lazy("admin:cms_sitesettings_changelist")},
+                ],
+            },
+            {
+                "title": "Inbox",
+                "items": [
+                    {"title": "Startup applications", "icon": "inbox", "link": reverse_lazy("admin:applications_application_changelist")},
+                    {"title": "Leads (vendors, partners, games, waitlist)", "icon": "contact_mail", "link": reverse_lazy("admin:gateway_lead_changelist")},
+                ],
+            },
+            {
+                "title": "Gateway",
+                "items": [
+                    {"title": "Programs", "icon": "apps", "link": reverse_lazy("admin:gateway_program_changelist")},
+                    {"title": "Vendors", "icon": "domain", "link": reverse_lazy("admin:gateway_vendor_changelist")},
+                    {"title": "Offerings (apply form options)", "icon": "checklist", "link": reverse_lazy("admin:gateway_offering_changelist")},
+                    {"title": "Cohorts", "icon": "groups", "link": reverse_lazy("admin:gateway_cohort_changelist")},
+                    {"title": "Enrollments", "icon": "how_to_reg", "link": reverse_lazy("admin:gateway_enrollment_changelist")},
+                    {"title": "Implementation milestones", "icon": "flag", "link": reverse_lazy("admin:gateway_implementationmilestone_changelist")},
+                ],
+            },
+            {
+                "title": "Partner network",
+                "items": [
+                    {"title": "Partners", "icon": "handshake", "link": reverse_lazy("admin:gateway_partner_changelist")},
+                    {"title": "Deal registrations", "icon": "receipt_long", "link": reverse_lazy("admin:gateway_dealregistration_changelist")},
+                ],
+            },
+            {
+                "title": "Site content",
+                "items": [
+                    {"title": "Stats bar", "icon": "bar_chart", "link": reverse_lazy("admin:gateway_stat_changelist")},
+                    {"title": "Ecosystem logos", "icon": "hub", "link": reverse_lazy("admin:gateway_ecosystementry_changelist")},
+                    {"title": "Portfolio companies", "icon": "rocket_launch", "link": reverse_lazy("admin:cms_portfoliocompany_changelist")},
+                    {"title": "Team", "icon": "badge", "link": reverse_lazy("admin:cms_teammember_changelist")},
+                    {"title": "Timeline", "icon": "timeline", "link": reverse_lazy("admin:cms_timelineentry_changelist")},
+                    {"title": "Insights", "icon": "article", "link": reverse_lazy("admin:cms_article_changelist")},
+                    {"title": "Events", "icon": "event", "link": reverse_lazy("admin:events_event_changelist")},
+                ],
+            },
+            {
+                "title": "Users",
+                "items": [
+                    {"title": "Users", "icon": "person", "link": reverse_lazy("admin:accounts_user_changelist")},
+                ],
+            },
+        ],
     },
     "TABS": [],
 }

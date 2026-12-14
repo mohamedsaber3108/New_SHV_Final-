@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { Eye, EyeOff, Loader2, Check } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import AuthVisualPanel from "@/components/auth/AuthVisualPanel";
+import SEO from "@/components/SEO";
+import { useT } from "@/i18n";
 
 const stagger = {
   hidden: {},
@@ -16,6 +18,7 @@ const fadeUp = {
 
 const LoginPage = () => {
   const navigate = useNavigate();
+  const t = useT();
   const { signInWithEmail } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,7 +30,7 @@ const LoginPage = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (!email || !password) { setError("Please fill in all fields"); return; }
+    if (!email || !password) { setError(t("auth.errFields")); return; }
     setLoading(true);
     const { error: err } = await signInWithEmail(email, password);
     if (err) { setError(err.message); setLoading(false); return; }
@@ -43,8 +46,9 @@ const LoginPage = () => {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
+      <SEO title={t("auth.login.title")} description={t("auth.login.sub")} path="/login" />
       <div className="flex flex-col bg-surface px-6 md:px-16 py-10">
-        <Link to="/" className="flex items-center gap-2 mb-auto">
+        <Link to="/" dir="ltr" className="flex items-center gap-2 mb-auto">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path d="M10 1L19 10L10 19L1 10L10 1Z" stroke="hsl(27 87% 54%)" strokeWidth="1.5" />
             <path d="M10 5L15 10L10 15L5 10L10 5Z" fill="hsl(27 87% 54%)" opacity="0.4" />
@@ -60,8 +64,8 @@ const LoginPage = () => {
           onSubmit={handleSubmit}
         >
           <motion.div variants={fadeUp}>
-            <h1 className="font-display font-bold text-3xl text-foreground mb-2">Welcome Back</h1>
-            <p className="font-body text-sm text-text-secondary">Sign in to your Start Hub Ventures account</p>
+            <h1 className="font-display font-bold text-3xl text-foreground mb-2">{t("auth.login.title")}</h1>
+            <p className="font-body text-sm text-text-secondary">{t("auth.login.sub")}</p>
           </motion.div>
 
           {error && (
@@ -80,7 +84,10 @@ const LoginPage = () => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email address"
+              placeholder={t("auth.email")}
+              aria-label={t("auth.email")}
+              dir="ltr"
+              autoComplete="email"
               className="w-full px-4 py-3 rounded-lg bg-background border border-cyan/10 text-foreground font-body text-sm placeholder:text-text-secondary focus:outline-none focus:border-cyan/40 focus:ring-1 focus:ring-cyan/20 transition-all"
             />
           </motion.div>
@@ -90,20 +97,23 @@ const LoginPage = () => {
               type={showPw ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
-              className="w-full px-4 py-3 pr-12 rounded-lg bg-background border border-cyan/10 text-foreground font-body text-sm placeholder:text-text-secondary focus:outline-none focus:border-cyan/40 focus:ring-1 focus:ring-cyan/20 transition-all"
+              placeholder={t("auth.password")}
+              aria-label={t("auth.password")}
+              autoComplete="current-password"
+              className="w-full px-4 py-3 pe-12 rounded-lg bg-background border border-cyan/10 text-foreground font-body text-sm placeholder:text-text-secondary focus:outline-none focus:border-cyan/40 focus:ring-1 focus:ring-cyan/20 transition-all"
             />
             <button
               type="button"
               onClick={() => setShowPw(!showPw)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary hover:text-foreground transition-colors"
+              aria-label={showPw ? t("auth.hidePassword") : t("auth.showPassword")}
+              className="absolute end-3 top-1/2 -translate-y-1/2 text-text-secondary hover:text-foreground transition-colors"
             >
               {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="text-right">
-            <a href="#" className="font-body text-xs text-cyan hover:underline">Forgot Password?</a>
+          <motion.div variants={fadeUp} className="text-end">
+            <a href="#" className="font-body text-xs text-cyan hover:underline">{t("auth.forgot")}</a>
           </motion.div>
 
           <motion.div variants={fadeUp}>
@@ -112,7 +122,7 @@ const LoginPage = () => {
               disabled={loading || success}
               className="w-full py-3 rounded-lg bg-cyan text-cyan-foreground font-body font-medium text-sm flex items-center justify-center gap-2 hover:shadow-[0_0_25px_rgba(232,146,42,0.3)] transition-all disabled:opacity-70"
             >
-              {success ? <Check size={18} /> : loading ? <Loader2 size={18} className="animate-spin" /> : "Sign In"}
+              {success ? <Check size={18} /> : loading ? <Loader2 size={18} className="animate-spin" /> : t("auth.login.submit")}
             </button>
           </motion.div>
 
@@ -141,8 +151,8 @@ const LoginPage = () => {
           */}
 
           <motion.p variants={fadeUp} className="text-center font-body text-sm text-text-secondary">
-            Don't have an account?{" "}
-            <Link to="/signup" className="text-cyan hover:underline">Sign Up</Link>
+            {t("auth.login.noAccount")}{" "}
+            <Link to="/signup" className="text-cyan hover:underline">{t("auth.signup.link")}</Link>
           </motion.p>
         </motion.form>
       </div>

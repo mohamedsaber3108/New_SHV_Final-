@@ -6,6 +6,9 @@ from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.core.throttling import ApplicationsThrottle
+from apps.gateway.emails import send_confirmation
+
 from .models import Application
 from .serializers import ApplicationSerializer, ApplicationStatusUpdateSerializer
 
@@ -20,12 +23,34 @@ class ApplicationSubmitView(APIView):
     and anonymous visitors.
     """
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [ApplicationsThrottle]  # 20/hour/IP
 
     def post(self, request):
-        serializer = ApplicationSerializer(data=request.data)
+        # Honeypot: humans leave `hp` empty. Answer bots with a normal 201 and store nothing.
+        if request.data.get("hp"):
+            return Response(
+                {"success": True, "data": None, "message": "Application submitted successfully.", "errors": None},
+                status=status.HTTP_201_CREATED,
+            )
+        from apps.cms.models import SiteSettings
+
+        if SiteSettings.load().applications_paused:
+            return Response(
+                {"success": False, "data": None, "message": "Applications are paused.", "errors": {"detail": ["paused"]}},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        serializer = ApplicationSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         user = request.user if request.user.is_authenticated else None
         application = serializer.save(user=user)
+        to = (user.email if user else "") or application.contact_email
+        if to:
+            send_confirmation(
+                to=to,
+                name=application.founder1_name or application.startup_name,
+                kind="startup",
+                lang=request.data.get("language", "en"),
+            )
         return Response(
             {
                 "success": True,

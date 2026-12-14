@@ -43,3 +43,12 @@ X_FRAME_OPTIONS = "DENY"
 
 # Trust nginx X-Forwarded-Proto header
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+
+# nginx (deploy/nginx.conf) is the only proxy in front of gunicorn and appends the client IP to
+# X-Forwarded-For. With NUM_PROXIES = 1, DRF throttles per visitor instead of treating every
+# request as coming from 127.0.0.1. Set NUM_PROXIES=2 if a load balancer or CDN sits in front of nginx.
+REST_FRAMEWORK = {
+    **REST_FRAMEWORK,  # noqa: F405
+    "NUM_PROXIES": config("NUM_PROXIES", default=1, cast=int),  # noqa: F405
+}

@@ -2,17 +2,20 @@ import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   BarChart3, Briefcase, FolderOpen, CalendarDays, Mail, Settings,
-  ChevronLeft, ChevronRight, LogOut,
+  ChevronLeft, ChevronRight, LogOut, Rocket,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useI18n } from "@/i18n";
+import { flags } from "@/lib/flags";
 
 const navItems = [
-  { label: "Overview", icon: BarChart3, path: "/dashboard" },
-  { label: "My Application", icon: Briefcase, path: "/dashboard/application" },
-  { label: "Portfolio Tracker", icon: FolderOpen, path: "/dashboard/portfolio" },
-  { label: "Events", icon: CalendarDays, path: "/dashboard/events" },
-  { label: "Messages", icon: Mail, path: "/dashboard/messages" },
-  { label: "Settings", icon: Settings, path: "/dashboard/settings" },
+  { key: "overview", icon: BarChart3, path: "/dashboard" },
+  ...(flags.dashboardV2 ? [{ key: "programs", icon: Rocket, path: "/dashboard/programs" }] : []),
+  { key: "application", icon: Briefcase, path: "/dashboard/application" },
+  { key: "portfolio", icon: FolderOpen, path: "/dashboard/portfolio" },
+  { key: "events", icon: CalendarDays, path: "/dashboard/events" },
+  { key: "messages", icon: Mail, path: "/dashboard/messages" },
+  { key: "settings", icon: Settings, path: "/dashboard/settings" },
 ];
 
 const DashboardSidebar = ({
@@ -22,13 +25,14 @@ const DashboardSidebar = ({
   setCollapsed: (v: boolean) => void;
 }) => {
   const location = useLocation();
+  const { t } = useI18n();
   const { user, signOut } = useAuth();
-  const displayName = user?.full_name || user?.email?.split("@")[0] || "User";
+  const displayName = user?.full_name || user?.email?.split("@")[0] || t("dash.user");
   const initials = displayName.slice(0, 2).toUpperCase();
 
   return (
     <motion.aside
-      className="sticky top-0 h-screen glass border-r border-cyan/10 flex flex-col z-20 shrink-0"
+      className="sticky top-0 h-screen glass border-e border-cyan/10 flex flex-col z-20 shrink-0"
       animate={{ width: collapsed ? 64 : 240 }}
       transition={{ duration: 0.2 }}
     >
@@ -62,11 +66,11 @@ const DashboardSidebar = ({
               {active && (
                 <motion.div
                   layoutId="sidebar-active"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-cyan rounded-r"
+                  className="absolute start-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-cyan rounded-e"
                 />
               )}
               <item.icon size={18} className="shrink-0" />
-              {!collapsed && <span className="font-body truncate">{item.label}</span>}
+              {!collapsed && <span className="font-body truncate">{t(`dash.nav.${item.key}`)}</span>}
             </Link>
           );
         })}
@@ -79,13 +83,14 @@ const DashboardSidebar = ({
           className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:text-destructive hover:bg-destructive/10 transition-all text-sm w-full"
         >
           <LogOut size={18} className="shrink-0" />
-          {!collapsed && <span className="font-body">Sign Out</span>}
+          {!collapsed && <span className="font-body">{t("dash.signOut")}</span>}
         </button>
         <button
           onClick={() => setCollapsed(!collapsed)}
+          aria-label={collapsed ? t("dash.expand") : t("dash.collapse")}
           className="flex items-center justify-center w-full py-2 text-text-secondary hover:text-foreground transition-colors"
         >
-          {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+          {collapsed ? <ChevronRight size={16} className="rtl:-scale-x-100" /> : <ChevronLeft size={16} className="rtl:-scale-x-100" />}
         </button>
       </div>
     </motion.aside>

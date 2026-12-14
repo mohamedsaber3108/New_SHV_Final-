@@ -7,6 +7,8 @@ import DashboardPortfolio from "@/components/dashboard/DashboardPortfolio";
 import DashboardEvents from "@/components/dashboard/DashboardEvents";
 import DashboardMessages from "@/components/dashboard/DashboardMessages";
 import DashboardSettings from "@/components/dashboard/DashboardSettings";
+import DashboardStartup from "@/components/dashboard/DashboardStartup";
+import { flags } from "@/lib/flags";
 
 const DashboardPage = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -17,6 +19,7 @@ const DashboardPage = () => {
       <main className="flex-1 p-6 md:p-8 overflow-y-auto">
         <Routes>
           <Route index element={<DashboardOverview />} />
+          {flags.dashboardV2 && <Route path="programs" element={<DashboardStartup />} />}
           <Route path="application" element={<DashboardApplication />} />
           <Route path="portfolio" element={<DashboardPortfolio />} />
           <Route path="events" element={<DashboardEvents />} />

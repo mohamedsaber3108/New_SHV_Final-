@@ -1,14 +1,17 @@
 import { motion } from "framer-motion";
+import { useT } from "@/i18n";
 
-const ScrollIndicator = () => (
+const ScrollIndicator = () => {
+  const t = useT();
+  return (
   <motion.div
-    className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
+    className="absolute bottom-8 start-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2 flex flex-col items-center gap-2 z-10"
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     transition={{ delay: 2.5, duration: 0.5 }}
   >
     <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-text-secondary">
-      Scroll to explore
+      {t("home.scroll")}
     </span>
     <motion.div
       className="w-px bg-gradient-to-b from-cyan to-transparent"
@@ -28,5 +31,6 @@ const ScrollIndicator = () => (
     </motion.svg>
   </motion.div>
 );
+};
 
 export default ScrollIndicator;

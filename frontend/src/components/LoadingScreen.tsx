@@ -1,31 +1,30 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import { useT } from "@/i18n";
+
+/** How long the intro shows (was 2000 ms). Shown once per browser session. */
+export const LOADING_MS = 1000;
 
 const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
-  const [progress, setProgress] = useState(0);
+  const t = useT();
+  // The bar fills with one CSS transition instead of ~60 React re-renders.
+  const [filled, setFilled] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        return prev + 2;
-      });
-    }, 30);
-    const timer = setTimeout(onComplete, 2000);
+    const frame = requestAnimationFrame(() => setFilled(true));
+    const timer = setTimeout(onComplete, LOADING_MS);
     return () => {
-      clearInterval(interval);
+      cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
   }, [onComplete]);
+  const progress = filled ? 100 : 0;
 
   const letters = ["S", "H", "V"];
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background"
+      className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-background"
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
@@ -36,7 +35,7 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
             className="text-6xl md:text-8xl font-display font-800 text-cyan"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.2, duration: 0.5 }}
+            transition={{ delay: i * 0.1, duration: 0.3 }}
             style={{
               textShadow: "0 0 40px rgba(232,146,42,0.35), 0 0 80px rgba(217,81,43,0.15)",
             }}
@@ -52,8 +51,8 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
           style={{
             background: "linear-gradient(90deg, #E8922A, #D9512B, #E8922A)",
             width: `${progress}%`,
+            transition: `width ${LOADING_MS * 0.9}ms linear`,
           }}
-          transition={{ ease: "linear" }}
         />
       </div>
 
@@ -61,9 +60,9 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         className="mt-4 text-text-secondary font-mono text-xs tracking-widest uppercase"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
+        transition={{ delay: 0.3 }}
       >
-        Initializing
+        {t("common.loading")}
       </motion.p>
     </motion.div>
   );

@@ -1,148 +1,98 @@
 import { Link } from "react-router-dom";
-import { Linkedin, Twitter, Instagram, Send } from "lucide-react";
-import { useState } from "react";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { Instagram, Linkedin, Mail, Twitter } from "lucide-react";
+import { MORE_NAV, PRIMARY_NAV, visibleNav } from "./navItems";
+import { DEFAULT_SETTINGS, useSiteSettings } from "@/services/content";
+import { useT } from "@/i18n";
 
-const footerLinks = {
-  company: [
-    { label: "About Us", path: "/about" },
-    { label: "Portfolio", path: "/portfolio" },
-    { label: "Ecosystem", path: "/ecosystem" },
-    { label: "Programs", path: "/programs" },
-    { label: "Invest", path: "/invest" },
-  ],
-  resources: [
-    { label: "Insights", path: "/insights" },
-    { label: "Events", path: "/events" },
-    { label: "Apply", path: "/apply" },
-    { label: "Dashboard", path: "/dashboard" },
-  ],
-};
+const linkClass =
+  "rounded font-body text-sm text-text-secondary transition-colors duration-200 hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-const socialLinks = [
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Twitter, href: "#", label: "X / Twitter" },
-  { icon: Instagram, href: "#", label: "Instagram" },
+const JOIN = [
+  { key: "footer.joinStartup", path: "/apply?type=startup" },
+  { key: "footer.joinVendor", path: "/apply?type=vendor" },
+  { key: "footer.joinPartner", path: "/apply?type=partner" },
 ];
 
-const Footer = () => {
-  const [email, setEmail] = useState("");
+const Column = ({ title, items }: { title: string; items: { key: string; path: string }[] }) => {
+  const t = useT();
+  return (
+    <div>
+      <h2 className="mb-5 font-display text-sm font-semibold uppercase tracking-widest text-foreground">{title}</h2>
+      <ul className="space-y-3">
+        {items.map((link) => (
+          <li key={link.path}>
+            <Link to={link.path} className={linkClass}>
+              {t(link.key)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
 
+const Footer = () => {
+  const t = useT();
+  const { data: site = DEFAULT_SETTINGS } = useSiteSettings();
+  // Only links the owner filled in Site settings are shown.
+  const social = [
+    { href: site.linkedin_url, label: "LinkedIn", Icon: Linkedin },
+    { href: site.x_url, label: "X", Icon: Twitter },
+    { href: site.instagram_url, label: "Instagram", Icon: Instagram },
+    { href: site.contact_email ? `mailto:${site.contact_email}` : "", label: site.contact_email, Icon: Mail },
+  ].filter((s) => s.href);
   return (
     <footer className="relative z-10 mt-20">
       <div
         className="h-px w-full"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, #E8922A, #D9512B, #E8922A, transparent)",
-        }}
+        style={{ background: "linear-gradient(90deg, transparent, #E8922A, #D9512B, #E8922A, transparent)" }}
       />
 
       <div className="container mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-5">
-            <div className="flex items-center gap-2">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <div className="flex items-center gap-2" dir="ltr">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 1L19 10L10 19L1 10L10 1Z" stroke="currentColor" strokeWidth="1.5" fill="none" className="text-cyan" />
                 <path d="M10 5L15 10L10 15L5 10L10 5Z" fill="currentColor" className="text-cyan" opacity="0.4" />
               </svg>
-              <span className="font-display font-bold text-lg text-foreground">
-                Start Hub Ventures
-              </span>
+              <span className="font-display text-lg font-bold text-foreground">Start Hub Ventures</span>
             </div>
-            <p className="font-body text-sm text-text-secondary leading-relaxed">
-              Building and investing in the ventures shaping tomorrow's world.
-              A global Venture Studio & Venture Lab.
-            </p>
-            <div className="flex gap-3">
-              {socialLinks.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-9 h-9 rounded-lg glass flex items-center justify-center text-text-secondary hover:text-cyan hover:shadow-[0_0_16px_rgba(232,146,42,0.12)] transition-all duration-300"
-                >
-                  <Icon size={16} />
-                </a>
-              ))}
-            </div>
+            <p className="font-body text-sm leading-relaxed text-text-secondary">{t("footer.tagline")}</p>
+            {social.length > 0 && (
+              <ul className="flex gap-3">
+                {social.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a href={href} aria-label={label} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:text-cyan">
+                      <Icon size={16} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          <div>
-            <h4 className="font-display font-semibold text-sm uppercase tracking-widest text-foreground mb-5">
-              Company
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="font-body text-sm text-text-secondary hover:text-cyan transition-colors duration-200"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-display font-semibold text-sm uppercase tracking-widest text-foreground mb-5">
-              Resources
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="font-body text-sm text-text-secondary hover:text-cyan transition-colors duration-200"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-display font-semibold text-sm uppercase tracking-widest text-foreground mb-5">
-              Newsletter
-            </h4>
-            <p className="font-body text-sm text-text-secondary mb-4">
-              Stay ahead with venture insights and ecosystem updates.
-            </p>
-            <form
-              className="flex gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setEmail("");
-              }}
-            >
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                className="flex-1 px-4 py-2 rounded-lg bg-surface border border-cyan/10 text-foreground font-body text-sm placeholder:text-text-secondary focus:outline-none focus:border-cyan/40 transition-colors"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-lg bg-cyan text-cyan-foreground font-body text-sm font-medium hover:shadow-[0_0_16px_rgba(232,146,42,0.14)] transition-all duration-300 flex items-center gap-1"
-              >
-                <Send size={14} />
-              </button>
-            </form>
-          </div>
+          <Column title={t("footer.products")} items={PRIMARY_NAV} />
+          <Column title={t("footer.company")} items={visibleNav(MORE_NAV, site)} />
+          <Column title={t("footer.join")} items={JOIN} />
         </div>
 
-        <div className="mt-16 pt-6 border-t border-cyan/10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-body text-text-secondary">
-            <span>© {new Date().getFullYear()} Start Hub Ventures. All rights reserved.</span>
-            <span className="font-mono text-cyan/40 uppercase tracking-widest text-[10px]">
-              Built for Global Ecosystems
+        <div className="mt-16 border-t border-cyan/10 pt-6">
+          <div className="flex flex-col items-center justify-between gap-4 font-body text-xs text-text-secondary md:flex-row">
+            <span>
+              © {new Date().getFullYear()} Start Hub Ventures. {t("footer.rights")}
             </span>
-            <div className="flex gap-4">
-              <a href="#" className="hover:text-cyan transition-colors">Privacy</a>
-              <a href="#" className="hover:text-cyan transition-colors">Terms</a>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-text-secondary">{t("footer.built")}</span>
+            <div className="flex items-center gap-4">
+              <LanguageSwitcher />
+              <Link to="/privacy" className="transition-colors hover:text-cyan">
+                {t("footer.privacy")}
+              </Link>
+              <Link to="/terms" className="transition-colors hover:text-cyan">
+                {t("footer.terms")}
+              </Link>
             </div>
           </div>
         </div>

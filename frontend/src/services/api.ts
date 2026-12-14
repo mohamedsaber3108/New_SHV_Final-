@@ -194,3 +194,18 @@ export const eventsApi = {
       params: { page },
     }),
 };
+
+// Startup dashboard (phase 2, behind VITE_FEATURE_DASHBOARD_V2)
+export interface StartupDashboard {
+  application: { startup_name: string; status: string; track: string };
+  cohort: {
+    id: string; name: string; theme: string; status: "open" | "upcoming" | "past";
+    applications_open: boolean; dates_tba: boolean; starts_on: string | null; apply_close: string | null;
+  } | null;
+  programs: { id: string; name: string; vendor: string; activated_on: string | null; converted_on: string | null; status: "pending" | "activated" | "converted" }[];
+  milestones: { title: string; status: "todo" | "in_progress" | "done"; due_on: string | null; done_on: string | null }[];
+}
+
+export const dashboardApi = {
+  startup: () => api.get<ApiEnvelope<StartupDashboard | null>>("/dashboard/startup/"),
+};

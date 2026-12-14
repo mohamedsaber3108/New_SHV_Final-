@@ -110,9 +110,32 @@ class Application(TimeStampedModel):
     )
     num_users = models.CharField(max_length=200, blank=True, default="")
     key_milestone = models.CharField(max_length=300, blank=True, default="")
-    # JSON array of strings: ["cloud", "consulting", "saas", "program", "network", "cash"]
+    # DEPRECATED: replaced by `offerings`. Kept for old rows; read-only in API and admin.
     looking_for = models.JSONField(default=list, blank=True)
+    offerings = models.ManyToManyField(
+        "gateway.Offering", blank=True, related_name="applications"
+    )
     hear_about_us = models.CharField(max_length=200, blank=True, default="")
+
+    # ── Gateway relaunch ──────────────────────────────────────────────────
+    TRACK_CHOICES = [
+        ("gateway", "Gateway"),
+        ("paid", "Paid"),
+        ("portfolio", "Portfolio"),
+    ]
+    track = models.CharField(max_length=20, choices=TRACK_CHOICES, blank=True, default="")
+    cohort = models.ForeignKey(
+        "gateway.Cohort",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="applications",
+    )
+    tools_in_use = models.JSONField(default=list, blank=True)
+    ai_use_case = models.TextField(blank=True, default="")
+    languages_needed = models.JSONField(default=list, blank=True)
+    # Needed for the confirmation email when the applicant is not logged in.
+    contact_email = models.EmailField(blank=True, default="")
     anything_else = models.TextField(blank=True, default="")
 
     # ── Status ────────────────────────────────────────────────────────────

@@ -1,0 +1,12 @@
+{
+  "cohorts": [
+    {"id": "c01", "name": "Cohort 01", "theme": "AI for Customer Operations", "pillar": "tech", "size_target": 12, "weeks": 12, "apply_open": null, "status": "draft"},
+    {"id": "c02", "name": "Cohort 02", "theme": "Vertical AI", "pillar": "tech", "size_target": 15, "weeks": 12, "apply_open": null, "status": "draft"},
+    {"id": "g01", "name": "Games 01", "theme": "Original IP from MENA & Africa", "pillar": "games", "size_target": 8, "weeks": 12, "apply_open": null, "status": "idea"}
+  ],
+  "tracks": [
+    {"id": "gateway", "label": "Gateway", "gives": "Program benefits", "asks": "Eligibility only"},
+    {"id": "paid", "label": "Paid", "gives": "Benefits + implementation at startup pricing", "asks": "Service fee"},
+    {"id": "portfolio", "label": "Portfolio", "gives": "Benefits + implementation + cohort + network", "asks": "Equity terms shared during selection"}
+  ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{% if lang == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if lang == 'ar' %}استلمنا طلبك{% else %}We received your request{% endif %}</title>
+  <style>
+    body { margin: 0; padding: 0; background: #0a0a0f; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .wrapper { max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    .card { background: #111118; border: 1px solid rgba(232,146,42,0.15); border-radius: 16px; padding: 40px; }
+    h1 { color: #ffffff; font-size: 24px; margin: 0 0 12px; }
+    p { color: #8b9ab0; font-size: 15px; line-height: 1.7; margin: 0 0 16px; }
+    .highlight { color: #e8922a; font-weight: 600; }
+    .footer { color: #4a5568; font-size: 12px; text-align: center; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      {% if lang == 'ar' %}
+      <h1>أهلاً {{ name }}،</h1>
+      <p>استلمنا
+        {% if kind == 'vendor' %}طلب الشراكة كشركة تقنية{% elif kind == 'partner' %}طلب الانضمام إلى شبكة الشركاء{% elif kind == 'games' %}تسجيل اهتمامك بـ SHV Games{% elif kind == 'waitlist' %}تسجيلك في قائمة انتظار الـ cohort{% else %}طلب التقديم{% endif %}.
+        فريق <span class="highlight">SHV</span> هيراجعه وهيرد عليك على نفس الإيميل.</p>
+      {% else %}
+      <h1>Hi {{ name }},</h1>
+      <p>We received your
+        {% if kind == 'vendor' %}vendor partnership request{% elif kind == 'partner' %}request to join the Partner Network{% elif kind == 'games' %}SHV Games interest{% elif kind == 'waitlist' %}cohort waitlist registration{% else %}application{% endif %}.
+        The <span class="highlight">SHV</span> team will review it and reply to this address.</p>
+      {% endif %}
+      <p class="footer">Start Hub Ventures</p>
+    </div>
+  </div>
+</body>
+</html>

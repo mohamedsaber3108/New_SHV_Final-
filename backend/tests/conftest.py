@@ -98,7 +98,7 @@ def make_application(db):
             founder1_name="Founder One",
             founder1_role="CEO",
             team_size=3,
-            looking_for=["cloud", "network"],
+            
             status=Application.STATUS_SUBMITTED,
         )
         defaults.update(kwargs)

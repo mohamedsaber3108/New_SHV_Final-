@@ -1,0 +1,20 @@
+{
+ "ecosystem": [
+  {
+   "name": "USAM",
+   "type": "strategic",
+   "status": "unconfirmed"
+  },
+  {
+   "name": "RAISE Summit",
+   "type": "event",
+   "status": "unconfirmed"
+  },
+  {
+   "name": "Flowly",
+   "type": "ai-partner",
+   "status": "unconfirmed"
+  }
+ ],
+ "_note": "Set status to active only after Mohamed confirms the relationship is current. Edit in the admin: Site content > Ecosystem logos."
+}
