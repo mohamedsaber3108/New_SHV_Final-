@@ -275,6 +275,16 @@
     100% { transform: translateX(100%); }
   }
 
+  /* ─── SHV mark (logo): slow turn + soft pulse ─── */
+  .shv-mark-ring { transform-box: fill-box; transform-origin: center; animation: shv-spin 12s linear infinite; }
+  .shv-mark-core { transform-box: fill-box; transform-origin: center; animation: shv-pulse 2.4s ease-in-out infinite; }
+  a:hover .shv-mark-ring { animation-duration: 3s; }
+  @keyframes shv-spin { to { transform: rotate(360deg); } }
+  @keyframes shv-pulse { 0%, 100% { opacity: 0.5; transform: scale(0.82); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .shv-mark-ring, .shv-mark-core { animation: none !important; }
+  }
+
   /* ─── Reduced motion ─── */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

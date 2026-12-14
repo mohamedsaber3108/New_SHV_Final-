@@ -16,7 +16,9 @@ const SEO = ({ page, title, description, path = "" }: SEOProps) => {
   const pageTitle = title ?? (page ? t(`${page}.seo.title`) : undefined);
   const fullTitle = pageTitle ? `${pageTitle} | ${siteName}` : `${siteName} — ${t("seo.default.title")}`;
   const desc = description ?? (page ? t(`${page}.seo.description`) : t("seo.default.description"));
-  const url = `https://starthubventures.com${path}`;
+  // Canonical links follow the domain the site is served from (shv.usamif.com today).
+  const origin = typeof window !== "undefined" ? window.location.origin : "https://shv.usamif.com";
+  const url = `${origin}${path}`;
 
   return (
     <Helmet>
