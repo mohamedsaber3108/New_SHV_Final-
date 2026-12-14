@@ -285,7 +285,52 @@
     .shv-mark-ring, .shv-mark-core { animation: none !important; }
   }
 
+  /* ─── Card lift: hover raise + warm edge. See docs/ui/MOTION.md ─── */
+  .card-lift {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: hsl(var(--primary) / 0.35);
+    box-shadow: 0 18px 40px -24px hsl(var(--primary) / 0.45);
+  }
+
+  /* ─── Press feedback for every CTA ─── */
+  .btn-press {
+    transition: transform 0.15s ease, opacity 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .btn-press:hover { box-shadow: 0 10px 30px -12px hsl(var(--primary) / 0.6); }
+  .btn-press:active { transform: scale(0.97); }
+
+  /* ─── Hero: slow warm light behind the headline ─── */
+  .hero-aurora {
+    background:
+      radial-gradient(40% 50% at 75% 35%, hsl(var(--primary) / 0.16), transparent 70%),
+      radial-gradient(35% 45% at 20% 70%, hsl(var(--secondary) / 0.12), transparent 70%);
+    animation: aurora 18s ease-in-out infinite alternate;
+  }
+  @keyframes aurora {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-3%, 2%, 0) scale(1.08); }
+  }
+
+  /* ─── Network hub: a light runs along each line, the node glows when it lands ─── */
+  .hub-flow { stroke-dasharray: 4 60; stroke-dashoffset: 64; animation: hub-flow 2.4s linear infinite; }
+  @keyframes hub-flow { to { stroke-dashoffset: 0; } }
+  .hub-node > span { animation: hub-node 2.4s ease-in-out infinite; animation-delay: inherit; }
+  @keyframes hub-node {
+    0%, 70%, 100% { border-color: hsl(var(--border)); box-shadow: none; }
+    85% { border-color: hsl(var(--primary) / 0.6); box-shadow: 0 0 18px -4px hsl(var(--primary) / 0.6); }
+  }
+
+  /* ─── Anchors land below the fixed navbar ─── */
+  [id] { scroll-margin-top: 5rem; }
+
   /* ─── Reduced motion ─── */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-aurora, .hub-flow, .hub-node > span { animation: none !important; }
+    .card-lift:hover, .btn-press:active { transform: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;

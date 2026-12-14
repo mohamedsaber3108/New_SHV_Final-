@@ -281,7 +281,12 @@
       "title": "The gateway for global technology into MENA & Africa's startups.",
       "sub": "We operate the world's leading startup programs in the region, implement them with you, and back the best founders through our cohorts.",
       "ctaStartup": "Apply as a startup",
-      "ctaVendor": "Partner as a vendor"
+      "ctaVendor": "Partner as a vendor",
+      "pillars": {
+        "programs": "Programs",
+        "implementation": "Implementation",
+        "cohorts": "Cohorts"
+      }
     },
     "cohorts": {
       "title": "Cohorts",
@@ -309,12 +314,36 @@
       "eyebrow": "For vendors",
       "title": "Run your startup program in MENA & Africa, without building a team here.",
       "body": "Sourcing · Localization · Activation · Conversion reporting",
-      "cta": "Become a vendor partner"
+      "cta": "Become a vendor partner",
+      "items": {
+        "sourcing": {
+          "title": "Sourcing",
+          "body": "We find and screen startups that fit your program."
+        },
+        "localization": {
+          "title": "Localization",
+          "body": "Your program adapted to each market's language and needs."
+        },
+        "activation": {
+          "title": "Activation",
+          "body": "We help startups actually use your credits and tools."
+        },
+        "reporting": {
+          "title": "Conversion reporting",
+          "body": "Clear reports on who joined, who used and who paid."
+        }
+      }
     },
     "networkBand": {
       "eyebrow": "Network",
       "title": "Implementation partners and sub-distributors in every market we serve.",
-      "cta": "Join the network"
+      "cta": "Join the network",
+      "nodes": {
+        "partners": "Implementation partners",
+        "distributors": "Sub-distributors",
+        "startups": "Startups",
+        "vendors": "Global vendors"
+      }
     },
     "gamesBand": {
       "badge": "Coming 2027",

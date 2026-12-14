@@ -35,6 +35,7 @@ const HomePage = () => {
     <div>
       <SEO page="home" path="/" />
       <section className="relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden py-12">
+        <div className="hero-aurora pointer-events-none absolute -inset-[10%]" aria-hidden="true" />
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <HeroContent />
