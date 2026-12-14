@@ -5,6 +5,7 @@ import { Eye, EyeOff, Loader2, Check } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import AuthVisualPanel from "@/components/auth/AuthVisualPanel";
 import SEO from "@/components/SEO";
+import ShvMark from "@/components/ShvMark";
 import { useT } from "@/i18n";
 
 const stagger = {
@@ -49,10 +50,7 @@ const LoginPage = () => {
       <SEO title={t("auth.login.title")} description={t("auth.login.sub")} path="/login" />
       <div className="flex flex-col bg-surface px-6 md:px-16 py-10">
         <Link to="/" dir="ltr" className="flex items-center gap-2 mb-auto">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M10 1L19 10L10 19L1 10L10 1Z" stroke="hsl(27 87% 54%)" strokeWidth="1.5" />
-            <path d="M10 5L15 10L10 15L5 10L10 5Z" fill="hsl(27 87% 54%)" opacity="0.4" />
-          </svg>
+          <ShvMark />
           <span className="font-display font-bold text-foreground">SHV</span>
         </Link>
 

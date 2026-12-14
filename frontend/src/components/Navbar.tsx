@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronDown, Menu, User } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import ShvMark from "./ShvMark";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { MORE_NAV as ALL_MORE, PRIMARY_NAV, isActivePath, visibleNav } from "./navItems";
 import { DEFAULT_SETTINGS, localized, useSiteSettings } from "@/services/content";
@@ -15,12 +16,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useI18n } from "@/i18n";
 
-const DiamondIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="shrink-0" aria-hidden="true">
-    <path d="M10 1L19 10L10 19L1 10L10 1Z" stroke="currentColor" strokeWidth="1.5" fill="none" className="text-cyan" />
-    <path d="M10 5L15 10L10 15L5 10L10 5Z" fill="currentColor" className="text-cyan" opacity="0.4" />
-  </svg>
-);
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -77,7 +72,7 @@ const Navbar = () => {
           onMouseLeave={() => setLogoHovered(false)}
           aria-label="SHV — Start Hub Ventures"
         >
-          <DiamondIcon />
+          <ShvMark />
           <span className="font-display text-xl font-bold text-foreground">SHV</span>
           <motion.span
             className="hidden overflow-hidden whitespace-nowrap font-display text-sm text-text-secondary lg:inline"

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ShvMark from "@/components/ShvMark";
 import { Instagram, Linkedin, Mail, Twitter } from "lucide-react";
 import { MORE_NAV, PRIMARY_NAV, visibleNav } from "./navItems";
 import { DEFAULT_SETTINGS, useSiteSettings } from "@/services/content";
@@ -53,10 +54,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-5">
             <div className="flex items-center gap-2" dir="ltr">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 1L19 10L10 19L1 10L10 1Z" stroke="currentColor" strokeWidth="1.5" fill="none" className="text-cyan" />
-                <path d="M10 5L15 10L10 15L5 10L10 5Z" fill="currentColor" className="text-cyan" opacity="0.4" />
-              </svg>
+              <ShvMark />
               <span className="font-display text-lg font-bold text-foreground">Start Hub Ventures</span>
             </div>
             <p className="font-body text-sm leading-relaxed text-text-secondary">{t("footer.tagline")}</p>
