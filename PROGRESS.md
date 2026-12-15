@@ -2,7 +2,7 @@
 
 ## Morning summary (2026-12-15)
 
-**Done overnight** (on `shv/overnight`, PR to `main` open, not merged):
+**Done overnight** (on `shv/overnight`, [PR #8](https://github.com/mohamedsaber3108/New_SHV_Final-/pull/8) to `main` is open, not merged):
 - `/gateway` and the other pre-rendered pages can answer 200 with no redirect (needs one nginx line, below).
 - Fixed an intermittent React hydration error on pre-rendered pages. 0 errors in 3 x 56 page loads.
 - New events start unpublished.
