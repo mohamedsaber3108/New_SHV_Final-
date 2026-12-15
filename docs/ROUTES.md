@@ -20,9 +20,10 @@ Source: `frontend/src/App.tsx`, `frontend/src/components/navItems.ts`, `frontend
 | `/events` | `pages/EventsPage.tsx` | More (switch) | Upcoming and past events | Yes |
 | `/invest` | `pages/InvestPage.tsx` | More (switch, off by default) | Investor note | Yes |
 | `/apply` | `pages/ApplyPage.tsx` | Apply button | Four forms by `?type=`: `startup` (default, 5 steps), `vendor`, `partner`, `games`. `cohort` and `track` pre-fill the startup form. | Yes |
-| `/terms`, `/privacy` | `pages/LegalPage.tsx` | Footer | Legal | Yes |
+| `/terms`, `/privacy` | `pages/LegalPage.tsx` | Footer | Legal (placeholder text) | No, until real text exists |
 | `/login` | `pages/LoginPage.tsx` | User icon | Sign in (email or Google) | No |
 | `/signup` | `pages/SignupPage.tsx` | | Create account | No |
+| `/reset-password` | `pages/ResetPasswordPage.tsx` | Sign-in link (flag) | Ask for a reset link; with `?uid&token` from the email, set a new password | No |
 | `*` | `pages/NotFound.tsx` | | 404 with links home | No |
 
 "Switch" means the page can be hidden from the menu in Admin, Site settings.
@@ -46,6 +47,7 @@ Source: `frontend/src/App.tsx`, `frontend/src/components/navItems.ts`, `frontend
 | `/dashboard/events` | `DashboardEvents` |
 | `/dashboard/messages` | `DashboardMessages` |
 | `/dashboard/settings` | `DashboardSettings` |
+| `/dashboard/*` (anything else) | Redirects to `/dashboard` |
 | `/dashboard/programs` | `DashboardStartup` (only when `VITE_FEATURE_DASHBOARD_V2=true`) |
 
 ## Feature flags
@@ -55,6 +57,7 @@ Set in `frontend/.env` before `npm run build`. Off unless the value is exactly `
 | Variable | Turns on |
 |---|---|
 | `VITE_FEATURE_DASHBOARD_V2` | Dashboard programs page |
+| `VITE_FEATURE_PASSWORD_RESET` | "Forgot password?" link on sign-in. Turn on once the backend sends real email. |
 | `VITE_FEATURE_GOOGLE_AUTH` | "Continue with Google" on sign-up. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the backend first. |
 
 ## Served by Django, not the app
@@ -69,6 +72,6 @@ Set in `frontend/.env` before `npm run build`. Off unless the value is exactly `
 
 ## Static files in `frontend/public`
 
-`robots.txt`, `sitemap.xml`, `og-image.png` (1200 x 630), `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`.
+`robots.txt`, `sitemap.xml`, `fonts/` (self-hosted fonts), `og-image.png` (1200 x 630), `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`.
 
 When you add a public page, add it to `sitemap.xml`.

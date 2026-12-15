@@ -81,10 +81,12 @@ const EventsPage = page(loaders["/events"]);
 const ApplyPage = page(loaders["/apply"]);
 const LoginPage = page(() => import("./pages/LoginPage"));
 const SignupPage = page(() => import("./pages/SignupPage"));
+const ResetPasswordPage = page(() => import("./pages/ResetPasswordPage"));
 const DashboardPage = page(() => import("./pages/DashboardPage"));
 const NotFound = page(() => import("./pages/NotFound"));
 
-const queryClient = new QueryClient();
+// One retry: a real outage shows the error state in seconds, not after three retries.
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
 
 // Each route gets its own error boundary, so one broken page does not blank the whole site.
 const LazyPage = ({ children }: { children: React.ReactNode }) => (
@@ -144,6 +146,7 @@ export const AnimatedRoutes = () => {
         <Route path="/apply" element={<LazyPage><ApplyPage /></LazyPage>} />
         <Route path="/login" element={<LazyPage><LoginPage /></LazyPage>} />
         <Route path="/signup" element={<LazyPage><SignupPage /></LazyPage>} />
+        <Route path="/reset-password" element={<LazyPage><ResetPasswordPage /></LazyPage>} />
         <Route
           path="/dashboard/*"
           element={

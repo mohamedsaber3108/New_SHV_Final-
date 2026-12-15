@@ -1,6 +1,7 @@
 /**
  * Content the owner manages in the admin (Site content). Only published rows come back.
- * When the API cannot be reached the lists are empty, so the site never shows made-up content.
+ * Nothing is made up: when the API cannot be reached the request fails and the page shows an error
+ * with a retry (pages read isError). An empty list means the admin has published nothing yet.
  */
 import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
@@ -96,13 +97,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 };
 
 const list = async <T>(path: string): Promise<T[]> => {
-  try {
-    const { data } = await publicApi.get(path, { params: { page_size: 100 } });
-    const body = data?.data;
-    return Array.isArray(body) ? body : (body?.results ?? []);
-  } catch {
-    return [];
-  }
+  const { data } = await publicApi.get(path, { params: { page_size: 100 } });
+  const body = data?.data;
+  return Array.isArray(body) ? body : (body?.results ?? []);
 };
 
 export const contentApi = {
@@ -115,8 +112,10 @@ export const contentApi = {
     try {
       const { data } = await publicApi.get(`/insights/${encodeURIComponent(slug)}/`);
       return data?.data ?? null;
-    } catch {
-      return null;
+    } catch (err) {
+      // 404 = no such article (the page shows "not found"); anything else is a real failure.
+      if ((err as { response?: { status?: number } })?.response?.status === 404) return null;
+      throw err;
     }
   },
   site: async (): Promise<SiteSettings> => {

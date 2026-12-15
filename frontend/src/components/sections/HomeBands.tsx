@@ -92,10 +92,16 @@ export const CohortBand = () => {
           ) : (
             <>
               <h3 className="mb-5 font-display text-xl font-semibold text-foreground">{t("home.cohorts.waitlistTitle")}</h3>
-              <Suspense fallback={formFallback}>
-                {/* Placeholder until mounted: the pre-rendered HTML has it too, so hydration matches whatever the chunk timing. */}
-                {mounted ? <WaitlistForm cohort={next?.id} /> : formFallback}
-              </Suspense>
+              {/* Placeholder until mounted (the pre-rendered HTML has it too). The Suspense boundary is only
+                  created after mount: a boundary in the pre-rendered HTML that updates before it hydrates
+                  makes React throw error #421. */}
+              {mounted ? (
+                <Suspense fallback={formFallback}>
+                  <WaitlistForm cohort={next?.id} />
+                </Suspense>
+              ) : (
+                formFallback
+              )}
             </>
           )}
         </Reveal>

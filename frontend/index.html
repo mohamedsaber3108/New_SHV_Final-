@@ -20,12 +20,12 @@
     
     
     <!-- Canonical and og:url are set per page by src/components/SEO.tsx. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fonts load without blocking first paint; display=swap shows fallback text until they arrive. -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" /></noscript>
+    <!-- Fonts are self-hosted (public/fonts, see docs/ui/TYPOGRAPHY.md): no third-party connection.
+         The two Latin files the first screen uses are preloaded; the stylesheet loads without blocking paint. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/SpaceGrotesk-400-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-300-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",

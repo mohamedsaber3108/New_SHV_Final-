@@ -14,6 +14,9 @@ Start here: [SHV_COMPLETE_DISCOVERY_AND_AUDIT.md](SHV_COMPLETE_DISCOVERY_AND_AUD
 | Landing review (first pass) | [ui/LANDING_REVIEW.md](ui/LANDING_REVIEW.md) |
 | Localization and RTL | [guides/LOCALIZATION.md](guides/LOCALIZATION.md) |
 | Application workflows | [guides/APPLICATION_FLOWS.md](guides/APPLICATION_FLOWS.md) |
+| Sign-in, sign-up, password reset | [guides/AUTH.md](guides/AUTH.md) |
+| Dashboard | [guides/DASHBOARD.md](guides/DASHBOARD.md) |
+| Content pages | [ui/PAGES.md](ui/PAGES.md) |
 | Admin guide (English, Arabic) | [guides/ADMIN_GUIDE.md](guides/ADMIN_GUIDE.md), [guides/ADMIN_GUIDE.ar.md](guides/ADMIN_GUIDE.ar.md) |
 | Development | [guides/DEVELOPMENT.md](guides/DEVELOPMENT.md) |
 | Deployment, rollback, server fixes | [guides/DEPLOY_UPDATE.md](guides/DEPLOY_UPDATE.md) |

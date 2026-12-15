@@ -64,6 +64,11 @@ const LoginPage = () => {
 
         <AuthField name="email" type="email" label={t("auth.email")} value={email} onChange={setEmail} autoComplete="email" error={errors.email} ltr />
         <AuthField name="password" type="password" label={t("auth.password")} value={password} onChange={setPassword} autoComplete="current-password" error={errors.password} />
+        {flags.passwordReset && (
+          <p className="-mt-2 text-end font-body text-sm">
+            <Link to="/reset-password" className="inline-block rounded py-1 text-primary underline underline-offset-2 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("auth.forgot")}</Link>
+          </p>
+        )}
 
         <button
           type="submit"

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import DashboardOverview from "@/components/dashboard/DashboardOverview";
 import DashboardApplication from "@/components/dashboard/DashboardApplication";
@@ -25,6 +25,8 @@ const DashboardPage = () => {
           <Route path="events" element={<DashboardEvents />} />
           <Route path="messages" element={<DashboardMessages />} />
           <Route path="settings" element={<DashboardSettings />} />
+          {/* Unknown dashboard paths go back to the overview instead of an empty panel. */}
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </main>
     </div>

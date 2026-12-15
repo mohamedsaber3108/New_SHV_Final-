@@ -1,4 +1,6 @@
+import { startTransition } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
+import { notifyManager } from "@tanstack/react-query";
 import App, { preloadRoute } from "./App.tsx";
 import { boot } from "./lib/hydration";
 import "./index.css";
@@ -20,12 +22,18 @@ const canHydrate =
 
 if (canHydrate) {
   boot.hydrating = true;
+  // Data that arrives while React is still hydrating must not interrupt it (React error #421).
+  // Delivering query updates as transitions lets React finish hydrating first, then apply them.
+  notifyManager.setNotifyFunction((fn) => startTransition(fn));
   // Load this page's code first, so hydration attaches to the existing HTML instead of showing a fallback.
   preloadRoute(path)
     .catch(() => undefined)
     .then(() => {
       hydrateRoot(container, <App />);
-      window.setTimeout(() => { boot.hydrating = false; }, 3000);
+      window.setTimeout(() => {
+        boot.hydrating = false;
+        notifyManager.setNotifyFunction((fn) => fn());
+      }, 3000);
     });
 } else {
   createRoot(container).render(<App />);

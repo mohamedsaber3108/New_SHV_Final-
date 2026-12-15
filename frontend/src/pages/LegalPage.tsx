@@ -16,7 +16,8 @@ const LegalPage = ({ kind }: { kind: "terms" | "privacy" }) => {
   const other = kind === "terms" ? "privacy" : "terms";
   return (
     <div>
-      <SEO title={t(`legal.${kind}.title`)} description={t("legal.body")} path={`/${kind}`} />
+      {/* Kept out of search results until the real legal text replaces the placeholder. */}
+      <SEO title={t(`legal.${kind}.title`)} description={t("legal.body")} path={`/${kind}`} noindex />
       <PageHero title={t(`legal.${kind}.title`)} subtitle={t("legal.body")} />
       <Section>
         <nav aria-label={t(`legal.${kind}.title`)} className="flex flex-wrap gap-4">

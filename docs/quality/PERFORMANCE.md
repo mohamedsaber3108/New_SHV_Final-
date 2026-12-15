@@ -86,3 +86,16 @@ npx lighthouse http://127.0.0.1:4173/ --only-categories=performance
 ```
 
 Run three times and report the range; mobile scores move by 5 or more between runs.
+
+## Final numbers on the merged `shv/finish` head (2026-12-15)
+
+Same method (local `vite preview` of the production build with pre-render, Lighthouse 13.7.0, 3 mobile runs, 1 desktop). Includes self-hosted fonts and the hydration fix.
+
+| Run | Perf | FCP | LCP | TBT | CLS |
+|---|---|---|---|---|---|
+| Mobile 1 | 87 | 3.1 s | 3.1 s | 90 ms | 0.001 |
+| Mobile 2 | 85 | 2.9 s | 2.9 s | 260 ms | 0.036 |
+| Mobile 3 | 87 | 3.1 s | 3.1 s | 80 ms | 0.001 |
+| Desktop | 98 | 0.6 s | 0.6 s | 100 ms | 0 |
+
+Accessibility 100, best practices 96, SEO 100.

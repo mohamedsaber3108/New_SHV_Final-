@@ -9,9 +9,10 @@ import SectionHeader from "./SectionHeader";
 /** Home portfolio band: up to six published companies, or the "first cohort is forming" note. */
 const PortfolioSection = () => {
   const { t } = useI18n();
-  const { data: companies = [], isLoading } = usePortfolio();
+  const { data: companies = [], isLoading, isError } = usePortfolio();
   if (isLoading) return null;
-  if (companies.length === 0) return <PortfolioEmpty variant="band" />;
+  // On Home a failed load falls back to the closing call to action instead of an error box.
+  if (isError || companies.length === 0) return <PortfolioEmpty variant="band" />;
   const featured = [...companies].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 6);
   return (
     <Section labelledBy="home-portfolio">

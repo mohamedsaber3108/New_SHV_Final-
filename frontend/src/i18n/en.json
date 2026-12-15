@@ -841,7 +841,24 @@
     "signingIn": "Signing in…",
     "signedIn": "Signed in",
     "creating": "Creating account…",
-    "created": "Account created"
+    "created": "Account created",
+    "forgot": "Forgot password?",
+    "reset": {
+      "title": "Reset your password",
+      "sub": "Enter your account email. If it exists, we send a reset link.",
+      "newTitle": "Choose a new password",
+      "newSub": "Use the link from your email to set a new password.",
+      "newPassword": "New password",
+      "send": "Send reset link",
+      "save": "Save new password",
+      "back": "Back to sign in",
+      "again": "Ask for a new link",
+      "fail": "Something went wrong. Try again.",
+      "sentTitle": "Check your email",
+      "sentBody": "If an account uses that email, a reset link is on its way.",
+      "doneNewTitle": "Password changed",
+      "doneNewBody": "You can sign in with your new password now."
+    }
   },
   "notFound": {
     "title": "Page not found",

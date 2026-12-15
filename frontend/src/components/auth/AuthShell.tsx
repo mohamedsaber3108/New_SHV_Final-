@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import AuthVisualPanel from "@/components/auth/AuthVisualPanel";
 import ShvMark from "@/components/ShvMark";
 
-/** Page frame shared by sign-in and sign-up: logo, a form card and the brand panel (large screens). */
+/** Page frame shared by sign-in and sign-up: logo, a form card and the brand panel (large screens).
+ *  Layout already provides <main id="main">, so this is a plain div (no nested main). */
 const AuthShell = ({ children }: { children: ReactNode }) => (
   <div className="grid min-h-screen lg:grid-cols-2">
-    <main id="main" className="flex flex-col bg-surface px-5 py-8 sm:px-10 md:px-16 md:py-10">
+    <div className="flex flex-col bg-surface px-5 py-8 sm:px-10 md:px-16 md:py-10">
       <Link
         to="/"
         dir="ltr"
@@ -16,7 +17,7 @@ const AuthShell = ({ children }: { children: ReactNode }) => (
         <span className="font-display font-bold text-foreground">SHV</span>
       </Link>
       <div className="my-auto w-full max-w-md mx-auto rounded-2xl border border-border bg-card p-6 sm:p-8">{children}</div>
-    </main>
+    </div>
     <AuthVisualPanel />
   </div>
 );
