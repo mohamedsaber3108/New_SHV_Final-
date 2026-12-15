@@ -51,8 +51,17 @@ const run = async () => {
     pages.push({ route, html, head });
   }
 
+  // Inline the app stylesheet into pre-rendered pages: the content paints without waiting for a
+  // render-blocking CSS request. spa.html keeps the normal <link>, so other routes still use the cached file.
+  let pageTemplate = template;
+  const cssLink = template.match(/<link rel="stylesheet" crossorigin href="(\/assets\/index-[^"]+\.css)">/);
+  if (cssLink) {
+    const css = readFileSync(join(dist, cssLink[1].slice(1)), "utf8").replace(/<\/style/gi, "<\\/style");
+    pageTemplate = template.replace(cssLink[0], () => `<style data-inline="${cssLink[1]}">${css}</style>`);
+  }
+
   for (const { route, html, head } of pages) {
-    let out = template;
+    let out = pageTemplate;
     for (const re of HEAD_TAGS) out = out.replace(re, "");
     out = out.replace("</head>", `${head}\n</head>`);
     out = out.replace(/<div id="root">[\s\S]*?<\/div><\/div>/, () => `<div id="root" data-prerendered="${route}">${html}</div>`);
