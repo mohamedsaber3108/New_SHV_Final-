@@ -4,7 +4,7 @@ Updated: 2026-12-15 (overnight run). Live on https://shv.usamif.com: `30051c9` (
 
 Branches: features on `shv/<topic>`, merged into the integration branch `shv/overnight` after build + lint + tests. `shv/overnight` goes to `main` through one PR that the owner merges. Nothing is pushed to `main` directly.
 
-## Overall: 85% (22 of 26 tasks done; owner items listed separately)
+## Overall: 88% (23 of 26 tasks done; owner items listed separately)
 
 ## Checklist
 
@@ -39,7 +39,7 @@ Branches: features on `shv/<topic>`, merged into the integration branch `shv/ove
 |---|---|---|
 | 21 | This progress file | ✅ |
 | 22 | Pre-rendered routes answer without a 301 redirect (live `/gateway` redirects to `/gateway/`, which disagrees with the canonical URL). Also fixed: the first page now hydrates with no React errors (was an intermittent #421 on `/cohorts`; 0 errors in 3 x 56 page loads after) | ✅ |
-| 23 | New events start unpublished, like every other content type | ❌ |
+| 23 | New events start unpublished, like every other content type (migration `events/0003`, default only, existing rows untouched; backend tests 142 passed) | ✅ |
 | 24 | Application status history with dates (backend + dashboard) | ❌ |
 | 25 | Remaining touch targets under 24 px | ❌ |
 | 26 | Switch to hide the API docs (`/api/docs/`) | ❌ |
