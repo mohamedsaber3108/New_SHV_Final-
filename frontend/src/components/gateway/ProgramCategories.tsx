@@ -17,7 +17,7 @@ export const PROGRAM_CATEGORIES: { id: string; icon: LucideIcon }[] = [
 const ProgramCategories = () => {
   const t = useT();
   return (
-    <div className="rounded-xl border border-border bg-card p-6 md:p-8">
+    <div className="card-lift scroll-rise rounded-2xl border border-border bg-card p-6 md:p-8">
       <h3 className="font-display text-2xl font-semibold text-foreground">{t("gateway.programs.emptyTitle")}</h3>
       <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-text-secondary">
         {t("gateway.programs.emptyBody")}

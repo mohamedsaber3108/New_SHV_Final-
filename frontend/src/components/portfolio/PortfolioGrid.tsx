@@ -5,7 +5,7 @@ import { localized, type PortfolioCompany } from "@/services/content";
 const CompanyCard = ({ c }: { c: PortfolioCompany }) => {
   const { lang } = useI18n();
   return (
-    <article className="flex h-full flex-col rounded-xl border border-border bg-card p-6">
+    <article className="flex h-full flex-col card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
       <div className="flex items-start justify-between gap-3">
         {c.logo ? (
           <img src={c.logo} alt="" className="h-11 w-11 rounded-lg object-contain" loading="lazy" />

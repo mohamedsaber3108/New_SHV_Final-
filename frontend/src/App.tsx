@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, lazy, Suspense } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import Layout from "@/components/Layout";
 import PageTransition from "@/components/PageTransition";
@@ -16,7 +16,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import LoadingScreen from "@/components/LoadingScreen";
 
 /* Code-split routes */
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -114,19 +113,6 @@ export const AnimatedRoutes = () => {
 };
 
 const App = () => {
-  // Show the intro once per browser session, never on in-session reloads or for reduced motion.
-  const [loading, setLoading] = useState(() => {
-    try {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-      if (sessionStorage.getItem("shv-intro-seen")) return false;
-      sessionStorage.setItem("shv-intro-seen", "1");
-    } catch {
-      /* storage blocked: show the intro */
-    }
-    return true;
-  });
-  const handleLoadingComplete = useCallback(() => setLoading(false), []);
-
   return (
     <ErrorBoundary>
       <HelmetProvider>
@@ -135,10 +121,8 @@ const App = () => {
           <TooltipProvider>
             <Toaster />
             <Sonner />
-            <AnimatePresence>
-              {loading && <LoadingScreen onComplete={handleLoadingComplete} />}
-            </AnimatePresence>
-            {!loading && (
+            {/* No intro screen: it held the whole site back for 1.5 s on every first visit. */}
+            {(
               <BrowserRouter>
                 <AuthProvider>
                   <ScrollManager />

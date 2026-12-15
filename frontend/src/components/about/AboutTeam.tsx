@@ -17,7 +17,7 @@ const AboutTeam = () => {
         {team.map((m) => {
           const name = localized(lang, m.name, m.name_ar);
           return (
-            <li key={m.name} className="flex flex-col rounded-xl border border-border bg-card p-6">
+            <li key={m.name} className="flex flex-col card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
               {m.photo ? (
                 <img src={m.photo} alt="" className="h-20 w-20 rounded-full object-cover" loading="lazy" />
               ) : (

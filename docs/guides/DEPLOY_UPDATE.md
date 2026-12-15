@@ -52,3 +52,33 @@ cd /var/www/shv && git checkout -q -B live PREVIOUS_ID && cd frontend && npm ci 
 Replace `PREVIOUS_ID` with the id. Backend rollbacks that undo a migration need the developer.
 
 Database backups from earlier deploys are in `/root/shv-backups/`.
+
+## Security headers (server fix, do once)
+
+On 2026-12-14 the live HTML had none of the security headers that `deploy/nginx.conf` sets. In nginx, any `add_header` inside a `location` block drops all `add_header` lines from the `server` block, so each location that sets its own header must repeat them.
+
+1. Back up the site file and look at it:
+
+```
+cp /etc/nginx/sites-available/shv /root/shv-backups/nginx-shv-$(date +%F-%H%M).bak && grep -n "add_header\|location\|listen" /etc/nginx/sites-available/shv
+```
+
+2. Create a shared snippet:
+
+```
+printf '%s\n' 'add_header X-Frame-Options "DENY" always;' 'add_header X-Content-Type-Options "nosniff" always;' 'add_header Referrer-Policy "strict-origin-when-cross-origin" always;' 'add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;' 'add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;' > /etc/nginx/snippets/shv-security-headers.conf
+```
+
+3. Edit `/etc/nginx/sites-available/shv`: add `include snippets/shv-security-headers.conf;` inside the `server { listen 443 ... }` block, and again inside every `location` block that has its own `add_header`. To turn on HTTP/2, add `http2 on;` inside the same `server` block (the server runs nginx 1.28, which uses this form).
+
+4. Test, then reload. Reload only if the test passes:
+
+```
+nginx -t && systemctl reload nginx && curl -sI https://shv.usamif.com/ | grep -i "x-frame\|strict-transport\|x-content"
+```
+
+Undo: copy the backup from step 1 back to `/etc/nginx/sites-available/shv`, then run `nginx -t && systemctl reload nginx`.
+
+## shv.usamif.co
+
+The name has no DNS record today. To serve it: add an A record for `shv.usamif.co` pointing to the server's IP, add the name to `server_name` in the nginx site, extend the certificate (`certbot --nginx -d shv.usamif.com -d shv.usamif.co`), and redirect it to `https://shv.usamif.com` so there is one canonical domain.

@@ -20,7 +20,7 @@ const AboutMission = () => {
         <SectionHeader title={<span id="about-why">{t("about.why.title")}</span>} />
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {WHY.map((w) => (
-            <li key={w} className="rounded-xl border border-border bg-card p-6 font-body text-foreground">
+            <li key={w} className="card-lift scroll-rise rounded-2xl border border-border bg-card p-6 font-body text-foreground">
               {t(`about.why.items.${w}`)}
             </li>
           ))}

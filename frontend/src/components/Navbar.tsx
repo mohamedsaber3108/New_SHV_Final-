@@ -99,9 +99,13 @@ const Navbar = () => {
                   }`}
                 >
                   {t(item.key)}
-                  <span
-                    className={`absolute bottom-0 start-0 h-px bg-cyan transition-all duration-300 ${active ? "w-full" : "w-0"}`}
-                  />
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-line"
+                      className="absolute -bottom-0.5 start-0 h-0.5 w-full rounded-full bg-cyan"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
                 </Link>
               </li>
             );
@@ -137,7 +141,7 @@ const Navbar = () => {
           </Link>
           <Link
             to="/apply"
-            className={`ms-1 rounded-lg bg-primary px-5 py-2 font-body text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 ${focusRing}`}
+            className={`btn-press ms-1 rounded-lg bg-primary px-5 py-2 font-body text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 ${focusRing}`}
           >
             {t("nav.apply")}
           </Link>
@@ -147,7 +151,7 @@ const Navbar = () => {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             to="/apply"
-            className={`rounded-lg bg-primary px-4 py-2 font-body text-sm font-medium text-primary-foreground ${focusRing}`}
+            className={`btn-press rounded-lg bg-primary px-4 py-2 font-body text-sm font-medium text-primary-foreground ${focusRing}`}
           >
             {t("nav.apply")}
           </Link>
@@ -159,23 +163,34 @@ const Navbar = () => {
             <SheetContent side={dir === "rtl" ? "left" : "right"} className="flex flex-col">
               <SheetTitle className="font-display text-lg text-foreground">{t("nav.main")}</SheetTitle>
               <SheetDescription className="sr-only">{t("nav.main")}</SheetDescription>
-              <ul className="mt-4 flex flex-col">
-                {[...PRIMARY_NAV, ...MORE_NAV].map((item) => (
-                  <li key={item.path}>
+              <ul className="mt-4 flex flex-col overflow-y-auto">
+                {[...PRIMARY_NAV, ...MORE_NAV].map((item, i) => (
+                  <motion.li
+                    key={item.path}
+                    initial={{ opacity: 0, x: dir === "rtl" ? -12 : 12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.04 * i, duration: 0.25 }}
+                    className={i === PRIMARY_NAV.length ? "mt-3 border-t border-border pt-3" : ""}
+                  >
                     <SheetClose asChild>
                       <Link
                         to={item.path}
                         aria-current={isActivePath(pathname, item.path) ? "page" : undefined}
-                        className={`block rounded py-3 font-display text-lg transition-colors ${focusRing} ${
+                        className={`block rounded py-2.5 font-display text-lg transition-colors ${focusRing} ${
                           isActivePath(pathname, item.path) ? "text-cyan" : "text-foreground hover:text-cyan"
                         }`}
                       >
                         {t(item.key)}
                       </Link>
                     </SheetClose>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
+              <SheetClose asChild>
+                <Link to="/apply" className={`btn-press mt-6 block rounded-lg bg-primary px-5 py-3 text-center font-body text-sm font-medium text-primary-foreground ${focusRing}`}>
+                  {t("nav.apply")}
+                </Link>
+              </SheetClose>
               <div className="mt-auto flex items-center gap-2 border-t border-border pt-4">
                 <LanguageSwitcher />
                 <ThemeToggle />

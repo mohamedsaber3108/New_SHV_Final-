@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useId, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, ArrowRight, Check, ChevronDown, Search,
@@ -11,6 +11,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { useI18n, useT } from "@/i18n";
 import { useOfferings } from "@/services/gateway";
+import { Link } from "react-router-dom";
 
 const STORAGE_KEY = "shv_apply_draft";
 
@@ -28,6 +29,10 @@ const businessModels = ["B2B", "B2C", "B2B2C", "Marketplace", "SaaS"];
 const mrrRanges = ["Pre-revenue", "$0–$5K", "$5K–$20K", "$20K–$50K", "$50K–$100K", "$100K+"];
 
 const TRACKS = ["gateway", "paid", "portfolio"] as const;
+
+/** Option values stay English (the API stores them); the visible label is translated when a key exists. */
+const optionLabels = (tOr: (k: string, f: string) => string, group: string, values: string[]) =>
+  Object.fromEntries(values.map((v) => [v, tOr(`apply.opt.${group}.${v.replace(/[^A-Za-z0-9]/g, "_")}`, v)]));
 const LANGS = ["en", "ar", "fr"] as const;
 
 const countries = [
@@ -64,63 +69,92 @@ const emptyForm: FormData = {
   track:"",cohort:"",toolsInUse:"",aiUseCase:"",languagesNeeded:[],contactEmail:"",
 };
 
-const FieldLabel = ({ children, required }: { children: React.ReactNode; required?: boolean }) => (
-  <label className="block font-body text-sm text-foreground mb-1.5">
-    {children}{required && <span className="text-destructive ms-0.5">*</span>}
+const FieldLabel = ({ children, required, htmlFor, id }: { children: React.ReactNode; required?: boolean; htmlFor?: string; id?: string }) => (
+  <label htmlFor={htmlFor} id={id} className="block font-body text-sm text-foreground mb-1.5">
+    {children}{required && <span className="text-destructive ms-0.5" aria-hidden="true">*</span>}
   </label>
 );
 
-const TextInput = ({ value, onChange, placeholder, maxLength, error, dir }: { value: string; onChange: (v: string) => void; placeholder?: string; maxLength?: number; error?: string; dir?: "ltr" | "rtl" }) => (
-  <div>
-    <input dir={dir} value={value} onChange={(e) => onChange(e.target.value.slice(0, maxLength))} placeholder={placeholder}
-      className={`w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-foreground placeholder:text-text-secondary focus:outline-none focus:ring-1 focus:ring-cyan transition-all ${error ? "ring-1 ring-destructive" : ""}`} />
-    <div className="flex justify-between mt-1">
-      {error && <span className="font-body text-xs text-destructive">{error}</span>}
-      {maxLength && <span className="font-mono text-[10px] text-text-secondary ms-auto">{value.length}/{maxLength}</span>}
-    </div>
-  </div>
-);
+interface FieldProps { label?: string; required?: boolean; hideLabel?: boolean; error?: string }
 
-const TextArea = ({ value, onChange, placeholder, maxLength, error, rows = 4 }: { value: string; onChange: (v: string) => void; placeholder?: string; maxLength?: number; error?: string; rows?: number }) => (
-  <div>
-    <textarea value={value} onChange={(e) => onChange(e.target.value.slice(0, maxLength))} placeholder={placeholder} rows={rows}
-      className={`w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-foreground placeholder:text-text-secondary focus:outline-none focus:ring-1 focus:ring-cyan transition-all resize-none ${error ? "ring-1 ring-destructive" : ""}`} />
-    <div className="flex justify-between mt-1">
-      {error && <span className="font-body text-xs text-destructive">{error}</span>}
-      {maxLength && <span className="font-mono text-[10px] text-text-secondary ms-auto">{value.length}/{maxLength}</span>}
-    </div>
-  </div>
-);
+const inputBase = "w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-foreground placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all";
 
-const SelectDropdown = ({ value, onChange, options, placeholder, error, labels }: { value: string; onChange: (v: string) => void; options: string[]; placeholder?: string; error?: string; labels?: Record<string, string> }) => {
-  const t = useT();
+/** Label, control and error message, linked for screen readers (htmlFor, aria-invalid, aria-describedby). */
+const useField = ({ error }: FieldProps) => {
+  const id = useId();
+  return { id, errId: `${id}-err`, a11y: { id, "aria-invalid": error ? true : undefined, "aria-describedby": error ? `${id}-err` : undefined } };
+};
+
+const FieldError = ({ id, error }: { id: string; error?: string }) =>
+  error ? <span id={id} role="alert" className="font-body text-xs text-destructive">{error}</span> : null;
+
+const LabelFor = ({ f, label, required, hideLabel }: FieldProps & { f: string }) =>
+  label ? (hideLabel ? <label htmlFor={f} className="sr-only">{label}</label> : <FieldLabel htmlFor={f} required={required}>{label}</FieldLabel>) : null;
+
+const TextInput = ({ value, onChange, placeholder, maxLength, error, dir, label, required, hideLabel, type = "text", autoComplete }: FieldProps & { value: string; onChange: (v: string) => void; placeholder?: string; maxLength?: number; dir?: "ltr" | "rtl"; type?: string; autoComplete?: string }) => {
+  const { id, errId, a11y } = useField({ error });
   return (
   <div>
-    <div className="relative">
-      <select value={value} onChange={(e) => onChange(e.target.value)}
-        className={`w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-foreground appearance-none focus:outline-none focus:ring-1 focus:ring-cyan transition-all bg-transparent ${!value ? "text-text-secondary" : ""} ${error ? "ring-1 ring-destructive" : ""}`}>
-        <option value="" className="bg-surface text-text-secondary">{placeholder || t("apply.s.select")}</option>
-        {options.map((o) => <option key={o} value={o} className="bg-surface text-foreground">{labels?.[o] ?? o}</option>)}
-      </select>
-      <ChevronDown size={14} className="absolute end-3 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none" />
+    <LabelFor f={id} label={label} required={required} hideLabel={hideLabel} />
+    <input {...a11y} type={type} autoComplete={autoComplete} required={required} dir={dir} value={value} onChange={(e) => onChange(maxLength ? e.target.value.slice(0, maxLength) : e.target.value)} placeholder={placeholder}
+      className={`${inputBase} ${error ? "ring-1 ring-destructive" : ""}`} />
+    <div className="flex justify-between mt-1">
+      <FieldError id={errId} error={error} />
+      {maxLength && <span className="font-mono text-[10px] text-text-secondary ms-auto" aria-hidden="true">{value.length}/{maxLength}</span>}
     </div>
-    {error && <span className="font-body text-xs text-destructive mt-1 block">{error}</span>}
   </div>
   );
 };
 
-const SearchableDropdown = ({ value, onChange, options, placeholder, error }: { value: string; onChange: (v: string) => void; options: string[]; placeholder?: string; error?: string }) => {
+const TextArea = ({ value, onChange, placeholder, maxLength, error, rows = 4, label, required, hideLabel }: FieldProps & { value: string; onChange: (v: string) => void; placeholder?: string; maxLength?: number; rows?: number }) => {
+  const { id, errId, a11y } = useField({ error });
+  return (
+  <div>
+    <LabelFor f={id} label={label} required={required} hideLabel={hideLabel} />
+    <textarea {...a11y} required={required} value={value} onChange={(e) => onChange(maxLength ? e.target.value.slice(0, maxLength) : e.target.value)} placeholder={placeholder} rows={rows}
+      className={`${inputBase} resize-y min-h-[6rem] ${error ? "ring-1 ring-destructive" : ""}`} />
+    <div className="flex justify-between mt-1">
+      <FieldError id={errId} error={error} />
+      {maxLength && <span className="font-mono text-[10px] text-text-secondary ms-auto" aria-hidden="true">{value.length}/{maxLength}</span>}
+    </div>
+  </div>
+  );
+};
+
+const SelectDropdown = ({ value, onChange, options, placeholder, error, labels, label, required, hideLabel }: FieldProps & { value: string; onChange: (v: string) => void; options: string[]; placeholder?: string; labels?: Record<string, string> }) => {
   const t = useT();
+  const { id, errId, a11y } = useField({ error });
+  return (
+  <div>
+    <LabelFor f={id} label={label} required={required} hideLabel={hideLabel} />
+    <div className="relative">
+      <select {...a11y} required={required} value={value} onChange={(e) => onChange(e.target.value)}
+        className={`${inputBase} appearance-none bg-transparent pe-10 ${!value ? "text-text-secondary" : ""} ${error ? "ring-1 ring-destructive" : ""}`}>
+        <option value="" className="bg-surface text-text-secondary">{placeholder || t("apply.s.select")}</option>
+        {options.map((o) => <option key={o} value={o} className="bg-surface text-foreground">{labels?.[o] ?? o}</option>)}
+      </select>
+      <ChevronDown size={14} aria-hidden="true" className="absolute end-3 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none" />
+    </div>
+    <div className="mt-1"><FieldError id={errId} error={error} /></div>
+  </div>
+  );
+};
+
+const SearchableDropdown = ({ value, onChange, options, placeholder, error, label, required }: FieldProps & { value: string; onChange: (v: string) => void; options: string[]; placeholder?: string }) => {
+  const t = useT();
+  const { id, errId } = useField({ error });
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const filtered = options.filter((o) => o.toLowerCase().includes(query.toLowerCase()));
   return (
-    <div className="relative">
-      <button type="button" onClick={() => setOpen(!open)}
-        className={`w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-start flex items-center justify-between focus:outline-none focus:ring-1 focus:ring-cyan transition-all ${value ? "text-foreground" : "text-text-secondary"} ${error ? "ring-1 ring-destructive" : ""}`}>
-        {value || placeholder || t("apply.s.select")}<ChevronDown size={14} className="text-text-secondary" />
+    <div className="relative" onKeyDown={(e) => { if (e.key === "Escape" && open) { e.stopPropagation(); setOpen(false); } }}>
+      {label && <FieldLabel id={`${id}-label`} required={required}>{label}</FieldLabel>}
+      <button type="button" id={id} onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open}
+        aria-labelledby={label ? `${id}-label ${id}` : undefined} aria-invalid={error ? true : undefined} aria-describedby={error ? errId : undefined}
+        className={`w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-start flex items-center justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all ${value ? "text-foreground" : "text-text-secondary"} ${error ? "ring-1 ring-destructive" : ""}`}>
+        {value || placeholder || t("apply.s.select")}<ChevronDown size={14} aria-hidden="true" className={`text-text-secondary transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {error && <span className="font-body text-xs text-destructive mt-1 block">{error}</span>}
+      <div className="mt-1"><FieldError id={errId} error={error} /></div>
       <AnimatePresence>
         {open && (
           <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
@@ -128,13 +162,13 @@ const SearchableDropdown = ({ value, onChange, options, placeholder, error }: { 
             <div className="p-2 border-b border-cyan/10">
               <div className="flex items-center gap-2 glass rounded-md px-3 py-1.5">
                 <Search size={12} className="text-text-secondary" />
-                <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("apply.s.search")}
+                <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("apply.s.search")} aria-label={t("apply.s.search")}
                   className="bg-transparent font-body text-xs text-foreground placeholder:text-text-secondary focus:outline-none w-full" autoFocus />
               </div>
             </div>
-            <div className="overflow-y-auto max-h-44">
+            <div className="overflow-y-auto max-h-44" role="listbox" aria-label={label}>
               {filtered.map((o) => (
-                <button key={o} type="button" onClick={() => { onChange(o); setOpen(false); setQuery(""); }}
+                <button key={o} type="button" role="option" aria-selected={value === o} onClick={() => { onChange(o); setOpen(false); setQuery(""); }}
                   className={`w-full text-start px-4 py-2 font-body text-sm hover:bg-cyan/5 transition-colors ${value === o ? "text-cyan" : "text-foreground"}`}>{o}</button>
               ))}
               {filtered.length === 0 && <p className="px-4 py-3 font-body text-xs text-text-secondary">{t("apply.s.noResults")}</p>}
@@ -147,46 +181,46 @@ const SearchableDropdown = ({ value, onChange, options, placeholder, error }: { 
 };
 
 const Step1 = ({ data, update, errors }: { data: FormData; update: (k: keyof FormData, v: unknown) => void; errors: Record<string, string> }) => {
-  const t = useT();
+  const { t, tOr } = useI18n();
   return (
   <div className="space-y-5">
-    <div><FieldLabel required>{t("apply.s.startupName")}</FieldLabel><TextInput value={data.startupName} onChange={(v) => update("startupName", v)} placeholder={t("apply.s.phStartupName")} error={errors.startupName} /></div>
-    <div><FieldLabel required>{t("apply.s.oneLiner")}</FieldLabel><TextInput value={data.oneLiner} onChange={(v) => update("oneLiner", v)} placeholder={t("apply.s.phOneLiner")} maxLength={150} error={errors.oneLiner} /></div>
-    <div><FieldLabel>{t("apply.s.websiteUrl")}</FieldLabel><TextInput value={data.websiteUrl} onChange={(v) => update("websiteUrl", v)} placeholder="https://..." /></div>
+    <div><TextInput label={t("apply.s.startupName")} required value={data.startupName} onChange={(v) => update("startupName", v)} placeholder={t("apply.s.phStartupName")} error={errors.startupName} /></div>
+    <div><TextInput label={t("apply.s.oneLiner")} required value={data.oneLiner} onChange={(v) => update("oneLiner", v)} placeholder={t("apply.s.phOneLiner")} maxLength={150} error={errors.oneLiner} /></div>
+    <div><TextInput label={t("apply.s.websiteUrl")} value={data.websiteUrl} onChange={(v) => update("websiteUrl", v)} placeholder="https://..." type="url" dir="ltr" /></div>
     <div className="grid sm:grid-cols-2 gap-5">
-      <div><FieldLabel>{t("apply.s.foundedYear")}</FieldLabel><SelectDropdown value={data.foundedYear} onChange={(v) => update("foundedYear", v)} options={Array.from({ length: 10 }, (_, i) => String(2025 - i))} placeholder={t("apply.s.phYear")} /></div>
-      <div><FieldLabel required>{t("apply.s.stage")}</FieldLabel><SelectDropdown value={data.stage} onChange={(v) => update("stage", v)} options={stageOptions} placeholder={t("apply.s.phStage")} error={errors.stage} /></div>
+      <div><SelectDropdown label={t("apply.s.foundedYear")} value={data.foundedYear} onChange={(v) => update("foundedYear", v)} options={Array.from({ length: 10 }, (_, i) => String(2025 - i))} placeholder={t("apply.s.phYear")} /></div>
+      <div><SelectDropdown label={t("apply.s.stage")} required value={data.stage} onChange={(v) => update("stage", v)} options={stageOptions} labels={optionLabels(tOr, "stage", stageOptions)} placeholder={t("apply.s.phStage")} error={errors.stage} /></div>
     </div>
     <div>
-      <FieldLabel required>{t("apply.s.sector")}</FieldLabel>
-      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+      <FieldLabel id="startup-sector-label" required>{t("apply.s.sector")}</FieldLabel>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-labelledby="startup-sector-label" aria-describedby={errors.sector ? "startup-sector-err" : undefined}>
         {sectorOptions.map((s) => {
           const active = data.sector === s.value;
           return (
-            <button key={s.value} type="button" onClick={() => update("sector", s.value)}
+            <button key={s.value} type="button" aria-pressed={active} onClick={() => update("sector", s.value)}
               className={`glass rounded-lg px-3 py-2.5 flex items-center gap-2 font-body text-xs transition-all ${active ? "border-glow text-cyan" : "text-text-secondary hover:text-foreground"}`}>
-              <s.icon size={14} />{s.value}
+              <s.icon size={14} aria-hidden="true" />{tOr(`apply.sector.${s.value}`, s.value)}
             </button>
           );
         })}
       </div>
-      {errors.sector && <span className="font-body text-xs text-destructive mt-1 block">{errors.sector}</span>}
+      {errors.sector && <span id="startup-sector-err" role="alert" className="font-body text-xs text-destructive mt-1 block">{errors.sector}</span>}
     </div>
-    <div><FieldLabel required>{t("apply.s.hqCountry")}</FieldLabel><SearchableDropdown value={data.hqCountry} onChange={(v) => update("hqCountry", v)} options={countries} placeholder={t("apply.s.phCountry")} error={errors.hqCountry} /></div>
+    <div><SearchableDropdown label={t("apply.s.hqCountry")} required value={data.hqCountry} onChange={(v) => update("hqCountry", v)} options={countries} placeholder={t("apply.s.phCountry")} error={errors.hqCountry} /></div>
   </div>
   );
 };
 
 const Step2 = ({ data, update, errors }: { data: FormData; update: (k: keyof FormData, v: unknown) => void; errors: Record<string, string> }) => {
-  const t = useT();
+  const { t, tOr } = useI18n();
   return (
   <div className="space-y-5">
-    <div><FieldLabel required>{t("apply.s.problem")}</FieldLabel><TextArea value={data.problemStatement} onChange={(v) => update("problemStatement", v)} placeholder={t("apply.s.phProblem")} maxLength={500} error={errors.problemStatement} /></div>
-    <div><FieldLabel required>{t("apply.s.solution")}</FieldLabel><TextArea value={data.solution} onChange={(v) => update("solution", v)} placeholder={t("apply.s.phSolution")} maxLength={500} error={errors.solution} /></div>
-    <div><FieldLabel>{t("apply.s.targetMarket")}</FieldLabel><TextInput value={data.targetMarket} onChange={(v) => update("targetMarket", v)} placeholder={t("apply.s.phMarket")} /></div>
+    <div><TextArea label={t("apply.s.problem")} required value={data.problemStatement} onChange={(v) => update("problemStatement", v)} placeholder={t("apply.s.phProblem")} maxLength={500} error={errors.problemStatement} /></div>
+    <div><TextArea label={t("apply.s.solution")} required value={data.solution} onChange={(v) => update("solution", v)} placeholder={t("apply.s.phSolution")} maxLength={500} error={errors.solution} /></div>
+    <div><TextInput label={t("apply.s.targetMarket")} value={data.targetMarket} onChange={(v) => update("targetMarket", v)} placeholder={t("apply.s.phMarket")} /></div>
     <div className="grid sm:grid-cols-2 gap-5">
-      <div><FieldLabel required>{t("apply.s.businessModel")}</FieldLabel><SelectDropdown value={data.businessModel} onChange={(v) => update("businessModel", v)} options={businessModels} placeholder={t("apply.s.phModel")} error={errors.businessModel} /></div>
-      <div><FieldLabel>{t("apply.s.revenueModel")}</FieldLabel><TextInput value={data.revenueModel} onChange={(v) => update("revenueModel", v)} placeholder={t("apply.s.phRevenue")} /></div>
+      <div><SelectDropdown label={t("apply.s.businessModel")} required value={data.businessModel} onChange={(v) => update("businessModel", v)} options={businessModels} labels={optionLabels(tOr, "model", businessModels)} placeholder={t("apply.s.phModel")} error={errors.businessModel} /></div>
+      <div><TextInput label={t("apply.s.revenueModel")} value={data.revenueModel} onChange={(v) => update("revenueModel", v)} placeholder={t("apply.s.phRevenue")} /></div>
     </div>
   </div>
   );
@@ -199,31 +233,30 @@ const Step3 = ({ data, update, errors }: { data: FormData; update: (k: keyof For
   <div className="space-y-5">
     <div className="glass rounded-xl p-5 space-y-4">
       <h4 className="font-display font-semibold text-sm text-foreground">{t("apply.s.founder1")} <span className="text-destructive">*</span></h4>
-      <TextInput value={data.founder1Name} onChange={(v) => update("founder1Name", v)} placeholder={t("apply.s.phFullName")} error={errors.founder1Name} />
-      <TextInput value={data.founder1Role} onChange={(v) => update("founder1Role", v)} placeholder={t("apply.s.phRoleCeo")} error={errors.founder1Role} />
-      <TextInput value={data.founder1Linkedin} onChange={(v) => update("founder1Linkedin", v)} placeholder={t("apply.s.phLinkedin")} />
+      <TextInput label={`${t("apply.s.founder1")} · ${t("apply.s.phFullName")}`} hideLabel required value={data.founder1Name} onChange={(v) => update("founder1Name", v)} placeholder={t("apply.s.phFullName")} error={errors.founder1Name} />
+      <TextInput label={`${t("apply.s.founder1")} · ${t("apply.s.role")}`} hideLabel required value={data.founder1Role} onChange={(v) => update("founder1Role", v)} placeholder={t("apply.s.phRoleCeo")} error={errors.founder1Role} />
+      <TextInput label={`${t("apply.s.founder1")} · LinkedIn`} hideLabel type="url" dir="ltr" value={data.founder1Linkedin} onChange={(v) => update("founder1Linkedin", v)} placeholder={t("apply.s.phLinkedin")} />
     </div>
     <div className="glass rounded-xl p-5 space-y-4">
       <h4 className="font-display font-semibold text-sm text-text-secondary">{t("apply.s.founder2")} <span className="text-text-secondary text-xs">{t("apply.s.optional")}</span></h4>
-      <TextInput value={data.founder2Name} onChange={(v) => update("founder2Name", v)} placeholder={t("apply.s.phFullName")} />
-      <TextInput value={data.founder2Role} onChange={(v) => update("founder2Role", v)} placeholder={t("apply.s.role")} />
-      <TextInput value={data.founder2Linkedin} onChange={(v) => update("founder2Linkedin", v)} placeholder={t("apply.s.phLinkedin")} />
+      <TextInput label={`${t("apply.s.founder2")} · ${t("apply.s.phFullName")}`} hideLabel value={data.founder2Name} onChange={(v) => update("founder2Name", v)} placeholder={t("apply.s.phFullName")} />
+      <TextInput label={`${t("apply.s.founder2")} · ${t("apply.s.role")}`} hideLabel value={data.founder2Role} onChange={(v) => update("founder2Role", v)} placeholder={t("apply.s.role")} />
+      <TextInput label={`${t("apply.s.founder2")} · LinkedIn`} hideLabel type="url" dir="ltr" value={data.founder2Linkedin} onChange={(v) => update("founder2Linkedin", v)} placeholder={t("apply.s.phLinkedin")} />
     </div>
     {!user && (
       <div>
-        <FieldLabel required>{t("apply.s.contactEmail")}</FieldLabel>
-        <TextInput value={data.contactEmail} onChange={(v) => update("contactEmail", v)} placeholder="name@company.com" error={errors.contactEmail} dir="ltr" />
+        <TextInput label={t("apply.s.contactEmail")} required value={data.contactEmail} onChange={(v) => update("contactEmail", v)} placeholder="name@company.com" error={errors.contactEmail} dir="ltr" type="email" autoComplete="email" />
       </div>
     )}
     <div>
-      <FieldLabel>{t("apply.s.teamSize")}</FieldLabel>
+      <FieldLabel htmlFor="startup-team-size">{t("apply.s.teamSize")}</FieldLabel>
       <div className="flex items-center gap-4">
-        <input type="range" min={1} max={50} value={data.teamSize} onChange={(e) => update("teamSize", Number(e.target.value))} className="flex-1 accent-cyan" />
+        <input id="startup-team-size" type="range" min={1} max={50} value={data.teamSize} onChange={(e) => update("teamSize", Number(e.target.value))} className="flex-1 accent-primary" aria-valuetext={`${data.teamSize}${data.teamSize >= 50 ? "+" : ""}`} />
         <span className="font-mono text-sm text-cyan w-12 text-end">{data.teamSize}{data.teamSize >= 50 ? "+" : ""}</span>
       </div>
     </div>
-    <div><FieldLabel>{t("apply.s.teamBackground")}</FieldLabel><TextArea value={data.teamBackground} onChange={(v) => update("teamBackground", v)} placeholder={t("apply.s.phTeamBg")} maxLength={500} rows={3} /></div>
-    <div><FieldLabel>{t("apply.s.keyAdvisor")}</FieldLabel><TextInput value={data.keyAdvisor} onChange={(v) => update("keyAdvisor", v)} placeholder={t("apply.s.phAdvisor")} /></div>
+    <div><TextArea label={t("apply.s.teamBackground")} value={data.teamBackground} onChange={(v) => update("teamBackground", v)} placeholder={t("apply.s.phTeamBg")} maxLength={500} rows={3} /></div>
+    <div><TextInput label={t("apply.s.keyAdvisor")} value={data.keyAdvisor} onChange={(v) => update("keyAdvisor", v)} placeholder={t("apply.s.phAdvisor")} /></div>
   </div>
   );
 };
@@ -242,10 +275,10 @@ const Step4 = ({ data, update, errors }: { data: FormData; update: (k: keyof For
   return (
     <div className="space-y-5">
       <div className="grid sm:grid-cols-2 gap-5">
-        <div><FieldLabel>{t("apply.s.mrr")}</FieldLabel><SelectDropdown value={data.mrrArr} onChange={(v) => update("mrrArr", v)} options={mrrRanges} placeholder={t("apply.s.phRange")} /></div>
-        <div><FieldLabel>{t("apply.s.numUsers")}</FieldLabel><TextInput value={data.numUsers} onChange={(v) => update("numUsers", v)} placeholder={t("apply.s.phUsers")} /></div>
+        <div><SelectDropdown label={t("apply.s.mrr")} value={data.mrrArr} onChange={(v) => update("mrrArr", v)} options={mrrRanges} labels={optionLabels(tOr, "mrr", mrrRanges)} placeholder={t("apply.s.phRange")} /></div>
+        <div><TextInput label={t("apply.s.numUsers")} value={data.numUsers} onChange={(v) => update("numUsers", v)} placeholder={t("apply.s.phUsers")} /></div>
       </div>
-      <div><FieldLabel>{t("apply.s.milestone")}</FieldLabel><TextInput value={data.keyMilestone} onChange={(v) => update("keyMilestone", v)} placeholder={t("apply.s.phMilestone")} /></div>
+      <div><TextInput label={t("apply.s.milestone")} value={data.keyMilestone} onChange={(v) => update("keyMilestone", v)} placeholder={t("apply.s.phMilestone")} /></div>
       <div>
         <FieldLabel required>{t("apply.s.offerings")}</FieldLabel>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label={t("apply.s.offerings")}>
@@ -264,13 +297,12 @@ const Step4 = ({ data, update, errors }: { data: FormData; update: (k: keyof For
       </div>
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <FieldLabel>{t("apply.s.track")}</FieldLabel>
-          <SelectDropdown value={data.track} onChange={(v) => update("track", v)} options={TRACKS.map((k) => k)} labels={Object.fromEntries(TRACKS.map((k) => [k, t(`apply.track.${k}`)]))} placeholder={t("apply.s.phTrack")} />
+          <SelectDropdown label={t("apply.s.track")} value={data.track} onChange={(v) => update("track", v)} options={TRACKS.map((k) => k)} labels={Object.fromEntries(TRACKS.map((k) => [k, t(`apply.track.${k}`)]))} placeholder={t("apply.s.phTrack")} />
         </div>
       </div>
       {data.cohort && <p className="font-body text-sm text-text-secondary">{t("apply.s.applyingTo", { cohort: data.cohort })}</p>}
-      <div><FieldLabel>{t("apply.s.tools")}</FieldLabel><TextInput value={data.toolsInUse} onChange={(v) => update("toolsInUse", v)} placeholder={t("apply.s.phTools")} /></div>
-      <div><FieldLabel>{t("apply.s.aiUseCase")}</FieldLabel><TextArea value={data.aiUseCase} onChange={(v) => update("aiUseCase", v)} placeholder={t("apply.s.phAiUseCase")} maxLength={500} rows={3} /></div>
+      <div><TextInput label={t("apply.s.tools")} value={data.toolsInUse} onChange={(v) => update("toolsInUse", v)} placeholder={t("apply.s.phTools")} /></div>
+      <div><TextArea label={t("apply.s.aiUseCase")} value={data.aiUseCase} onChange={(v) => update("aiUseCase", v)} placeholder={t("apply.s.phAiUseCase")} maxLength={500} rows={3} /></div>
       <div>
         <FieldLabel>{t("apply.s.languages")}</FieldLabel>
         <div className="flex flex-wrap gap-3" role="group" aria-label={t("apply.s.languages")}>
@@ -285,8 +317,8 @@ const Step4 = ({ data, update, errors }: { data: FormData; update: (k: keyof For
           })}
         </div>
       </div>
-      <div><FieldLabel>{t("apply.s.hear")}</FieldLabel><TextInput value={data.hearAboutUs} onChange={(v) => update("hearAboutUs", v)} placeholder={t("apply.s.phHear")} /></div>
-      <div><FieldLabel>{t("apply.s.anythingElse")}</FieldLabel><TextArea value={data.anythingElse} onChange={(v) => update("anythingElse", v)} placeholder={t("apply.s.phElse")} maxLength={500} rows={3} /></div>
+      <div><TextInput label={t("apply.s.hear")} value={data.hearAboutUs} onChange={(v) => update("hearAboutUs", v)} placeholder={t("apply.s.phHear")} /></div>
+      <div><TextArea label={t("apply.s.anythingElse")} value={data.anythingElse} onChange={(v) => update("anythingElse", v)} placeholder={t("apply.s.phElse")} maxLength={500} rows={3} /></div>
     </div>
   );
 };
@@ -320,7 +352,7 @@ const Step5 = ({ data, onEdit, confirmed, setConfirmed }: { data: FormData; onEd
       </div>
     ))}
     <label className="flex items-start gap-3 cursor-pointer glass rounded-xl p-4">
-      <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-0.5 accent-cyan" />
+      <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-0.5 accent-primary" />
       <span className="font-body text-sm text-text-secondary">{t("apply.s.confirmText")}</span>
     </label>
   </div>
@@ -328,7 +360,7 @@ const Step5 = ({ data, onEdit, confirmed, setConfirmed }: { data: FormData; onEd
 };
 
 const Confetti = () => {
-  const particles = Array.from({ length: 50 }, (_, i) => ({ id: i, x: Math.random() * 100, delay: Math.random() * 0.5, color: ["hsl(187 100% 50%)","hsl(271 91% 65%)","hsl(38 92% 50%)"][i % 3], duration: 1 + Math.random() * 1.5 }));
+  const particles = Array.from({ length: 50 }, (_, i) => ({ id: i, x: Math.random() * 100, delay: Math.random() * 0.5, color: ["hsl(27 87% 54%)","hsl(12 72% 48%)","hsl(38 92% 50%)"][i % 3], duration: 1 + Math.random() * 1.5 }));
   return (
     <div className="fixed inset-0 pointer-events-none z-50">
       {particles.map((p) => (
@@ -353,6 +385,17 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
   const [submitted, setSubmitted] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const { toast } = useToast();
+  const formTop = useRef<HTMLDivElement>(null);
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+
+  // On step change: bring the form top into view and move focus to the step title, so keyboard
+  // and screen-reader users land at the start of the new step.
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    formTop.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    stepHeading.current?.focus({ preventScroll: true });
+  }, [step]);
 
   useEffect(() => {
     try {
@@ -380,6 +423,13 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
     }
     if (step === 3) { if (offeringCatalog.length > 0 && data.offerings.length === 0) e.offerings = t("apply.s.errAtLeastOne"); }
     setErrors(e);
+    if (Object.keys(e).length > 0) {
+      // Focus the first field that needs attention, after React paints the error state.
+      requestAnimationFrame(() => {
+        const el = formTop.current?.querySelector<HTMLElement>('[aria-invalid="true"], [aria-describedby$="-err"] button');
+        el?.focus();
+      });
+    }
     return Object.keys(e).length === 0;
   };
 
@@ -434,23 +484,31 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
 
   if (submitted) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center">
+      <div className="min-h-[70vh] flex items-center justify-center" role="status" aria-live="polite">
         {showConfetti && <Confetti />}
         <motion.div className="text-center max-w-md mx-auto px-6" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}>
           <motion.div className="w-20 h-20 rounded-full bg-cyan/10 flex items-center justify-center mx-auto mb-6"
-            animate={{ boxShadow: ["0 0 0px hsl(187 100% 50%/0)","0 0 40px hsl(187 100% 50%/0.3)","0 0 0px hsl(187 100% 50%/0)"] }} transition={{ duration: 2, repeat: Infinity }}>
+            animate={{ boxShadow: ["0 0 0px hsl(27 87% 54%/0)","0 0 40px hsl(27 87% 54%/0.3)","0 0 0px hsl(27 87% 54%/0)"] }} transition={{ duration: 2, repeat: Infinity }}>
             <Rocket size={32} className="text-cyan" />
           </motion.div>
           <h2 className="font-display font-extrabold text-3xl md:text-4xl text-gradient mb-4">{t("apply.s.doneTitle")}</h2>
           <p className="font-body text-text-secondary mb-2">{t("apply.s.doneThanks")}</p>
           <p className="font-body text-text-secondary">{t("apply.s.doneBody")}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            {user ? (
+              <Link to="/dashboard/application" className="btn-press rounded-lg bg-primary px-6 py-3 font-body text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("apply.s.doneTrack")}</Link>
+            ) : (
+              <Link to="/signup" className="btn-press rounded-lg bg-primary px-6 py-3 font-body text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("apply.s.doneSignup")}</Link>
+            )}
+            <Link to="/cohorts" className="btn-press rounded-lg border border-primary/40 px-6 py-3 font-body text-sm text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("nav.cohorts")}</Link>
+          </div>
         </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="py-12">
+    <div className="py-12" ref={formTop}>
       <div className="container mx-auto px-6 max-w-2xl">
         <motion.div className="text-center mb-10" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <h2 className="font-display font-extrabold text-3xl md:text-4xl text-gradient mb-2">{t("apply.s.title")}</h2>
@@ -465,7 +523,7 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
             <span className="sm:hidden font-mono text-xs text-cyan">{t("apply.s.stepOf", { n: step + 1, name: t(`apply.s.${STEP_KEYS[step]}`) })}</span>
           </div>
           <div className="h-1 rounded-full bg-surface-high overflow-hidden">
-            <motion.div className="h-full bg-gradient-to-r from-cyan to-purple rounded-full" animate={{ width: `${((step + 1) / 5) * 100}%` }} transition={{ duration: 0.4 }} />
+            <motion.div role="progressbar" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step + 1} aria-label={t("apply.s.progress")} className="h-full bg-gradient-to-r from-cyan to-purple rounded-full" animate={{ width: `${((step + 1) / 5) * 100}%` }} transition={{ duration: 0.4 }} />
           </div>
         </div>
         {/* Honeypot: invisible to people and screen readers. Bots fill it and the server drops the application. */}
@@ -473,6 +531,9 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
           <label htmlFor="startup-hp">Leave this field empty</label>
           <input id="startup-hp" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
         </div>
+        <h3 ref={stepHeading} tabIndex={-1} className="mb-6 font-display text-xl font-semibold text-foreground focus:outline-none">
+          <span className="sr-only">{t("apply.s.stepOf", { n: step + 1, name: "" })}</span>{t(`apply.s.${STEP_KEYS[step]}`)}
+        </h3>
         <AnimatePresence mode="wait">
           <motion.div key={step} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.3 }}>
             {step === 0 && <Step1 data={data} update={update} errors={errors} />}
@@ -484,19 +545,20 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
         </AnimatePresence>
         <div className="flex justify-between mt-10">
           {step > 0 ? (
-            <button onClick={back} className="flex items-center gap-2 font-body text-sm text-text-secondary hover:text-foreground transition-colors"><ArrowLeft size={14} className="rtl:-scale-x-100" /> {t("apply.s.back")}</button>
+            <button type="button" onClick={back} className="btn-press rounded-lg px-3 py-2 flex items-center gap-2 font-body text-sm text-text-secondary hover:text-foreground transition-colors"><ArrowLeft size={14} className="rtl:-scale-x-100" /> {t("apply.s.back")}</button>
           ) : <div />}
           {step < 4 ? (
-            <motion.button onClick={next} className="px-6 py-2.5 rounded-lg bg-cyan text-cyan-foreground font-body font-medium text-sm inline-flex items-center gap-2" whileHover={{ boxShadow: "0 0 25px hsl(187 100% 50% / 0.3)" }} whileTap={{ scale: 0.97 }}>
+            <motion.button type="button" onClick={next} className="px-6 py-2.5 rounded-lg bg-cyan text-cyan-foreground font-body font-medium text-sm inline-flex items-center gap-2" whileHover={{ boxShadow: "0 0 25px hsl(27 87% 54% / 0.35)" }} whileTap={{ scale: 0.97 }}>
               {t("apply.s.next")} <ArrowRight size={14} className="rtl:-scale-x-100" />
             </motion.button>
           ) : (
-            <motion.button onClick={submit} disabled={submitting} className="px-8 py-3 rounded-lg bg-cyan text-cyan-foreground font-body font-medium text-sm inline-flex items-center gap-2 disabled:opacity-50" whileHover={{ boxShadow: "0 0 30px hsl(187 100% 50% / 0.4)" }} whileTap={{ scale: 0.97 }}>
+            <motion.button type="button" onClick={submit} disabled={submitting} aria-busy={submitting || undefined} className="px-8 py-3 rounded-lg bg-cyan text-cyan-foreground font-body font-medium text-sm inline-flex items-center gap-2 disabled:opacity-50" whileHover={{ boxShadow: "0 0 30px hsl(27 87% 54% / 0.45)" }} whileTap={{ scale: 0.97 }}>
               {submitting ? <motion.div className="w-4 h-4 border-2 border-cyan-foreground border-t-transparent rounded-full" animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} /> : <Sparkles size={14} />}
               {submitting ? t("apply.s.submitting") : t("apply.s.submit")}
             </motion.button>
           )}
         </div>
+        <p className="mt-6 text-center font-body text-xs text-text-secondary">{t("apply.s.draftNote")}</p>
       </div>
     </div>
   );

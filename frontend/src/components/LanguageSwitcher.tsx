@@ -10,11 +10,12 @@ const LanguageSwitcher = ({ className = "" }: { className?: string }) => {
       type="button"
       onClick={() => setLang(next)}
       lang={next}
-      aria-label={`${t("common.language")}: ${next === "ar" ? "العربية" : "English"}`}
       className={`inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-2.5 font-body text-sm text-text-secondary transition-colors hover:border-primary/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
     >
       <Languages size={16} aria-hidden="true" />
+      {/* The visible letters start the accessible name, so voice control ("click EN") works. */}
       <span>{next === "ar" ? "ع" : "EN"}</span>
+      <span className="sr-only">{` — ${t("common.language")}: ${next === "ar" ? "العربية" : "English"}`}</span>
     </button>
   );
 };

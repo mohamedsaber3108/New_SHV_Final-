@@ -73,7 +73,7 @@ describe("Startup application", () => {
     fireEvent.change(screen.getAllByRole("combobox")[1], { target: { value: "Seed" } });
     fireEvent.click(screen.getByRole("button", { name: "AI" }));
     fireEvent.click(screen.getByRole("button", { name: /Search country|Select/ }));
-    fireEvent.click(await screen.findByRole("button", { name: "🇪🇬 Egypt" }));
+    fireEvent.click(await screen.findByRole("option", { name: "🇪🇬 Egypt" }));
     next();
     // 2 Problem
     fireEvent.change(await screen.findByPlaceholderText("What problem are you solving?"), { target: { value: "Slow support" } });

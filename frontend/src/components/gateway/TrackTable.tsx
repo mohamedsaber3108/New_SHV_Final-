@@ -40,7 +40,7 @@ const TrackTable = ({ tracks }: { tracks: Track[] }) => {
 
       <ul className="grid gap-4 md:hidden">
         {rows.map((r) => (
-          <li key={r.id} className="rounded-xl border border-border bg-card p-5">
+          <li key={r.id} className="card-lift scroll-rise rounded-2xl border border-border bg-card p-5">
             <h3 className="font-display text-lg font-semibold text-primary">{r.label}</h3>
             <dl className="mt-3 space-y-2 font-body text-sm">
               <div>

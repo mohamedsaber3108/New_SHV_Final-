@@ -18,7 +18,7 @@ const NotFound = () => {
 
   return (
     <>
-      <SEO title={t("notFound.title")} description={t("notFound.body")} />
+      <SEO title={t("notFound.title")} description={t("notFound.body")} noindex />
       <div className="min-h-[70vh] flex items-center justify-center relative overflow-hidden">
         {/* Floating particles */}
         {particles.map((p, i) => (

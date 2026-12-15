@@ -7,6 +7,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n } from "@/i18n";
 import { DEFAULT_SETTINGS, useSiteSettings } from "@/services/content";
 import WaitlistForm from "@/components/forms/WaitlistForm";
+import { ClipboardList, Mail, Save } from "lucide-react";
+
+const EXPECT = [
+  { key: "steps", Icon: ClipboardList },
+  { key: "saved", Icon: Save },
+  { key: "reply", Icon: Mail },
+] as const;
 
 const TYPES = ["startup", "vendor", "partner", "games"] as const;
 type ApplyType = (typeof TYPES)[number];
@@ -35,6 +42,14 @@ const ApplyPage = () => {
         <div className="mx-auto max-w-2xl">
           <h1 className="font-display text-4xl font-bold text-foreground md:text-5xl">{t("apply.title")}</h1>
           <p className="mt-3 font-body text-text-secondary">{t("apply.intro")}</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3" aria-label={t("apply.expect.label")}>
+            {EXPECT.map(({ key, Icon }) => (
+              <li key={key} className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
+                <Icon size={16} aria-hidden="true" className="shrink-0 text-primary" />
+                <span className="font-body text-xs leading-snug text-text-secondary">{t(`apply.expect.${key}`)}</span>
+              </li>
+            ))}
+          </ul>
 
           <Tabs value={type} onValueChange={select} className="mt-8">
             <TabsList aria-label={t("apply.tabs.label")} className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">

@@ -40,7 +40,7 @@ const GamesPage = () => {
         <SectionHeader title={<span id="games-coming">{t("games.coming.title")}</span>} />
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {COMING.map((c) => (
-            <li key={c} className="rounded-xl border border-border bg-card p-6">
+            <li key={c} className="card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
               <h3 className="font-display text-lg font-semibold text-foreground">{t(`games.coming.${c}.title`)}</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-text-secondary">{t(`games.coming.${c}.body`)}</p>
             </li>

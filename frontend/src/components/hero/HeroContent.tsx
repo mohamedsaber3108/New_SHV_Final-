@@ -89,18 +89,19 @@ const HeroContent = () => {
 
       <motion.p
         className="font-body text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl"
-        initial={reduce ? false : { opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.9, duration: 0.6 }}
+        // Visible from the first paint (it is the page's largest text); only a soft rise.
+        initial={reduce ? false : { y: 12 }}
+        animate={{ y: 0 }}
+        transition={{ delay: 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         {t("home.hero.sub")}
       </motion.p>
 
       <motion.div
         className="flex flex-wrap gap-4"
-        initial={reduce ? false : { opacity: 0, y: 20 }}
+        initial={reduce ? false : { opacity: 0.4, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.1, duration: 0.5 }}
+        transition={{ delay: 0.25, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         <MagneticButton
           to="/apply?type=startup"
@@ -120,7 +121,7 @@ const HeroContent = () => {
         className="mt-10 flex flex-wrap gap-2"
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.35, duration: 0.6 }}
+        transition={{ delay: 0.45, duration: 0.6 }}
       >
         {PILLARS.map((k, i) => (
           <li

@@ -29,7 +29,8 @@
     "pausedBody": "We are not taking new startup applications right now. Join the cohort waitlist and we will tell you when they reopen.",
     "offlineTitle": "You are offline",
     "offlineBody": "Check your connection. Some parts of the site may not load.",
-    "loading": "Loading"
+    "loading": "Loading",
+    "retry": "Try again"
   },
   "footer": {
     "tagline": "The gateway for global technology into MENA & Africa's startups.",
@@ -44,7 +45,9 @@
     "join": "Join SHV",
     "joinStartup": "Apply as a startup",
     "joinVendor": "Partner as a vendor",
-    "joinPartner": "Join the network"
+    "joinPartner": "Join the network",
+    "ctaTitle": "Ready to build with SHV?",
+    "ctaBody": "Startups apply once. Vendors launch their program with us."
   },
   "form": {
     "choose": "Choose…",
@@ -480,7 +483,30 @@
       "applyingTo": "You are applying to cohort {cohort}.",
       "phStartupName": "Your startup's name",
       "stepOf": "Step {n} of 5 — {name}",
-      "doneBody": "We will review your application and be in touch by email."
+      "doneBody": "We will review your application and be in touch by email.",
+      "doneTrack": "Track your application",
+      "doneSignup": "Create an account to track it",
+      "progress": "Application progress",
+      "draftNote": "Your answers are saved on this device until you send them."
+    },
+    "sector": {
+      "AI": "AI",
+      "FinTech": "FinTech",
+      "SaaS": "SaaS",
+      "HealthTech": "HealthTech",
+      "EdTech": "EdTech",
+      "Climate": "Climate",
+      "Logistics": "Logistics",
+      "AgriTech": "AgriTech",
+      "DeepTech": "DeepTech",
+      "Security": "Security",
+      "Other": "Other"
+    },
+    "expect": {
+      "label": "What to expect",
+      "steps": "Five short steps for startups",
+      "saved": "The startup form saves on this device as you type",
+      "reply": "We reply by email after review"
     }
   },
   "legal": {
@@ -799,7 +825,9 @@
       "investor": "Investor",
       "ecosystem_partner": "Ecosystem partner",
       "other": "Other"
-    }
+    },
+    "orContinue": "or continue with",
+    "google": "Continue with Google"
   },
   "notFound": {
     "title": "Page not found",
@@ -906,7 +934,9 @@
         "in_progress": "In progress",
         "todo": "To do"
       }
-    }
+    },
+    "loadErrorTitle": "We could not load your application",
+    "loadErrorBody": "Check your connection and try again. Nothing was lost."
   },
   "error": {
     "title": "Something went wrong",

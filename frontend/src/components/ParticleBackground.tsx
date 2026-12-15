@@ -20,7 +20,9 @@ const ParticleBackground = () => {
 
   const initParticles = useCallback((w: number, h: number) => {
     const particles: Particle[] = [];
-    for (let i = 0; i < 120; i++) {
+    // Fewer particles on small screens: the link pass is O(n^2) per frame.
+    const count = Math.round(Math.min(120, Math.max(36, (w * h) / 11000)));
+    for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -167,7 +169,14 @@ const ParticleBackground = () => {
       animationRef.current = requestAnimationFrame(animate);
     };
 
-    animationRef.current = requestAnimationFrame(animate);
+    // Reduced motion: draw one still frame and stop.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      const loop = animate;
+      animationRef.current = requestAnimationFrame(() => { loop(); cancelAnimationFrame(animationRef.current); });
+    } else {
+      animationRef.current = requestAnimationFrame(animate);
+    }
 
     return () => {
       cancelAnimationFrame(animationRef.current);

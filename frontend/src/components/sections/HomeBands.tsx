@@ -4,7 +4,10 @@ import Reveal from "@/components/motion/Reveal";
 import NetworkHub from "./NetworkHub";
 import { useI18n } from "@/i18n";
 import { useCohorts, type Cohort } from "@/services/gateway";
-import WaitlistForm from "@/components/forms/WaitlistForm";
+import { lazy, Suspense } from "react";
+
+// The form library (~37 kB gzip) loads after first paint; the band is below the fold.
+const WaitlistForm = lazy(() => import("@/components/forms/WaitlistForm"));
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 import { CtaLink } from "./PageHero";
@@ -86,7 +89,9 @@ export const CohortBand = () => {
           ) : (
             <>
               <h3 className="mb-5 font-display text-xl font-semibold text-foreground">{t("home.cohorts.waitlistTitle")}</h3>
-              <WaitlistForm cohort={next?.id} />
+              <Suspense fallback={<div className="min-h-[13rem] animate-pulse rounded-lg bg-surface-high/40" aria-hidden="true" />}>
+                <WaitlistForm cohort={next?.id} />
+              </Suspense>
             </>
           )}
         </Reveal>

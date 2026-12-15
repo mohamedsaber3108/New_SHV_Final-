@@ -54,7 +54,7 @@ const VendorsPage = () => {
               ))}
             </ul>
           </div>
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
             <h2 className="font-display text-2xl font-semibold text-foreground">{t("vendors.cohortPartner.title")}</h2>
             <p className="mt-3 font-body leading-relaxed text-text-secondary">{t("vendors.cohortPartner.body")}</p>
           </div>

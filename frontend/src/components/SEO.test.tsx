@@ -22,6 +22,20 @@ describe("SEO", () => {
     expect(meta("og:locale", "property")).toBe("ar_AR");
   });
 
+  it("canonical follows the current route and a social image is set", async () => {
+    renderPage(<SEO page="vendors" />, { route: "/vendors" });
+    await waitFor(() =>
+      expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toMatch(/\/vendors$/),
+    );
+    expect(meta("og:image", "property")).toMatch(/\/og-image\.png$/);
+    expect(meta("robots")).toBeUndefined();
+  });
+
+  it("noindex pages tell search engines to skip them", async () => {
+    renderPage(<SEO title="Page not found" noindex />);
+    await waitFor(() => expect(meta("robots")).toBe("noindex, follow"));
+  });
+
   it("every page has a unique title and description in both languages", () => {
     const pages = ["home", "gateway", "cohorts", "vendors", "network", "solutions", "games", "about", "portfolio", "apply"] as const;
     for (const dict of [en, ar] as unknown as Record<string, { seo: { title: string; description: string } }>[]) {

@@ -15,9 +15,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
-        body: ["Inter", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        // Latin glyphs use the first font; Arabic glyphs fall through to IBM Plex Sans Arabic.
+        display: ["Space Grotesk", "IBM Plex Sans Arabic", "sans-serif"],
+        body: ["Inter", "IBM Plex Sans Arabic", "sans-serif"],
+        mono: ["JetBrains Mono", "IBM Plex Sans Arabic", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
