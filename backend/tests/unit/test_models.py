@@ -93,3 +93,12 @@ class TestEventModel:
     def test_unpublished_event(self, make_event):
         event = make_event(is_published=False)
         assert event.is_published is False
+
+
+@pytest.mark.django_db
+def test_new_event_starts_unpublished():
+    import datetime
+    from apps.events.models import Event
+
+    event = Event.objects.create(title="Draft", date=datetime.date(2027, 1, 1))
+    assert event.is_published is False
