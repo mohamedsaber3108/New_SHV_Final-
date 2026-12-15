@@ -16,7 +16,7 @@ import { CtaLink } from "./PageHero";
 const Arrow = () => <ArrowRight size={16} aria-hidden="true" className="rtl:-scale-x-100" />;
 
 const bandLink =
-  "inline-flex items-center gap-2 font-body text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-flex min-h-[24px] items-center gap-2 py-1 font-body text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const VENDOR_ITEMS = [
   { key: "sourcing", Icon: Search },
