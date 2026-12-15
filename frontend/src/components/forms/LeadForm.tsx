@@ -115,7 +115,7 @@ const LeadForm = ({ type, hidden = {}, defaults = {}, submitLabel, onSuccess, cl
             <input
               id={id}
               type="checkbox"
-              className="h-4 w-4 rounded border-input accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-6 w-6 shrink-0 rounded border-input accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               {...register(def.name)}
             />
             <Label htmlFor={id} className="font-body text-sm text-foreground">

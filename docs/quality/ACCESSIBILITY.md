@@ -33,5 +33,5 @@ For a full scan, use the crawl script described in `quality/TESTING.md`.
 
 ## Known gaps
 
-- Sign-up still has a few inline links and checkboxes under 24 px tall.
+- None for touch targets: every control is at least 24 px (checked at 390 px on Home, Vendors, Sign-up, Sign-in, Apply; the skip link is hidden until focused).
 - Event content in Arabic depends on the admin filling the Arabic fields.
