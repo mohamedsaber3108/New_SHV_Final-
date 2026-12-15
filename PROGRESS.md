@@ -1,10 +1,26 @@
 # SHV progress
 
+## Morning summary (2026-12-15)
+
+**Done overnight** (on `shv/overnight`, PR to `main` open, not merged):
+- `/gateway` and the other pre-rendered pages can answer 200 with no redirect (needs one nginx line, below).
+- Fixed an intermittent React hydration error on pre-rendered pages. 0 errors in 3 x 56 page loads.
+- New events start unpublished.
+- Application status history with real dates: backend log, admin table, API field, dated dashboard timeline.
+- All tap targets are at least 24 px on mobile.
+- `API_DOCS_PUBLIC` switch to make the API docs staff-only.
+
+**Checks on the final head:** frontend tsc clean, ESLint 0 errors, Vitest 25 files / 156 tests passed, build OK with 14 pre-rendered pages; backend 150 tests passed, no missing migrations; crawl of 120 page loads (EN/AR, 1280/768/390): 0 axe violations, 0 page errors, 0 overflow.
+
+**Blocked (needs you):** see "Needs from me". Nothing in the code is blocked.
+
+**What you do:** merge the PR, run the deploy commands at the end of this file, then the nginx step.
+
 Updated: 2026-12-15 (overnight run). Live on https://shv.usamif.com: `30051c9` (checked: fonts.css 200, pre-rendered pages served).
 
 Branches: features on `shv/<topic>`, merged into the integration branch `shv/overnight` after build + lint + tests. `shv/overnight` goes to `main` through one PR that the owner merges. Nothing is pushed to `main` directly.
 
-## Overall: 100% of code tasks (26 of 26) tasks done; owner items listed separately)
+## Overall: 100% of code tasks (26 of 26). Owner items are listed under "Needs from me".
 
 ## Checklist
 
@@ -65,4 +81,67 @@ Branches: features on `shv/<topic>`, merged into the integration branch `shv/ove
 
 ## Deploy commands
 
-See the end of this file once the overnight run finishes.
+This release has **backend changes and 2 migrations** (`events/0003`, `applications/0003`). Both are safe: one changes a default only, the other adds a table and writes one "submitted" row per existing application. No existing data is changed or removed.
+
+**1. Merge the PR** on GitHub: `shv/overnight` into `main` in `mohamedsaber3108/New_SHV_Final-`.
+
+**2. SSH in** (or EC2 Instance Connect), then become root:
+
+```
+ssh -i ~/path/to/your-key.pem ubuntu@13.63.56.36
+sudo -i
+```
+
+**3. Back up the database first:**
+
+```
+mkdir -p /root/shv-backups && cd /var/www/shv/backend && source venv/bin/activate && python manage.py dumpdata --natural-foreign --exclude contenttypes --exclude auth.permission -o /root/shv-backups/db-$(date +%F-%H%M).json && ls -la /root/shv-backups | tail -2
+```
+
+**4. Pull and build the frontend:**
+
+```
+cd /var/www/shv && git fetch -q final main && git checkout -q -B live final/main && cd frontend && npm ci --no-audit --no-fund && npm run build && git -C /var/www/shv log --oneline -1
+```
+
+Expect `[prerender] wrote 14 pages`. The last line is the merge commit of the PR.
+
+**5. Backend: install, migrate, static, restart:**
+
+```
+cd /var/www/shv/backend && source venv/bin/activate && pip install -q -r requirements/production.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput -v0 && systemctl restart shv-gunicorn && systemctl is-active shv-gunicorn
+```
+
+The last line must say `active`. No new env vars are required. Optional: add `API_DOCS_PUBLIC=False` to `/var/www/shv/backend/.env` before the restart to hide the API docs.
+
+**6. nginx: no redirect on pre-rendered pages** (once). Back up, then edit:
+
+```
+cp /etc/nginx/sites-available/shv /root/shv-backups/nginx-shv-$(date +%F-%H%M).bak && nano /etc/nginx/sites-available/shv
+```
+
+In `location /`, make the `try_files` line exactly:
+
+```
+try_files $uri $uri.html $uri/ /spa.html;
+```
+
+While the file is open, also do the security headers and `http2 on;` from `docs/guides/DEPLOY_UPDATE.md`. Then:
+
+```
+nginx -t && systemctl reload nginx
+```
+
+Undo: copy the `.bak` file back and run `nginx -t && systemctl reload nginx`.
+
+**7. Verify:**
+
+```
+curl -s -o /dev/null -w "gateway %{http_code}\n" https://shv.usamif.com/gateway; curl -s https://shv.usamif.com/health/; echo; curl -s -o /dev/null -w "schema %{http_code}\n" https://shv.usamif.com/api/schema/
+```
+
+Expect `gateway 200` (301 means step 6 is not done yet), `{"status": "ok", "db": true}`, and `schema 200` (or 403 if you set `API_DOCS_PUBLIC=False`).
+
+Undo the whole release: `cd /var/www/shv && git checkout -q -B live <previous commit>`, rebuild the frontend (step 4 from `cd frontend`), then `python manage.py migrate applications 0002 && python manage.py migrate events 0002` and restart gunicorn. The backup from step 3 restores data if ever needed.
+
+**Set by hand (unchanged):** AWS security group open only on 80 and 443 (22 for SSH from your IP); DNS for `shv.usamif.co`; SMTP values in backend `.env`.
