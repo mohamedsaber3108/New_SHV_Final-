@@ -17,26 +17,72 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 
-/* Code-split routes */
-const HomePage = lazy(() => import("./pages/HomePage"));
-const GatewayPage = lazy(() => import("./pages/GatewayPage"));
-const CohortsPage = lazy(() => import("./pages/CohortsPage"));
-const VendorsPage = lazy(() => import("./pages/VendorsPage"));
-const NetworkPage = lazy(() => import("./pages/NetworkPage"));
-const SolutionsPage = lazy(() => import("./pages/SolutionsPage"));
-const GamesPage = lazy(() => import("./pages/GamesPage"));
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
-const LegalPage = lazy(() => import("./pages/LegalPage"));
-const InvestPage = lazy(() => import("./pages/InvestPage"));
-const InsightsPage = lazy(() => import("./pages/InsightsPage"));
-const InsightDetail = lazy(() => import("./pages/InsightsPage").then((m) => ({ default: m.InsightDetail })));
-const EventsPage = lazy(() => import("./pages/EventsPage"));
-const ApplyPage = lazy(() => import("./pages/ApplyPage"));
-const LoginPage = lazy(() => import("./pages/LoginPage"));
-const SignupPage = lazy(() => import("./pages/SignupPage"));
-const DashboardPage = lazy(() => import("./pages/DashboardPage"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+/* Code-split routes. Loaders are kept in one table so main.tsx can load the current route's
+   chunk before hydrating the pre-rendered HTML (see preloadRoute). */
+type PageComponent = React.ComponentType<Record<string, unknown>>;
+type Loader = () => Promise<{ default: PageComponent }>;
+const legal = () => import("./pages/LegalPage");
+const loaders = {
+  "/": () => import("./pages/HomePage"),
+  "/gateway": () => import("./pages/GatewayPage"),
+  "/cohorts": () => import("./pages/CohortsPage"),
+  "/vendors": () => import("./pages/VendorsPage"),
+  "/network": () => import("./pages/NetworkPage"),
+  "/solutions": () => import("./pages/SolutionsPage"),
+  "/games": () => import("./pages/GamesPage"),
+  "/about": () => import("./pages/AboutPage"),
+  "/portfolio": () => import("./pages/PortfolioPage"),
+  "/terms": legal,
+  "/privacy": legal,
+  "/insights": () => import("./pages/InsightsPage"),
+  "/events": () => import("./pages/EventsPage"),
+  "/apply": () => import("./pages/ApplyPage"),
+} satisfies Record<string, Loader>;
+
+// Modules that are already loaded render synchronously. React.lazy always suspends once, even for a
+// cached module, and a suspended boundary cannot be hydrated in the same pass as the pre-rendered HTML.
+const loaded = new Map<Loader, PageComponent>();
+const remember = (load: Loader) => load().then((m) => { loaded.set(load, m.default); });
+
+/** Load the page code for `pathname` (no trailing slash). Resolves when it is ready; used before hydrating. */
+export const preloadRoute = (pathname: string): Promise<unknown> => {
+  const load = (loaders as Record<string, Loader>)[pathname];
+  return load ? remember(load) : Promise.resolve();
+};
+
+// During the build-time pre-render (Vite SSR) every page is loaded up front: renderToString cannot wait for lazy.
+const ssrReady: Promise<unknown>[] = [];
+/** Resolves when every page module is loaded. Only used by entry-server.tsx. */
+export const pagesReady = () => Promise.all(ssrReady);
+const page = (load: Loader) => {
+  if (import.meta.env.SSR) ssrReady.push(remember(load));
+  const Lazy = lazy(load);
+  const Page: PageComponent = (props) => {
+    const Ready = loaded.get(load);
+    return Ready ? <Ready {...props} /> : import.meta.env.SSR ? null : <Lazy {...props} />;
+  };
+  return Page;
+};
+
+const HomePage = page(loaders["/"]);
+const GatewayPage = page(loaders["/gateway"]);
+const CohortsPage = page(loaders["/cohorts"]);
+const VendorsPage = page(loaders["/vendors"]);
+const NetworkPage = page(loaders["/network"]);
+const SolutionsPage = page(loaders["/solutions"]);
+const GamesPage = page(loaders["/games"]);
+const AboutPage = page(loaders["/about"]);
+const PortfolioPage = page(loaders["/portfolio"]);
+const LegalPage = page(loaders["/terms"]);
+const InvestPage = page(() => import("./pages/InvestPage"));
+const InsightsPage = page(loaders["/insights"]);
+const InsightDetail = page(() => import("./pages/InsightsPage").then((m) => ({ default: m.InsightDetail })));
+const EventsPage = page(loaders["/events"]);
+const ApplyPage = page(loaders["/apply"]);
+const LoginPage = page(() => import("./pages/LoginPage"));
+const SignupPage = page(() => import("./pages/SignupPage"));
+const DashboardPage = page(() => import("./pages/DashboardPage"));
+const NotFound = page(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -112,35 +158,51 @@ export const AnimatedRoutes = () => {
   );
 };
 
-const App = () => {
-  return (
-    <ErrorBoundary>
-      <HelmetProvider>
-        <QueryClientProvider client={queryClient}>
-          <I18nProvider>
+/** Everything that wraps the router: error boundary, head manager, data, language, tooltips. */
+export const AppProviders = ({
+  children,
+  helmetContext,
+  client = queryClient,
+}: {
+  children: React.ReactNode;
+  helmetContext?: object;
+  client?: QueryClient;
+}) => (
+  <ErrorBoundary>
+    <HelmetProvider context={helmetContext}>
+      <QueryClientProvider client={client}>
+        <I18nProvider>
           <TooltipProvider>
             <Toaster />
             <Sonner />
-            {/* No intro screen: it held the whole site back for 1.5 s on every first visit. */}
-            {(
-              <BrowserRouter>
-                <AuthProvider>
-                  <ScrollManager />
-                  <ScrollProgressBar />
-                  <OfflineIndicator />
-                  <Layout>
-                    <AnimatedRoutes />
-                  </Layout>
-                  <CookieBanner />
-                </AuthProvider>
-              </BrowserRouter>
-            )}
+            {children}
           </TooltipProvider>
-          </I18nProvider>
-        </QueryClientProvider>
-      </HelmetProvider>
-    </ErrorBoundary>
-  );
-};
+        </I18nProvider>
+      </QueryClientProvider>
+    </HelmetProvider>
+  </ErrorBoundary>
+);
+
+/** The app inside a router. Shared by the browser entry and the pre-render entry. */
+export const AppBody = () => (
+  <AuthProvider>
+    <ScrollManager />
+    <ScrollProgressBar />
+    <OfflineIndicator />
+    <Layout>
+      <AnimatedRoutes />
+    </Layout>
+    <CookieBanner />
+  </AuthProvider>
+);
+
+const App = () => (
+  <AppProviders>
+    {/* No intro screen: it held the whole site back for 1.5 s on every first visit. */}
+    <BrowserRouter>
+      <AppBody />
+    </BrowserRouter>
+  </AppProviders>
+);
 
 export default App;
