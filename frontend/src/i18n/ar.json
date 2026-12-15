@@ -845,9 +845,7 @@
     "fullName": "الاسم بالكامل",
     "showPassword": "اظهر كلمة المرور",
     "hidePassword": "اخفي كلمة المرور",
-    "forgot": "نسيت كلمة المرور؟",
     "continue": "كمّل",
-    "errFields": "من فضلك املأ كل الحقول.",
     "errPassword": "كلمة المرور لازم تكون 6 حروف على الأقل.",
     "errTerms": "من فضلك وافق على الشروط.",
     "agree1": "أنا موافق على",
@@ -880,7 +878,17 @@
       "other": "حاجة تانية"
     },
     "orContinue": "أو كمّل بـ",
-    "google": "كمّل بحساب Google"
+    "google": "كمّل بحساب Google",
+    "errEmail": "اكتب بريدك الإلكتروني.",
+    "errEmailInvalid": "اكتب بريد إلكتروني صحيح، زي name@example.com.",
+    "errPasswordRequired": "اكتب كلمة المرور.",
+    "errName": "اكتب اسمك بالكامل.",
+    "passwordHint": "استخدم {min} حروف على الأقل.",
+    "strengthLabel": "القوة",
+    "signingIn": "بنسجّل دخولك…",
+    "signedIn": "تم تسجيل الدخول",
+    "creating": "بنعمل حسابك…",
+    "created": "تم عمل الحساب"
   },
   "notFound": {
     "title": "الصفحة مش موجودة",

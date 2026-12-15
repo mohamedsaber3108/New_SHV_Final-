@@ -792,9 +792,7 @@
     "fullName": "Full name",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "forgot": "Forgot password?",
     "continue": "Continue",
-    "errFields": "Please fill in all fields.",
     "errPassword": "Password must be at least 6 characters.",
     "errTerms": "Please agree to the terms.",
     "agree1": "I agree to the",
@@ -827,7 +825,17 @@
       "other": "Other"
     },
     "orContinue": "or continue with",
-    "google": "Continue with Google"
+    "google": "Continue with Google",
+    "errEmail": "Enter your email address.",
+    "errEmailInvalid": "Enter a valid email address, like name@example.com.",
+    "errPasswordRequired": "Enter your password.",
+    "errName": "Enter your full name.",
+    "passwordHint": "Use at least {min} characters.",
+    "strengthLabel": "Strength",
+    "signingIn": "Signing in…",
+    "signedIn": "Signed in",
+    "creating": "Creating account…",
+    "created": "Account created"
   },
   "notFound": {
     "title": "Page not found",
