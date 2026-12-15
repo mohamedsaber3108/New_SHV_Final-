@@ -15,7 +15,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, LazyMotion, domAnimation } from "framer-motion";
 
 /* Code-split routes. Loaders are kept in one table so main.tsx can load the current route's
    chunk before hydrating the pre-rendered HTML (see preloadRoute). */
@@ -178,7 +178,8 @@ export const AppProviders = ({
           <TooltipProvider>
             <Toaster />
             <Sonner />
-            {children}
+            {/* Light animation feature set (no layout animation): about 20 kB less JavaScript. Components use `m.*`. */}
+            <LazyMotion features={domAnimation}>{children}</LazyMotion>
           </TooltipProvider>
         </I18nProvider>
       </QueryClientProvider>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m, useInView, useReducedMotion } from "framer-motion";
 import { useStats, type Stat } from "@/services/gateway";
 
 /** Only real numbers: a stat with no value, or a value of zero, is never shown. */
@@ -48,7 +48,7 @@ export const StatsBarView = ({ stats }: { stats: Stat[] }) => {
   if (list.length === 0) return null;
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className="relative z-10 border-y border-border py-14"
       initial={{ opacity: 0 }}
@@ -70,7 +70,7 @@ export const StatsBarView = ({ stats }: { stats: Stat[] }) => {
           ))}
         </dl>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 

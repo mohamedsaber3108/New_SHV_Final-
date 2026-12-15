@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { RefreshCw, AlertTriangle } from "lucide-react";
 import { translate, type Lang } from "@/i18n";
 
@@ -34,7 +34,7 @@ class ErrorBoundary extends React.Component<Props, State> {
       const t = (key: string) => translate(lang, key);
       return (
         <div className="min-h-screen flex items-center justify-center bg-background">
-          <motion.div
+          <m.div
             className="text-center max-w-md px-6"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -52,7 +52,7 @@ class ErrorBoundary extends React.Component<Props, State> {
             >
               <RefreshCw size={14} aria-hidden="true" /> {t("error.retry")}
             </button>
-          </motion.div>
+          </m.div>
         </div>
       );
     }
