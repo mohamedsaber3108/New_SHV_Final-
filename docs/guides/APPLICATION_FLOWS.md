@@ -33,7 +33,7 @@ The waitlist form is the same component with `type="waitlist"` and a hidden `coh
 
 ## Tracking an application
 
-`/dashboard/application` shows the latest application and its status as stored by the team: submitted, under review, interview, accepted, declined. Status is never guessed in the frontend.
+`/dashboard/application` shows the latest application and its status as stored by the team: submitted, under review, interview, accepted, declined, with the date of each stage from the status history (`guides/DASHBOARD.md`). Status and dates are never guessed in the frontend.
 
 | API answer | Screen |
 |---|---|
@@ -44,4 +44,3 @@ The waitlist form is the same component with `type="waitlist"` and a hidden `coh
 ## Not built yet
 
 - File uploads (pitch deck). The backend has no upload field for applications, so the form does not offer one.
-- A status timeline with dates.

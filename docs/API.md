@@ -25,7 +25,7 @@ All public queries use TanStack Query with a 5 minute stale time.
 | `POST users/me/avatar/` | Yes | Dashboard settings |
 | `POST users/me/change-password/` | Yes | Dashboard settings |
 | `POST applications/` | Optional | Startup form. Without sign-in, `contact_email` is required. `hp` is a honeypot. |
-| `GET applications/mine/` | Yes | Dashboard. **404 means no application yet**; the dashboard treats any other error as a failure and offers a retry. |
+| `GET applications/mine/` | Yes | Dashboard. **404 means no application yet**; the dashboard treats any other error as a failure and offers a retry. Includes `status_history: [{status, changed_at}]`. |
 | `PATCH applications/<uuid>/status/` | Staff | Admin tooling |
 | `GET programs/`, `offerings/`, `cohorts/`, `stats/`, `ecosystem/` | No | Gateway, Cohorts, Home, Network |
 | `POST leads/` | No | Vendor, partner, games and waitlist forms (`type` field) |

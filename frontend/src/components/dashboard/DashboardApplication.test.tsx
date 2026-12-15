@@ -44,6 +44,35 @@ describe("StatusTimeline", () => {
     expect(screen.queryByText(/20\d\d/)).not.toBeInTheDocument();
   });
 
+  it("dates each reached stage from status_history and leaves later stages undated", () => {
+    const history = [
+      { status: "submitted", changed_at: "2027-01-05T10:00:00Z" },
+      { status: "under_review", changed_at: "2027-01-20T10:00:00Z" },
+    ];
+    renderPage(<StatusTimeline status="under_review" history={history} />);
+    const items = stageNames(screen.getByRole("list", { name: "Application progress" }));
+    expect(items[0]).toHaveTextContent("5 Jan 2027");
+    expect(items[1]).toHaveTextContent("20 Jan 2027");
+    expect(items[2]).not.toHaveTextContent("2027");
+  });
+
+  it("declined shows only the middle stages the history proves", () => {
+    const history = [
+      { status: "submitted", changed_at: "2027-01-05T10:00:00Z" },
+      { status: "under_review", changed_at: "2027-01-20T10:00:00Z" },
+      { status: "declined", changed_at: "2027-02-01T10:00:00Z" },
+    ];
+    renderPage(<StatusTimeline status="declined" history={history} />);
+    const items = stageNames(screen.getByRole("list", { name: "Application progress" }));
+    expect(items.map((li) => li.textContent?.split(" — ")[0])).toEqual([
+      expect.stringContaining("Submitted"),
+      expect.stringContaining("Under review"),
+      expect.stringContaining("Declined"),
+    ]);
+    expect(items[2]).toHaveTextContent("1 Feb 2027");
+    expect(items).toHaveLength(3);
+  });
+
   it("puts created_at on Submitted and updated_at only as 'Last updated'", () => {
     renderPage(<StatusTimeline status="interview" createdAt="2027-01-05T10:00:00Z" updatedAt="2027-02-10T10:00:00Z" />);
     const items = stageNames(screen.getByRole("list", { name: "Application progress" }));

@@ -167,3 +167,53 @@ class Application(TimeStampedModel):
 
     def __str__(self):
         return f"{self.startup_name} ({self.status})"
+
+    # ── Status history ────────────────────────────────────────────────────
+    # Every status the application enters is logged in ApplicationStatusChange with its date, so the
+    # founder's dashboard can show when each stage happened. Set `_changed_by` before save() to record
+    # who made the change (admin form, admin action, API).
+
+    @classmethod
+    def from_db(cls, db, field_names, values):
+        instance = super().from_db(db, field_names, values)
+        instance._loaded_status = instance.status if "status" in field_names else None
+        return instance
+
+    def save(self, *args, **kwargs):
+        is_new = self._state.adding
+        previous = getattr(self, "_loaded_status", None)
+        super().save(*args, **kwargs)
+        if is_new or previous != self.status:
+            ApplicationStatusChange.objects.create(
+                application=self, status=self.status, changed_by=getattr(self, "_changed_by", None)
+            )
+            self._loaded_status = self.status
+
+    def set_status(self, status, by=None):
+        """Change the status and log it. Use this instead of queryset.update(), which skips the log."""
+        if status == self.status:
+            return False
+        self.status = status
+        self._changed_by = by
+        self.save(update_fields=["status", "updated_at"])
+        return True
+
+
+class ApplicationStatusChange(models.Model):
+    """One row per status an application entered. Append-only."""
+
+    application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name="status_changes")
+    status = models.CharField(max_length=20, choices=Application.STATUS_CHOICES)
+    changed_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    changed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    class Meta:
+        db_table = "shv_application_status_changes"
+        ordering = ["changed_at", "id"]
+        verbose_name = "Status change"
+        verbose_name_plural = "Status history"
+
+    def __str__(self):
+        return f"{self.application_id}: {self.status} at {self.changed_at:%Y-%m-%d}"

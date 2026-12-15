@@ -3,7 +3,7 @@ import { FileText } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useI18n } from "@/i18n";
 import { PanelEmpty, PanelError, PanelLoading, btnPrimary } from "./DashboardStates";
-import StatusTimeline from "./StatusTimeline";
+import StatusTimeline, { type StatusChange } from "./StatusTimeline";
 import { useMyApplication } from "./useMyApplication";
 
 const DashboardOverview = () => {
@@ -37,7 +37,7 @@ const DashboardOverview = () => {
               <h2 id="dash-overview-status" className="font-display font-semibold text-foreground">{t("dash.appStatus")}</h2>
               <span className="rounded-full bg-primary/10 px-3 py-1 font-mono text-[11px] text-primary">{t(`dash.status.${status}`)}</span>
             </div>
-            <StatusTimeline status={status} createdAt={app.created_at as string} updatedAt={app.updated_at as string} />
+            <StatusTimeline status={status} createdAt={app.created_at as string} updatedAt={app.updated_at as string} history={app.status_history as StatusChange[] | undefined} />
             <Link to="/dashboard/application" className="mt-5 inline-flex min-h-[44px] items-center font-body text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               {t("dash.nav.application")}
             </Link>

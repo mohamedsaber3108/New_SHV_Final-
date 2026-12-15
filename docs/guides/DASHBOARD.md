@@ -59,3 +59,15 @@ There is **no status history**: no per-stage timestamps, no history table, no `r
 - `apply.track.*` in `ar.json` is English ("Paid", "Gateway", "Portfolio"). The dashboard now uses its own `dash.track.*` keys. The `apply` namespace belongs to another owner and should be fixed there.
 - Unknown paths under `/dashboard/` render an empty main area (no catch-all route in `DashboardPage`).
 - Tests: `DashboardApplication.test.tsx` (timeline per status, declined, dates, loading, 404 vs error plus retry, Arabic), `DashboardArabic.test.tsx`, `DashboardStartup.test.tsx`.
+
+## Status history (added 2026-12-15)
+
+The backend now logs every status an application enters in `ApplicationStatusChange` (`backend/apps/applications/models.py`, table `shv_application_status_changes`): status, date, and which staff user changed it.
+
+- Logged automatically on create, on any `save()` that changes `status`, on the admin form, on the admin bulk actions (they now save row by row through `Application.set_status`), and on `PATCH /applications/<uuid>/status/`.
+- `GET /applications/mine/` returns `status_history: [{status, changed_at}]`. Who made the change is staff-only and not returned.
+- Existing applications got one true entry when the migration ran: "submitted" at their `created_at`. Their later stages have no date, because none was ever stored, so none is shown.
+- The timeline shows a date under each reached stage that has one. A declined application shows the middle stages the history proves, then Declined.
+- Admin: each application page has a read-only "Status history" table.
+
+Do not change status with `queryset.update(status=...)`: it skips the log. Use `application.set_status(new, by=request.user)`.
