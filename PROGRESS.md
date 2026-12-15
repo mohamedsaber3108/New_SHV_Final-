@@ -4,7 +4,7 @@ Updated: 2026-12-15 (overnight run). Live on https://shv.usamif.com: `30051c9` (
 
 Branches: features on `shv/<topic>`, merged into the integration branch `shv/overnight` after build + lint + tests. `shv/overnight` goes to `main` through one PR that the owner merges. Nothing is pushed to `main` directly.
 
-## Overall: 96% (25 of 26 tasks done; owner items listed separately)
+## Overall: 100% of code tasks (26 of 26) tasks done; owner items listed separately)
 
 ## Checklist
 
@@ -42,7 +42,7 @@ Branches: features on `shv/<topic>`, merged into the integration branch `shv/ove
 | 23 | New events start unpublished, like every other content type (migration `events/0003`, default only, existing rows untouched; backend tests 142 passed) | ✅ |
 | 24 | Application status history with dates: model + migration `applications/0003` (backfills only the true "submitted" date), admin inline, API `status_history`, dated dashboard timeline. Backend 148 passed, migration rehearsed forward and back on a scratch DB | ✅ |
 | 25 | Remaining touch targets under 24 px (lead form checkboxes, "See cohorts" link). Now 0 at 390 px | ✅ |
-| 26 | Switch to hide the API docs (`/api/docs/`) | ❌ |
+| 26 | Switch to hide the API docs: `API_DOCS_PUBLIC=False` makes `/api/docs/`, `/api/redoc/`, `/api/schema/` staff-only (403 for others, tested in a fresh process). Default public | ✅ |
 
 ## Needs from me
 
