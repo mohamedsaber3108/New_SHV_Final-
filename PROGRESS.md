@@ -2,7 +2,7 @@
 
 ## Morning summary (2026-12-15)
 
-**Done overnight** (on `shv/overnight`, [PR #8](https://github.com/mohamedsaber3108/New_SHV_Final-/pull/8) to `main` is open, not merged):
+**Done overnight** ([PR #8](https://github.com/mohamedsaber3108/New_SHV_Final-/pull/8) merged into `main` as `9acaeb9`, not deployed yet):
 - `/gateway` and the other pre-rendered pages can answer 200 with no redirect (needs one nginx line, below).
 - Fixed an intermittent React hydration error on pre-rendered pages. 0 errors in 3 x 56 page loads.
 - New events start unpublished.
@@ -14,7 +14,7 @@
 
 **Blocked (needs you):** see "Needs from me". Nothing in the code is blocked.
 
-**What you do:** merge the PR, then follow `DEPLOY.md` (same commands as the end of this file).
+**What you do:** follow `DEPLOY.md` (same commands as the end of this file). `main` already includes everything.
 
 Updated: 2026-12-15 (overnight run). Live on https://shv.usamif.com: `30051c9` (checked: fonts.css 200, pre-rendered pages served).
 
@@ -84,7 +84,7 @@ Branches: features on `shv/<topic>`, merged into the integration branch `shv/ove
 
 This release has **backend changes and 2 migrations** (`events/0003`, `applications/0003`). Both are safe: one changes a default only, the other adds a table and writes one "submitted" row per existing application. No existing data is changed or removed.
 
-**1. Merge the PR** on GitHub: `shv/overnight` into `main` in `mohamedsaber3108/New_SHV_Final-`.
+**1. Already done:** PR #8 is merged into `main` (`9acaeb9`).
 
 **2. SSH in** (or EC2 Instance Connect), then become root:
 
