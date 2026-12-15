@@ -179,12 +179,22 @@ SIMPLE_JWT = {
 
 
 # ── DRF Spectacular (Swagger) ──────────────────────────────────────────────────
+# API docs (/api/docs/, /api/redoc/, /api/schema/). Public by default (unchanged behaviour).
+# API_DOCS_PUBLIC=False: only signed-in staff (admin session or staff JWT) can open them.
+API_DOCS_PUBLIC = config("API_DOCS_PUBLIC", default=True, cast=bool)
 SPECTACULAR_SETTINGS = {
     "TITLE": "Start Hub Ventures API",
     "DESCRIPTION": "Backend API for the Start Hub Ventures platform.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
+    "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"]
+    if API_DOCS_PUBLIC
+    else ["rest_framework.permissions.IsAdminUser"],
+    "SERVE_AUTHENTICATION": [
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ],
 }
 
 

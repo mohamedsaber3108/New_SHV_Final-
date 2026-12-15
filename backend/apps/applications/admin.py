@@ -3,7 +3,20 @@ from django.contrib import admin
 from unfold.admin import ModelAdmin as UnfoldModelAdmin
 from unfold.decorators import action
 
-from .models import Application
+from .models import Application, ApplicationStatusChange
+
+
+class StatusHistoryInline(admin.TabularInline):
+    """Read-only log of every status the application entered."""
+
+    model = ApplicationStatusChange
+    extra = 0
+    can_delete = False
+    fields = ("status", "changed_at", "changed_by")
+    readonly_fields = fields
+
+    def has_add_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(Application)
@@ -23,6 +36,7 @@ class ApplicationAdmin(UnfoldModelAdmin):
     ordering = ["-created_at"]
     readonly_fields = ["uuid", "looking_for", "created_at", "updated_at"]  # looking_for is deprecated
     compressed_fields = True
+    inlines = [StatusHistoryInline]
     warn_unsaved_form = True
 
     fieldsets = (
@@ -62,19 +76,28 @@ class ApplicationAdmin(UnfoldModelAdmin):
         }),
     )
 
+    def save_model(self, request, obj, form, change):
+        obj._changed_by = request.user
+        super().save_model(request, obj, form, change)
+
+    @staticmethod
+    def _set_status(request, queryset, status):
+        # One save per row (not queryset.update) so every change lands in the status history.
+        return sum(1 for app in queryset if app.set_status(status, by=request.user))
+
     @action(description="Mark selected as Under Review")
     def mark_under_review(self, request, queryset):
-        updated = queryset.update(status=Application.STATUS_UNDER_REVIEW)
+        updated = self._set_status(request, queryset, Application.STATUS_UNDER_REVIEW)
         self.message_user(request, f"{updated} application(s) marked as Under Review.")
 
     @action(description="Mark selected as Accepted")
     def mark_accepted(self, request, queryset):
-        updated = queryset.update(status=Application.STATUS_ACCEPTED)
+        updated = self._set_status(request, queryset, Application.STATUS_ACCEPTED)
         self.message_user(request, f"{updated} application(s) accepted.")
 
     @action(description="Mark selected as Declined")
     def mark_declined(self, request, queryset):
-        updated = queryset.update(status=Application.STATUS_DECLINED)
+        updated = self._set_status(request, queryset, Application.STATUS_DECLINED)
         self.message_user(request, f"{updated} application(s) declined.")
 
     actions = ["mark_under_review", "mark_accepted", "mark_declined"]

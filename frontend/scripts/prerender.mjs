@@ -65,7 +65,15 @@ const run = async () => {
     for (const re of HEAD_TAGS) out = out.replace(re, "");
     out = out.replace("</head>", `${head}\n</head>`);
     out = out.replace(/<div id="root">[\s\S]*?<\/div><\/div>/, () => `<div id="root" data-prerendered="${route}">${html}</div>`);
-    const file = route === "/" ? indexPath : join(dist, route.slice(1), "index.html");
+    if (route === "/") {
+      writeFileSync(indexPath, out);
+      continue;
+    }
+    // Two copies: dist/<route>.html (served by nginx `$uri.html`, no redirect) and dist/<route>/index.html
+    // (served by `$uri/`, which makes nginx answer 301 to "/<route>/"). Keeping both means an older nginx
+    // config still works; with `$uri.html` first, the canonical URL (no slash) answers 200 directly.
+    writeFileSync(join(dist, `${route.slice(1)}.html`), out);
+    const file = join(dist, route.slice(1), "index.html");
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, out);
   }

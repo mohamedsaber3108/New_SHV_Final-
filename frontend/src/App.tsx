@@ -1,4 +1,5 @@
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, useLayoutEffect, useState, lazy, Suspense } from "react";
+import { firstPass } from "@/lib/hydration";
 import { HelmetProvider } from "react-helmet-async";
 import Layout from "@/components/Layout";
 import PageTransition from "@/components/PageTransition";
@@ -89,13 +90,29 @@ const NotFound = page(() => import("./pages/NotFound"));
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
 
 // Each route gets its own error boundary, so one broken page does not blank the whole site.
-const LazyPage = ({ children }: { children: React.ReactNode }) => (
-  <ErrorBoundary>
-    <Suspense fallback={<PageLoadingSkeleton />}>
-      <PageTransition>{children}</PageTransition>
-    </Suspense>
-  </ErrorBoundary>
-);
+// The page hydrated from pre-rendered HTML skips Suspense (its code is already loaded; see firstPass).
+const LazyPage = ({ children }: { children: React.ReactNode }) => {
+  const [hydrated] = useState(() => import.meta.env.SSR || firstPass.active);
+  return (
+    <ErrorBoundary>
+      {hydrated ? (
+        <PageTransition>{children}</PageTransition>
+      ) : (
+        <Suspense fallback={<PageLoadingSkeleton />}>
+          <PageTransition>{children}</PageTransition>
+        </Suspense>
+      )}
+    </ErrorBoundary>
+  );
+};
+
+/** Ends the first hydration pass once the whole hydrated tree has committed. */
+const EndFirstPass = () => {
+  useLayoutEffect(() => {
+    firstPass.active = false;
+  }, []);
+  return null;
+};
 
 /** Scroll to #anchor after navigation (e.g. /vendors#contact), otherwise to the top of the new page. */
 const ScrollManager = () => {
@@ -197,6 +214,7 @@ export const AppBody = () => (
       <AnimatedRoutes />
     </Layout>
     <CookieBanner />
+    <EndFirstPass />
   </AuthProvider>
 );
 

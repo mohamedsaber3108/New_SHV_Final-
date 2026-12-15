@@ -24,6 +24,8 @@ class ApplicationSerializer(serializers.ModelSerializer):
         child=serializers.ChoiceField(choices=LANGUAGES), required=False, max_length=5
     )
     language = serializers.ChoiceField(choices=["en", "ar"], required=False, write_only=True, default="en")
+    # Dated history for the dashboard timeline. Who changed it is staff-only and not exposed here.
+    status_history = serializers.SerializerMethodField()
     hp = serializers.CharField(required=False, allow_blank=True, write_only=True, default="")
 
     class Meta:
@@ -67,14 +69,18 @@ class ApplicationSerializer(serializers.ModelSerializer):
             "hear_about_us",
             "anything_else",
             "status",
+            "status_history",
             "admin_notes",
             "created_at",
             "updated_at",
         ]
         read_only_fields = [
-            "uuid", "status", "admin_notes", "created_at", "updated_at",
+            "uuid", "status", "status_history", "admin_notes", "created_at", "updated_at",
             "looking_for",  # deprecated, replaced by `offerings`
         ]
+
+    def get_status_history(self, obj):
+        return [{"status": c.status, "changed_at": c.changed_at} for c in obj.status_changes.all()]
 
     def validate_startup_name(self, value):
         if not value.strip():
