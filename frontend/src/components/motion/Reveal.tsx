@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 interface RevealProps {
   children: ReactNode;
@@ -18,7 +18,7 @@ interface RevealProps {
  */
 const Reveal = ({ children, delay = 0, y = 18, className, as = "div" }: RevealProps) => {
   const reduce = useReducedMotion();
-  const Tag = motion[as];
+  const Tag = m[as];
   return (
     <Tag
       className={className}

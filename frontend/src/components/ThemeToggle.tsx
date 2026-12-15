@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
 import { useT } from "@/i18n";
 
@@ -33,7 +33,7 @@ const ThemeToggle = () => {
       className="relative w-9 h-9 rounded-lg glass border border-border flex items-center justify-center hover:border-primary/30 transition-colors duration-200"
       aria-label={theme === "dark" ? t("common.switchToLight") : t("common.switchToDark")}
     >
-      <motion.div
+      <m.div
         key={theme}
         initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
         animate={{ rotate: 0, opacity: 1, scale: 1 }}
@@ -45,7 +45,7 @@ const ThemeToggle = () => {
         ) : (
           <Moon size={16} className="text-primary" />
         )}
-      </motion.div>
+      </m.div>
     </button>
   );
 };

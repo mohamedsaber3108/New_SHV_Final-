@@ -175,5 +175,5 @@ Checks on the merged head: tsc clean; ESLint 0 errors (20 warnings, all pre-exis
 | Real email (SMTP), then turn on `VITE_FEATURE_PASSWORD_RESET` | Owner, then developer |
 | Real legal text, then remove `noindex` from Legal | Owner |
 | Dated status history (backend model and API field) | Developer, backend change, see `guides/DASHBOARD.md` |
-| Framer Motion `LazyMotion` (about 20 kB gzip less JavaScript) | Developer, next pass |
+| Framer Motion `LazyMotion` | Done: 13 kB gzip less JavaScript (PR #6) |
 | Inline critical CSS to bring mobile first paint under 2.5 s | Developer, next pass |

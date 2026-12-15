@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState, useCallback } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useT } from "@/i18n";
 
@@ -37,14 +37,14 @@ const MagneticButton = ({
 
   return (
     <div ref={ref} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
-      <motion.div
+      <m.div
         animate={{ x: offset.x, y: offset.y }}
         transition={{ type: "spring", damping: 15, stiffness: 200 }}
       >
         <Link to={to} className={className}>
           {children}
         </Link>
-      </motion.div>
+      </m.div>
     </div>
   );
 };
@@ -63,9 +63,9 @@ const AnimatedWords = ({ text, reduce }: { text: string; reduce: boolean }) => (
     {text.split(" ").map((word, i) => (
       // The real space between spans keeps the heading text intact for screen readers and copy/paste.
       <Fragment key={i}>
-        <motion.span className="inline-block" custom={i} variants={wordVariants} initial={reduce ? false : "hidden"} animate="visible">
+        <m.span className="inline-block" custom={i} variants={wordVariants} initial={reduce ? false : "hidden"} animate="visible">
           {word}
-        </motion.span>{" "}
+        </m.span>{" "}
       </Fragment>
     ))}
   </>
@@ -87,7 +87,7 @@ const HeroContent = () => {
         <AnimatedWords text={t("home.hero.title")} reduce={reduce} />
       </h1>
 
-      <motion.p
+      <m.p
         className="font-body text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl"
         // Visible from the first paint (it is the page's largest text); only a soft rise.
         initial={reduce ? false : { y: 12 }}
@@ -95,9 +95,9 @@ const HeroContent = () => {
         transition={{ delay: 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         {t("home.hero.sub")}
-      </motion.p>
+      </m.p>
 
-      <motion.div
+      <m.div
         className="flex flex-wrap gap-4"
         initial={reduce ? false : { opacity: 0.4, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -115,9 +115,9 @@ const HeroContent = () => {
         >
           {t("home.hero.ctaVendor")}
         </MagneticButton>
-      </motion.div>
+      </m.div>
 
-      <motion.ul
+      <m.ul
         className="mt-10 flex flex-wrap gap-2"
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -132,7 +132,7 @@ const HeroContent = () => {
             {t(`home.hero.pillars.${k}`)}
           </li>
         ))}
-      </motion.ul>
+      </m.ul>
     </div>
   );
 };

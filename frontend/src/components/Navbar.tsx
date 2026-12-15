@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ChevronDown, Menu, User } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import ShvMark from "./ShvMark";
@@ -74,7 +74,7 @@ const Navbar = () => {
         >
           <ShvMark />
           <span className="font-display text-xl font-bold text-foreground">SHV</span>
-          <motion.span
+          <m.span
             className="hidden overflow-hidden whitespace-nowrap font-display text-sm text-text-secondary lg:inline"
             initial={false}
             animate={{ width: logoHovered ? "auto" : 0, opacity: logoHovered ? 1 : 0 }}
@@ -82,7 +82,7 @@ const Navbar = () => {
             aria-hidden="true"
           >
             tart Hub Ventures
-          </motion.span>
+          </m.span>
         </Link>
 
         {/* Desktop: five sections, a More menu, then Apply and a compact icon group */}
@@ -99,13 +99,10 @@ const Navbar = () => {
                   }`}
                 >
                   {t(item.key)}
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active-line"
-                      className="absolute -bottom-0.5 start-0 h-0.5 w-full rounded-full bg-cyan"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -bottom-0.5 start-0 h-0.5 rounded-full bg-cyan transition-all duration-300 ${active ? "w-full opacity-100" : "w-0 opacity-0"}`}
+                  />
                 </Link>
               </li>
             );
@@ -165,7 +162,7 @@ const Navbar = () => {
               <SheetDescription className="sr-only">{t("nav.main")}</SheetDescription>
               <ul className="mt-4 flex flex-col overflow-y-auto">
                 {[...PRIMARY_NAV, ...MORE_NAV].map((item, i) => (
-                  <motion.li
+                  <m.li
                     key={item.path}
                     initial={{ opacity: 0, x: dir === "rtl" ? -12 : 12 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -183,7 +180,7 @@ const Navbar = () => {
                         {t(item.key)}
                       </Link>
                     </SheetClose>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
               <SheetClose asChild>

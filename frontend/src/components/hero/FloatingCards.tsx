@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { useStats } from "@/services/gateway";
 import { visibleStats } from "./StatsBar";
 
@@ -22,7 +22,7 @@ const FloatingCards = () => {
       {stats.map((stat, i) => {
         const { delay, ...position } = SLOTS[i];
         return (
-          <motion.div
+          <m.div
             key={stat.key}
             className="absolute glass border-glow rounded-xl px-4 py-3 z-20"
             style={position}
@@ -40,7 +40,7 @@ const FloatingCards = () => {
               {stat.suffix}
             </div>
             <div className="font-body text-[11px] text-text-secondary whitespace-nowrap">{stat.label}</div>
-          </motion.div>
+          </m.div>
         );
       })}
     </>

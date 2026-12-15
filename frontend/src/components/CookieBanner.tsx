@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X, Cookie } from "lucide-react";
 import { useT } from "@/i18n";
 
@@ -24,7 +24,7 @@ const CookieBanner = () => {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
+        <m.div
           className="fixed bottom-4 inset-x-4 md:start-auto md:end-6 md:max-w-sm z-50 glass rounded-xl p-4 border-glow"
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -56,7 +56,7 @@ const CookieBanner = () => {
               <X size={14} aria-hidden="true" />
             </button>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -99,3 +99,13 @@ Same method (local `vite preview` of the production build with pre-render, Light
 | Desktop | 98 | 0.6 s | 0.6 s | 100 ms | 0 |
 
 Accessibility 100, best practices 96, SEO 100.
+
+## LazyMotion (2026-12-15)
+
+All motion components now use `m.*` inside one `<LazyMotion features={domAnimation}>` (in `AppProviders`, `src/App.tsx`). The navbar's active line is a CSS transition instead of a `layoutId` animation, because layout animation needs the larger feature set.
+
+| Chunk | Before (gzip) | After (gzip) |
+|---|---|---|
+| `vendor-motion` | 41.3 kB | 28.0 kB |
+
+Lighthouse could not be measured cleanly for this change: the host load average was 13 to 21 on 8 cores from other work. Mobile runs gave 75, 84 and 86 (LCP 2.9 to 3.4 s), in line with the previous numbers. The byte saving is exact.

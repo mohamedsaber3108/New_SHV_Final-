@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useId, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, ArrowRight, Check, ChevronDown, Search,
   Cloud, Wrench, Package, GraduationCap, Handshake, DollarSign,
@@ -157,7 +157,7 @@ const SearchableDropdown = ({ value, onChange, options, placeholder, error, labe
       <div className="mt-1"><FieldError id={errId} error={error} /></div>
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
+          <m.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
             className="absolute z-50 top-full mt-1 w-full glass rounded-lg border border-cyan/10 max-h-56 overflow-hidden">
             <div className="p-2 border-b border-cyan/10">
               <div className="flex items-center gap-2 glass rounded-md px-3 py-1.5">
@@ -173,7 +173,7 @@ const SearchableDropdown = ({ value, onChange, options, placeholder, error, labe
               ))}
               {filtered.length === 0 && <p className="px-4 py-3 font-body text-xs text-text-secondary">{t("apply.s.noResults")}</p>}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -364,7 +364,7 @@ const Confetti = () => {
   return (
     <div className="fixed inset-0 pointer-events-none z-50">
       {particles.map((p) => (
-        <motion.div key={p.id} className="absolute w-2 h-2 rounded-full" style={{ left: `${p.x}%`, top: "-2%", backgroundColor: p.color }}
+        <m.div key={p.id} className="absolute w-2 h-2 rounded-full" style={{ left: `${p.x}%`, top: "-2%", backgroundColor: p.color }}
           initial={{ y: 0, opacity: 1, rotate: 0 }} animate={{ y: "100vh", opacity: 0, rotate: 360 + Math.random() * 360 }} transition={{ duration: p.duration, delay: p.delay, ease: "easeIn" }} />
       ))}
     </div>
@@ -486,11 +486,11 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
     return (
       <div className="min-h-[70vh] flex items-center justify-center" role="status" aria-live="polite">
         {showConfetti && <Confetti />}
-        <motion.div className="text-center max-w-md mx-auto px-6" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}>
-          <motion.div className="w-20 h-20 rounded-full bg-cyan/10 flex items-center justify-center mx-auto mb-6"
+        <m.div className="text-center max-w-md mx-auto px-6" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}>
+          <m.div className="w-20 h-20 rounded-full bg-cyan/10 flex items-center justify-center mx-auto mb-6"
             animate={{ boxShadow: ["0 0 0px hsl(27 87% 54%/0)","0 0 40px hsl(27 87% 54%/0.3)","0 0 0px hsl(27 87% 54%/0)"] }} transition={{ duration: 2, repeat: Infinity }}>
             <Rocket size={32} className="text-cyan" />
-          </motion.div>
+          </m.div>
           <h2 className="font-display font-extrabold text-3xl md:text-4xl text-gradient mb-4">{t("apply.s.doneTitle")}</h2>
           <p className="font-body text-text-secondary mb-2">{t("apply.s.doneThanks")}</p>
           <p className="font-body text-text-secondary">{t("apply.s.doneBody")}</p>
@@ -502,7 +502,7 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
             )}
             <Link to="/cohorts" className="btn-press rounded-lg border border-primary/40 px-6 py-3 font-body text-sm text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("nav.cohorts")}</Link>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     );
   }
@@ -510,10 +510,10 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
   return (
     <div className="py-12" ref={formTop}>
       <div className="container mx-auto px-6 max-w-2xl">
-        <motion.div className="text-center mb-10" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <m.div className="text-center mb-10" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <h2 className="font-display font-extrabold text-3xl md:text-4xl text-gradient mb-2">{t("apply.s.title")}</h2>
           <p className="font-body text-text-secondary text-sm">{t("apply.s.intro")}</p>
-        </motion.div>
+        </m.div>
         <div className="mb-10">
           <div className="flex justify-between mb-3">
             {STEP_KEYS.map((k, i) => (
@@ -523,7 +523,7 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
             <span className="sm:hidden font-mono text-xs text-cyan">{t("apply.s.stepOf", { n: step + 1, name: t(`apply.s.${STEP_KEYS[step]}`) })}</span>
           </div>
           <div className="h-1 rounded-full bg-surface-high overflow-hidden">
-            <motion.div role="progressbar" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step + 1} aria-label={t("apply.s.progress")} className="h-full bg-gradient-to-r from-cyan to-purple rounded-full" animate={{ width: `${((step + 1) / 5) * 100}%` }} transition={{ duration: 0.4 }} />
+            <m.div role="progressbar" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step + 1} aria-label={t("apply.s.progress")} className="h-full bg-gradient-to-r from-cyan to-purple rounded-full" animate={{ width: `${((step + 1) / 5) * 100}%` }} transition={{ duration: 0.4 }} />
           </div>
         </div>
         {/* Honeypot: invisible to people and screen readers. Bots fill it and the server drops the application. */}
@@ -535,27 +535,27 @@ const StartupApplication = ({ initialCohort = "", initialTrack = "" }: { initial
           <span className="sr-only">{t("apply.s.stepOf", { n: step + 1, name: "" })}</span>{t(`apply.s.${STEP_KEYS[step]}`)}
         </h3>
         <AnimatePresence mode="wait">
-          <motion.div key={step} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.3 }}>
+          <m.div key={step} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.3 }}>
             {step === 0 && <Step1 data={data} update={update} errors={errors} />}
             {step === 1 && <Step2 data={data} update={update} errors={errors} />}
             {step === 2 && <Step3 data={data} update={update} errors={errors} />}
             {step === 3 && <Step4 data={data} update={update} errors={errors} />}
             {step === 4 && <Step5 data={data} onEdit={setStep} confirmed={confirmed} setConfirmed={setConfirmed} />}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
         <div className="flex justify-between mt-10">
           {step > 0 ? (
             <button type="button" onClick={back} className="btn-press rounded-lg px-3 py-2 flex items-center gap-2 font-body text-sm text-text-secondary hover:text-foreground transition-colors"><ArrowLeft size={14} className="rtl:-scale-x-100" /> {t("apply.s.back")}</button>
           ) : <div />}
           {step < 4 ? (
-            <motion.button type="button" onClick={next} className="px-6 py-2.5 rounded-lg bg-cyan text-cyan-foreground font-body font-medium text-sm inline-flex items-center gap-2" whileHover={{ boxShadow: "0 0 25px hsl(27 87% 54% / 0.35)" }} whileTap={{ scale: 0.97 }}>
+            <m.button type="button" onClick={next} className="px-6 py-2.5 rounded-lg bg-cyan text-cyan-foreground font-body font-medium text-sm inline-flex items-center gap-2" whileHover={{ boxShadow: "0 0 25px hsl(27 87% 54% / 0.35)" }} whileTap={{ scale: 0.97 }}>
               {t("apply.s.next")} <ArrowRight size={14} className="rtl:-scale-x-100" />
-            </motion.button>
+            </m.button>
           ) : (
-            <motion.button type="button" onClick={submit} disabled={submitting} aria-busy={submitting || undefined} className="px-8 py-3 rounded-lg bg-cyan text-cyan-foreground font-body font-medium text-sm inline-flex items-center gap-2 disabled:opacity-50" whileHover={{ boxShadow: "0 0 30px hsl(27 87% 54% / 0.45)" }} whileTap={{ scale: 0.97 }}>
-              {submitting ? <motion.div className="w-4 h-4 border-2 border-cyan-foreground border-t-transparent rounded-full" animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} /> : <Sparkles size={14} />}
+            <m.button type="button" onClick={submit} disabled={submitting} aria-busy={submitting || undefined} className="px-8 py-3 rounded-lg bg-cyan text-cyan-foreground font-body font-medium text-sm inline-flex items-center gap-2 disabled:opacity-50" whileHover={{ boxShadow: "0 0 30px hsl(27 87% 54% / 0.45)" }} whileTap={{ scale: 0.97 }}>
+              {submitting ? <m.div className="w-4 h-4 border-2 border-cyan-foreground border-t-transparent rounded-full" animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} /> : <Sparkles size={14} />}
               {submitting ? t("apply.s.submitting") : t("apply.s.submit")}
-            </motion.button>
+            </m.button>
           )}
         </div>
         <p className="mt-6 text-center font-body text-xs text-text-secondary">{t("apply.s.draftNote")}</p>

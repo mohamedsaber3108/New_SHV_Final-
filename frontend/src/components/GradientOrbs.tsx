@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface Orb {
   cssColor: string;
@@ -42,7 +42,7 @@ const GradientOrbs = () => {
   return (
     <div className="fixed inset-0 z-[1] pointer-events-none overflow-hidden gradient-orbs-container">
       {orbs.map((orb, i) => (
-        <motion.div
+        <m.div
           key={i}
           className="absolute rounded-full gradient-orb"
           style={{
@@ -80,7 +80,7 @@ const GradientOrbs = () => {
               background: `radial-gradient(circle, ${orb.lightColor}, transparent 70%)`,
             }}
           />
-        </motion.div>
+        </m.div>
       ))}
     </div>
   );
