@@ -95,7 +95,7 @@ Result: axe reports 0 violations on all 114 page loads after the change. Before:
 | # | Finding | Status |
 |---|---|---|
 | H1 | The live site sends no security headers on HTML (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security`, `Permissions-Policy`). `deploy/nginx.conf` in the repo has them, so the server's copy differs. In nginx, an `add_header` inside a `location` block drops the server-level ones. | PENDING (server: steps in `guides/DEPLOY_UPDATE.md`, section "Security headers") |
-| H2 | The API documentation (`/api/docs/`, `/api/redoc/`, `/api/schema/`) is public. | PENDING (decision: keep public or limit to staff) |
+| H2 | The API documentation (`/api/docs/`, `/api/redoc/`, `/api/schema/`) is public. | IMPLEMENTED: `API_DOCS_PUBLIC=False` in backend `.env` (then restart gunicorn) makes them staff-only. Default stays public. |
 | H3 | Served over HTTP/1.1. HTTP/2 would cut connection overhead for the many small chunks. | PENDING (server: add `http2 on;` to the HTTPS server block, see `guides/DEPLOY_UPDATE.md`) |
 | H4 | Assets are served gzip with a one-year immutable cache. | N/A (correct) |
 
