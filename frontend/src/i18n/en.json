@@ -368,7 +368,8 @@
     "title": "SHV portfolio",
     "filter": "Filter by sector",
     "all": "All",
-    "seeAll": "See the full portfolio"
+    "seeAll": "See the full portfolio",
+    "error": "We could not load the portfolio. Check your connection and try again."
   },
   "apply": {
     "seo": {
@@ -754,7 +755,8 @@
         "title": "Portfolio",
         "body": "The strongest startups join the SHV portfolio."
       }
-    }
+    },
+    "error": "We could not load this section. Check your connection and try again."
   },
   "insights": {
     "title": "Insights",
@@ -764,7 +766,9 @@
     "seo": {
       "title": "Insights",
       "description": "Notes from SHV on running global tech programs and implementing them with startups in MENA & Africa."
-    }
+    },
+    "error": "We could not load the articles. Check your connection and try again.",
+    "readMin": "{n} min read"
   },
   "events": {
     "title": "Events",
@@ -775,7 +779,9 @@
     "seo": {
       "title": "Events",
       "description": "SHV events, demo days and workshops in MENA & Africa."
-    }
+    },
+    "error": "We could not load the events. Check your connection and try again.",
+    "addToCalendar": "Add to calendar"
   },
   "invest": {
     "title": "Invest alongside SHV",
@@ -832,7 +838,8 @@
   "notFound": {
     "title": "Page not found",
     "body": "This page does not exist or has moved.",
-    "home": "Go home"
+    "home": "Go home",
+    "explore": "Where to next?"
   },
   "cookies": {
     "body": "We use cookies to keep the site working and to understand how it is used.",

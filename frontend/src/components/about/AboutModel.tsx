@@ -20,7 +20,7 @@ const AboutModel = () => {
       <ol className="mt-10 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
         {STEPS.map((s, i) => (
           <Fragment key={s}>
-            <li className="card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
+            <li className="scroll-rise rounded-2xl border border-border bg-card p-6">
               <span className="font-mono text-xs text-primary">0{i + 1}</span>
               <h3 className="mt-2 font-display text-lg font-semibold text-foreground">{t(`about.model.${s}.title`)}</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-text-secondary">{t(`about.model.${s}.body`)}</p>

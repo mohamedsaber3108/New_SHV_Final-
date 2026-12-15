@@ -1,5 +1,6 @@
 import { Linkedin } from "lucide-react";
 import Section from "@/components/sections/Section";
+import { CardsSkeleton, ErrorState } from "@/components/sections/DataStates";
 import SectionHeader from "@/components/sections/SectionHeader";
 import { useI18n } from "@/i18n";
 import { localized, useTeam } from "@/services/content";
@@ -7,7 +8,24 @@ import { localized, useTeam } from "@/services/content";
 /** Team members published in the admin. Renders nothing until at least one is published. */
 const AboutTeam = () => {
   const { t, lang } = useI18n();
-  const { data: team = [] } = useTeam();
+  const { data: team = [], isLoading, isError, refetch } = useTeam();
+  if (isLoading) {
+    return (
+      <Section>
+        <CardsSkeleton count={4} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" />
+      </Section>
+    );
+  }
+  if (isError) {
+    return (
+      <Section labelledBy="about-team">
+        <SectionHeader title={<span id="about-team">{t("about.team")}</span>} />
+        <div className="mt-8">
+          <ErrorState message={t("about.error")} onRetry={() => void refetch()} />
+        </div>
+      </Section>
+    );
+  }
   if (team.length === 0) return null;
 
   return (
@@ -17,7 +35,7 @@ const AboutTeam = () => {
         {team.map((m) => {
           const name = localized(lang, m.name, m.name_ar);
           return (
-            <li key={m.name} className="flex flex-col card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
+            <li key={m.name} className="flex flex-col scroll-rise rounded-2xl border border-border bg-card p-6">
               {m.photo ? (
                 <img src={m.photo} alt="" className="h-20 w-20 rounded-full object-cover" loading="lazy" />
               ) : (
@@ -31,7 +49,7 @@ const AboutTeam = () => {
                 <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-text-secondary">{localized(lang, m.bio, m.bio_ar)}</p>
               )}
               {m.linkedin && (
-                <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="mt-4 text-text-secondary hover:text-primary">
+                <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[24px] min-w-[24px] self-start rounded text-text-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <Linkedin size={18} aria-label={`${name} LinkedIn`} />
                 </a>
               )}
