@@ -19,7 +19,7 @@ The last line must show the merged commit. Nginx serves the new `frontend/dist` 
 
 `npm run build` now also pre-renders 14 public pages (`scripts/prerender.mjs`) into `dist/<route>/index.html` and writes `dist/spa.html`. If pre-rendering fails, the build prints `[prerender] WARNING` and still produces the normal site, so a deploy never breaks because of it. Always deploy the whole `dist/` folder.
 
-Recommended once (server): make nginx fall back to `spa.html` instead of `index.html`, so unknown paths (sign-in, dashboard, 404) do not download the pre-rendered home HTML first. In `/etc/nginx/sites-available/shv`, in `location /`, change `try_files $uri $uri/ /index.html;` to `try_files $uri $uri/ /spa.html;`, then run `nginx -t && systemctl reload nginx`. The site works without this change too: a small script drops the wrong pre-rendered markup before paint.
+Recommended once (server): make nginx fall back to `spa.html` instead of `index.html`, so unknown paths (sign-in, dashboard, 404) do not download the pre-rendered home HTML first. In `/etc/nginx/sites-available/shv`, in `location /`, change the `try_files` line to `try_files $uri $uri.html $uri/ /spa.html;`. `$uri.html` serves `/gateway` from `dist/gateway.html` with a plain 200 (without it nginx answers 301 to `/gateway/`, which disagrees with the canonical URL), then run `nginx -t && systemctl reload nginx`. The site works without this change too: a small script drops the wrong pre-rendered markup before paint.
 
 ## Change that touches the backend
 
