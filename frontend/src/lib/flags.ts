@@ -2,4 +2,6 @@
 export const flags = {
   /** Phase 2 startup dashboard: programs, activation, milestones, cohort. */
   dashboardV2: import.meta.env.VITE_FEATURE_DASHBOARD_V2 === "true",
+  /** "Continue with Google". Turn on only after GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set in the backend. */
+  googleAuth: import.meta.env.VITE_FEATURE_GOOGLE_AUTH === "true",
 };

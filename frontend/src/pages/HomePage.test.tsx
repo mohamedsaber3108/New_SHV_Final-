@@ -59,7 +59,7 @@ describe("HomePage", () => {
     renderPage(<HomePage />);
     const line = await screen.findByText("Cohort 01 — AI for Customer Operations —", { exact: false });
     expect(line).toHaveTextContent("applications opening soon");
-    expect(screen.getByRole("button", { name: "Join the waitlist" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Join the waitlist" })).toBeInTheDocument();
   });
 
   it("has the three how-it-works steps, vendor band, network band and the games teaser", () => {

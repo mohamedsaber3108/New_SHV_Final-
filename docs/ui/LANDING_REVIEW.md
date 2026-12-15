@@ -31,7 +31,7 @@ Lighthouse 13.7.0, local `vite preview`, same machine for both builds, mobile pr
 | Live `bf1ddec` | 88 to 89 | not run | not run | not run | not run | not run |
 | This change | 87 to 88 | 98 | 100 | 96 | 92 | 0 |
 
-The mobile score is within one point of the live build. The main cost on mobile is the JavaScript bundle before first paint (FCP 2.7 s in both builds), not the new animations.
+The mobile score is within one point of the live build. Correction (later the same day): both of these numbers measured the intro screen as the largest paint, not the page content. See `quality/PERFORMANCE.md`. The main cost on mobile is the JavaScript bundle before first paint (FCP 2.7 s in both builds), not the new animations.
 
 Tests: 110 passed (one new test for the vendor cards, hub labels and hero chips). TypeScript clean. ESLint 0 errors.
 

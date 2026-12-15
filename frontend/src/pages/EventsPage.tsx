@@ -14,7 +14,7 @@ const formatDate = (iso: string, lang: string) =>
 const EventCard = ({ e }: { e: SiteEvent }) => {
   const { t, lang } = useI18n();
   return (
-    <article className="flex h-full flex-col rounded-xl border border-border bg-card p-6">
+    <article className="flex h-full flex-col card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
       <p className="flex items-center gap-2 font-body text-sm text-primary">
         <CalendarDays size={16} aria-hidden="true" /> {formatDate(e.date, lang)}
       </p>

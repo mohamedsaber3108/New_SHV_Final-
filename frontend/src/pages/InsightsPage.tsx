@@ -11,7 +11,7 @@ const formatDate = (iso: string | null, lang: string) =>
 const ArticleCard = ({ a }: { a: Article }) => {
   const { lang } = useI18n();
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card">
+    <article className="flex h-full flex-col overflow-hidden card-lift scroll-rise rounded-2xl border border-border bg-card">
       {a.cover && <img src={a.cover} alt="" className="aspect-[16/9] w-full object-cover" loading="lazy" />}
       <div className="flex flex-1 flex-col p-6">
         <p className="font-mono text-[11px] uppercase tracking-widest text-primary">{a.category}</p>

@@ -7,7 +7,7 @@ import { DEFAULT_SETTINGS, useSiteSettings } from "@/services/content";
 import { useT } from "@/i18n";
 
 const linkClass =
-  "rounded font-body text-sm text-text-secondary transition-colors duration-200 hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "inline-block rounded py-1 font-body text-sm text-text-secondary transition-colors duration-200 hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const JOIN = [
   { key: "footer.joinStartup", path: "/apply?type=startup" },
@@ -20,7 +20,7 @@ const Column = ({ title, items }: { title: string; items: { key: string; path: s
   return (
     <div>
       <h2 className="mb-5 font-display text-sm font-semibold uppercase tracking-widest text-foreground">{title}</h2>
-      <ul className="space-y-3">
+      <ul className="space-y-1.5">
         {items.map((link) => (
           <li key={link.path}>
             <Link to={link.path} className={linkClass}>
@@ -51,6 +51,17 @@ const Footer = () => {
       />
 
       <div className="container mx-auto px-6 py-16">
+        {/* One clear next step on every page. */}
+        <div className="mb-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-border bg-card p-6 md:flex-row md:items-center md:p-8">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-foreground">{t("footer.ctaTitle")}</h2>
+            <p className="mt-1 font-body text-sm text-text-secondary">{t("footer.ctaBody")}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/apply?type=startup" className="btn-press rounded-lg bg-primary px-5 py-2.5 font-body text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">{t("footer.joinStartup")}</Link>
+            <Link to="/vendors#contact" className="btn-press rounded-lg border border-primary/40 px-5 py-2.5 font-body text-sm text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("footer.joinVendor")}</Link>
+          </div>
+        </div>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-5">
             <div className="flex items-center gap-2" dir="ltr">
@@ -63,7 +74,7 @@ const Footer = () => {
                 {social.map(({ href, label, Icon }) => (
                   <li key={label}>
                     <a href={href} aria-label={label} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:text-cyan">
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                       <Icon size={16} aria-hidden="true" />
                     </a>
                   </li>
@@ -85,10 +96,10 @@ const Footer = () => {
             <span className="font-mono text-[10px] uppercase tracking-widest text-text-secondary">{t("footer.built")}</span>
             <div className="flex items-center gap-4">
               <LanguageSwitcher />
-              <Link to="/privacy" className="transition-colors hover:text-cyan">
+              <Link to="/privacy" className="inline-block rounded px-1 py-2 transition-colors hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {t("footer.privacy")}
               </Link>
-              <Link to="/terms" className="transition-colors hover:text-cyan">
+              <Link to="/terms" className="inline-block rounded px-1 py-2 transition-colors hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {t("footer.terms")}
               </Link>
             </div>

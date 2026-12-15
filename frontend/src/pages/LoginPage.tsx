@@ -39,15 +39,14 @@ const LoginPage = () => {
     setTimeout(() => navigate("/dashboard"), 800);
   };
 
-  const handleGoogle = async () => {
-    // Google OAuth: set GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET in backend .env
-    // then redirect to: window.location.href = `${import.meta.env.VITE_API_URL?.replace('/api/v1','')}/accounts/google/login/`;
-    alert("Google OAuth requires GOOGLE_CLIENT_ID configured in the backend .env file.");
+  const handleGoogle = () => {
+    // Backend allauth route. Only reachable when flags.googleAuth is on.
+    window.location.href = `${(import.meta.env.VITE_API_URL ?? "").replace(/\/api\/v1\/?$/, "")}/accounts/google/login/`;
   };
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
-      <SEO title={t("auth.login.title")} description={t("auth.login.sub")} path="/login" />
+      <SEO title={t("auth.login.title")} description={t("auth.login.sub")} path="/login" noindex />
       <div className="flex flex-col bg-surface px-6 md:px-16 py-10">
         <Link to="/" dir="ltr" className="flex items-center gap-2 mb-auto">
           <ShvMark />
@@ -150,7 +149,7 @@ const LoginPage = () => {
 
           <motion.p variants={fadeUp} className="text-center font-body text-sm text-text-secondary">
             {t("auth.login.noAccount")}{" "}
-            <Link to="/signup" className="text-cyan hover:underline">{t("auth.signup.link")}</Link>
+            <Link to="/signup" className="text-cyan underline underline-offset-2 hover:decoration-2">{t("auth.signup.link")}</Link>
           </motion.p>
         </motion.form>
       </div>

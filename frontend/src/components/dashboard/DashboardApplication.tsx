@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FileText, MessageSquare } from "lucide-react";
+import { AlertTriangle, FileText, MessageSquare } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { applicationApi } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -29,20 +30,40 @@ const DashboardApplication = () => {
   const { t, tOr } = useI18n();
   const [app, setApp] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!user) return;
+    setLoading(true);
+    setFailed(false);
     applicationApi.getMine()
       .then(({ data }) => setApp(data.data as Record<string, unknown>))
-      .catch(() => setApp(null))
+      .catch((err: { response?: { status?: number } }) => {
+        // 404 means "no application yet". Anything else is a failure, not an empty state.
+        if (err?.response?.status === 404) setApp(null);
+        else setFailed(true);
+      })
       .finally(() => setLoading(false));
-  }, [user]);
+  }, [user, attempt]);
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <motion.div className="w-8 h-8 border-2 border-cyan border-t-transparent rounded-full"
+      <div className="flex items-center justify-center py-20" role="status" aria-busy="true">
+        <span className="sr-only">{t("common.loading")}</span>
+        <motion.div aria-hidden="true" className="w-8 h-8 border-2 border-cyan border-t-transparent rounded-full"
           animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} />
+      </div>
+    );
+  }
+
+  if (failed) {
+    return (
+      <div className="text-center py-20" role="alert">
+        <AlertTriangle size={40} aria-hidden="true" className="text-destructive mx-auto mb-4" />
+        <h2 className="font-display font-bold text-xl text-foreground mb-2">{t("dash.loadErrorTitle")}</h2>
+        <p className="font-body text-sm text-text-secondary mb-6">{t("dash.loadErrorBody")}</p>
+        <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn-press px-6 py-2.5 rounded-lg border border-primary/40 font-body text-sm text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("common.retry")}</button>
       </div>
     );
   }
@@ -50,10 +71,10 @@ const DashboardApplication = () => {
   if (!app) {
     return (
       <div className="text-center py-20">
-        <FileText size={40} className="text-text-secondary mx-auto mb-4" />
+        <FileText size={40} aria-hidden="true" className="text-text-secondary mx-auto mb-4" />
         <h2 className="font-display font-bold text-xl text-foreground mb-2">{t("dash.noAppTitle")}</h2>
         <p className="font-body text-sm text-text-secondary mb-6">{t("dash.noApp")}</p>
-        <a href="/apply" className="px-6 py-2.5 rounded-lg bg-cyan text-cyan-foreground font-body text-sm font-medium inline-flex items-center gap-2">{t("nav.apply")}</a>
+        <Link to="/apply?type=startup" className="btn-press px-6 py-2.5 rounded-lg bg-cyan text-cyan-foreground font-body text-sm font-medium inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("nav.apply")}</Link>
       </div>
     );
   }

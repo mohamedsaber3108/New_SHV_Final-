@@ -39,7 +39,7 @@ const HowItWorks = ({ title, steps, eyebrow, icons = DEFAULT_ICONS }: HowItWorks
                 >
                   <Icon size={20} />
                 </span>
-                <span className="font-mono text-xs tracking-widest text-primary/70" aria-hidden="true">
+                <span className="font-mono text-xs tracking-widest text-primary" aria-hidden="true">
                   0{i + 1}
                 </span>
               </div>

@@ -35,7 +35,7 @@ const PartnerTypeTable = ({ types, labels }: Props) => (
     </div>
     <ul className="grid gap-4 md:hidden">
       {types.map((p) => (
-        <li key={p.type} className="rounded-xl border border-border bg-card p-5">
+        <li key={p.type} className="card-lift scroll-rise rounded-2xl border border-border bg-card p-5">
           <h3 className="font-display text-lg font-semibold text-primary">{p.type}</h3>
           <dl className="mt-3 space-y-2 font-body text-sm">
             <div>

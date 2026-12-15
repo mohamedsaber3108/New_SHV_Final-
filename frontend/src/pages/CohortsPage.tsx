@@ -42,7 +42,7 @@ const CohortsPage = () => {
           {!isLoading && (tech.length > 0 ? <CohortList cohorts={tech} /> : <p className="font-body text-text-secondary">{t("cohorts.list.empty")}</p>)}
         </div>
         {!anyOpen && (
-          <div className="mt-12 max-w-xl rounded-xl border border-border bg-card p-6">
+          <div className="mt-12 max-w-xl card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
             <h3 className="font-display text-xl font-semibold text-foreground">{t("cohorts.waitlist.title")}</h3>
             <p className="mb-5 mt-2 font-body text-sm text-text-secondary">{t("cohorts.waitlist.body")}</p>
             <WaitlistForm cohort={tech[0]?.id} />
@@ -54,7 +54,7 @@ const CohortsPage = () => {
         <SectionHeader title={<span id="cohorts-selection">{t("cohorts.selection.title")}</span>} />
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {SELECTION.map((k, i) => (
-            <li key={k} className="rounded-xl border border-border bg-card p-5">
+            <li key={k} className="card-lift scroll-rise rounded-2xl border border-border bg-card p-5">
               <span className="font-mono text-xs text-primary">0{i + 1}</span>
               <p className="mt-2 font-display text-lg font-semibold text-foreground">{t(`cohorts.selection.items.${k}`)}</p>
             </li>

@@ -27,7 +27,7 @@ const SolutionsPage = () => {
         <SectionHeader title={<span id="solutions-services">{t("solutions.services.title")}</span>} />
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map(({ icon: Icon, key }) => (
-            <li key={key} className="flex items-start gap-4 rounded-xl border border-border bg-card p-6">
+            <li key={key} className="flex items-start gap-4 card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
               <Icon size={22} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
               <span className="font-body text-foreground">{t(`solutions.services.items.${key}`)}</span>
             </li>

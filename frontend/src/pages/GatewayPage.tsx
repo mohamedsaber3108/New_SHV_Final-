@@ -31,7 +31,7 @@ const GatewayPage = () => {
         <SectionHeader title={<span id="gateway-get">{t("gateway.get.title")}</span>} />
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {GET_ITEMS.map((k) => (
-            <li key={k} className="rounded-xl border border-border bg-card p-6">
+            <li key={k} className="card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
               <h3 className="font-display text-lg font-semibold text-foreground">{t(`gateway.get.${k}.title`)}</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-text-secondary">{t(`gateway.get.${k}.body`)}</p>
             </li>
