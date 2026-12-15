@@ -63,6 +63,13 @@ const Navbar = () => {
         scrolled ? "glass border-b border-cyan/15 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
+      {/* Skip link lives inside the navigation landmark, so it is not content outside a landmark. */}
+      <a
+        href="#main"
+        className="sr-only rounded-lg bg-primary px-4 py-2 font-body text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-2 focus:z-[100] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {t("common.skipToContent")}
+      </a>
       <div className="container mx-auto flex h-16 items-center justify-between gap-4 px-6">
         <Link
           to="/"

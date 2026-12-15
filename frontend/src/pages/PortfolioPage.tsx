@@ -16,40 +16,20 @@ const PortfolioPage = () => {
   const sectors = useMemo(() => [...new Set(companies.map((c) => c.sector).filter(Boolean))].sort(), [companies]);
   const shown = sector ? companies.filter((c) => c.sector === sector) : companies;
 
-  if (isLoading) {
-    return (
-      <div className="container mx-auto min-h-[60vh] px-6 py-24">
-        <CardsSkeleton />
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <div>
-        <SEO page="portfolio" path="/portfolio" />
-        <PageHero eyebrow={t("nav.portfolio")} title={t("portfolio.title")} />
-        <Section>
-          <ErrorState message={t("portfolio.error")} onRetry={() => void refetch()} />
-        </Section>
-      </div>
-    );
-  }
-
-  if (companies.length === 0) {
-    return (
-      <div>
-        <SEO page="portfolio" path="/portfolio" />
-        <PortfolioEmpty variant="page" />
-      </div>
-    );
-  }
-
   return (
     <div>
       <SEO page="portfolio" path="/portfolio" />
       <PageHero eyebrow={t("nav.portfolio")} title={t("portfolio.title")} />
       <Section>
+        {/* The page keeps its h1 while loading, so assistive tech and search always get the page title. */}
+        {isLoading ? (
+          <CardsSkeleton />
+        ) : isError ? (
+          <ErrorState message={t("portfolio.error")} onRetry={() => void refetch()} />
+        ) : companies.length === 0 ? (
+          <PortfolioEmpty variant="page" />
+        ) : (
+          <>
         {sectors.length > 1 && (
           <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label={t("portfolio.filter")}>
             {["", ...sectors].map((s) => (
@@ -68,6 +48,8 @@ const PortfolioPage = () => {
           </div>
         )}
         <PortfolioGrid companies={shown} />
+          </>
+        )}
       </Section>
     </div>
   );
