@@ -2,7 +2,7 @@ import { FileText, MessageSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PanelEmpty, PanelError, PanelLoading, btnPrimary } from "./DashboardStates";
-import StatusTimeline from "./StatusTimeline";
+import StatusTimeline, { type StatusChange } from "./StatusTimeline";
 import { useMyApplication } from "./useMyApplication";
 import { useI18n } from "@/i18n";
 
@@ -51,7 +51,7 @@ const DashboardApplication = () => {
 
       <section aria-labelledby="dash-timeline" className="scroll-rise rounded-2xl border border-border bg-card p-6">
         <h2 id="dash-timeline" className="mb-5 font-display text-base font-semibold text-foreground">{t("dash.timeline.title")}</h2>
-        <StatusTimeline status={status} createdAt={app.created_at as string} updatedAt={app.updated_at as string} />
+        <StatusTimeline status={status} createdAt={app.created_at as string} updatedAt={app.updated_at as string} history={app.status_history as StatusChange[] | undefined} />
       </section>
 
       <Accordion type="multiple" defaultValue={["basics","problem","team","traction"]} className="space-y-3">

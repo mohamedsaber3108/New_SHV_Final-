@@ -75,6 +75,7 @@ class MyApplicationView(APIView):
             Application.objects
             .filter(user=request.user)
             .select_related("user")
+            .prefetch_related("status_changes")
             .order_by("-created_at")
             .first()
         )
@@ -106,6 +107,7 @@ class ApplicationStatusView(APIView):
             )
         serializer = ApplicationStatusUpdateSerializer(application, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
+        application._changed_by = request.user
         serializer.save()
         return Response(
             {

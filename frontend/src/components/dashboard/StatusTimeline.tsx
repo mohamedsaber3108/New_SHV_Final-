@@ -2,10 +2,11 @@ import { Check, Circle, Heart } from "lucide-react";
 import { useI18n } from "@/i18n";
 
 /**
- * Application status timeline. Stages come from the real `status` only.
- * The API stores no per-stage dates, so the only dates shown are `created_at` (on "Submitted")
- * and `updated_at` (as "Last updated", never as the date of a stage).
- * Declined is final: we cannot know how far the application got, so earlier stages are not claimed.
+ * Application status timeline. Stages come from the real `status`.
+ * Dates come from `status_history` (logged by the backend since the history was added). A stage with no
+ * logged date shows no date; "Submitted" falls back to `created_at`. `updated_at` is shown only as
+ * "Last updated", never as the date of a stage.
+ * Declined is final. It shows only the middle stages the history proves were reached.
  */
 const STAGES = ["submitted", "under_review", "interview", "accepted"] as const;
 const DECLINED_STAGES = ["submitted", "declined"] as const;
@@ -17,11 +18,31 @@ const fmt = (iso: string | null | undefined, lang: string) => {
   return d.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { month: "short", day: "numeric", year: "numeric" });
 };
 
-const StatusTimeline = ({ status, createdAt, updatedAt }: { status: string; createdAt?: string | null; updatedAt?: string | null }) => {
+export interface StatusChange {
+  status: string;
+  changed_at: string;
+}
+
+const StatusTimeline = ({
+  status,
+  createdAt,
+  updatedAt,
+  history = [],
+}: {
+  status: string;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  history?: StatusChange[] | null;
+}) => {
   const { t, lang } = useI18n();
-  const stages: readonly string[] = status === "declined" ? DECLINED_STAGES : STAGES;
+  const log = Array.isArray(history) ? history : [];
+  // Latest logged date per stage (a stage can be entered twice if staff moved it back).
+  const dateOf = new Map<string, string>();
+  for (const h of log) if (h && typeof h.status === "string" && h.changed_at) dateOf.set(h.status, h.changed_at);
+  const reached = STAGES.filter((s) => s !== "submitted" && s !== "accepted" && dateOf.has(s));
+  const stages: readonly string[] = status === "declined" ? [DECLINED_STAGES[0], ...reached, DECLINED_STAGES[1]] : STAGES;
   const currentIdx = Math.max(0, stages.indexOf(status));
-  const submitted = fmt(createdAt, lang);
+  const submitted = fmt(dateOf.get("submitted") ?? createdAt, lang);
   const updated = fmt(updatedAt, lang);
 
   return (
@@ -54,6 +75,9 @@ const StatusTimeline = ({ status, createdAt, updatedAt }: { status: string; crea
                   </span>
                 </p>
                 {s === "submitted" && submitted && <p className="font-body text-xs text-text-secondary">{submitted}</p>}
+                {s !== "submitted" && i <= currentIdx && fmt(dateOf.get(s), lang) && (
+                  <p className="font-body text-xs text-text-secondary">{fmt(dateOf.get(s), lang)}</p>
+                )}
                 {current && <p className="mt-0.5 font-body text-xs text-text-secondary">{t(`dash.timeline.hint.${s}`)}</p>}
               </div>
             </li>
