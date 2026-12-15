@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import DashboardOverview from "@/components/dashboard/DashboardOverview";
 import DashboardApplication from "@/components/dashboard/DashboardApplication";
@@ -14,9 +14,9 @@ const DashboardPage = () => {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)]">
+    <div className="flex min-h-[calc(100vh-4rem)] flex-col md:flex-row">
       <DashboardSidebar collapsed={collapsed} setCollapsed={setCollapsed} />
-      <main className="flex-1 p-6 md:p-8 overflow-y-auto">
+      <main id="dashboard-main" className="min-w-0 flex-1 p-4 sm:p-6 md:p-8">
         <Routes>
           <Route index element={<DashboardOverview />} />
           {flags.dashboardV2 && <Route path="programs" element={<DashboardStartup />} />}
@@ -25,6 +25,8 @@ const DashboardPage = () => {
           <Route path="events" element={<DashboardEvents />} />
           <Route path="messages" element={<DashboardMessages />} />
           <Route path="settings" element={<DashboardSettings />} />
+          {/* Unknown dashboard paths go back to the overview instead of an empty panel. */}
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </main>
     </div>

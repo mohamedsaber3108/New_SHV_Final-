@@ -17,6 +17,10 @@ cd /var/www/shv && git fetch -q final main && git checkout -q -B live final/main
 
 The last line must show the merged commit. Nginx serves the new `frontend/dist` at once. No restart is needed.
 
+`npm run build` now also pre-renders 14 public pages (`scripts/prerender.mjs`) into `dist/<route>/index.html` and writes `dist/spa.html`. If pre-rendering fails, the build prints `[prerender] WARNING` and still produces the normal site, so a deploy never breaks because of it. Always deploy the whole `dist/` folder.
+
+Recommended once (server): make nginx fall back to `spa.html` instead of `index.html`, so unknown paths (sign-in, dashboard, 404) do not download the pre-rendered home HTML first. In `/etc/nginx/sites-available/shv`, in `location /`, change `try_files $uri $uri/ /index.html;` to `try_files $uri $uri/ /spa.html;`, then run `nginx -t && systemctl reload nginx`. The site works without this change too: a small script drops the wrong pre-rendered markup before paint.
+
 ## Change that touches the backend
 
 Run as root, after the frontend block above:

@@ -5,7 +5,7 @@ import { localized, type PortfolioCompany } from "@/services/content";
 const CompanyCard = ({ c }: { c: PortfolioCompany }) => {
   const { lang } = useI18n();
   return (
-    <article className="flex h-full flex-col card-lift scroll-rise rounded-2xl border border-border bg-card p-6">
+    <article className="flex h-full flex-col scroll-rise rounded-2xl border border-border bg-card p-6">
       <div className="flex items-start justify-between gap-3">
         {c.logo ? (
           <img src={c.logo} alt="" className="h-11 w-11 rounded-lg object-contain" loading="lazy" />
@@ -21,7 +21,7 @@ const CompanyCard = ({ c }: { c: PortfolioCompany }) => {
       <div className="mt-4 flex items-center justify-between gap-3 font-body text-xs text-text-secondary">
         <span>{[c.sector, c.country].filter(Boolean).join(" · ")}</span>
         {c.website && (
-          <a href={c.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
+          <a href={c.website} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[24px] min-w-[24px] items-center gap-1 rounded text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <span className="sr-only">{c.name}</span>
             <ExternalLink size={14} aria-hidden="true" />
           </a>
@@ -35,7 +35,7 @@ const CompanyCard = ({ c }: { c: PortfolioCompany }) => {
 const PortfolioGrid = ({ companies }: { companies: PortfolioCompany[] }) => (
   <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {companies.map((c) => (
-      <li key={c.name}>
+      <li key={`${c.name}-${c.website}`}>
         <CompanyCard c={c} />
       </li>
     ))}

@@ -28,6 +28,43 @@ Accessibility 100, best practices 96, SEO 100 on both.
 
 Tried and dropped: painting the real headline from `index.html` before the app loads. It did not change the simulated LCP and caused layout shift (CLS 0.29 in one run).
 
+## Build-time pre-render (2026-12-15)
+
+`npm run build` now runs `vite build` and then `scripts/prerender.mjs`. No browser is used; it is Node only.
+
+How it works:
+1. The script builds `src/entry-server.tsx` with `vite build --ssr` into `dist-ssr/` (deleted afterwards).
+2. For each route it calls `render(url)`: `react-dom/server` renders the real app (`StaticRouter`, English, no API calls: queries show their loading state) and react-helmet-async returns that page's `<title>`, description, canonical and Open Graph tags.
+3. It writes the result into the built `index.html` template: `dist/index.html` for `/`, `dist/<route>/index.html` for the others (`/gateway /cohorts /vendors /network /solutions /games /about /portfolio /insights /events /apply /terms /privacy`). The root element carries `data-prerendered="<route>"`.
+4. It always writes `dist/spa.html`, the untouched SPA shell, first. Unknown routes (login, dashboard, 404) use it.
+5. If anything fails, it logs `[prerender] WARNING ...`, leaves the normal SPA output in place, and the build still succeeds. Pages are written only after all routes rendered.
+
+In the browser (`src/main.tsx`):
+- English visitors on a pre-rendered route with no query string: the page chunk is loaded first, then `hydrateRoot` attaches to the existing HTML.
+- Arabic visitors, reduced-motion visitors, other routes, or URLs with a query string: a small script in `index.html` removes the pre-rendered markup before paint, and `createRoot` renders from scratch as before. No flash of English for Arabic readers.
+- While hydrating, `PageTransition` skips its fade-in (`src/lib/hydration.ts`), otherwise it would hide the pre-rendered page.
+
+Pages that wait for API data (portfolio, insights, events) pre-render their empty shell with their own head tags. Their content still appears when the data arrives.
+
+SSR guards added outside the owned files: `components/ThemeToggle.tsx` (starts dark, reads the saved theme after mount; the `light` class on `<html>` is still set before paint by `index.html`), `components/PageTransition.tsx` (no initial fade while hydrating), `components/sections/HomeBands.tsx` (waitlist form placeholder until mounted).
+
+### nginx
+
+`deploy/nginx.conf` already had `try_files $uri $uri/ /index.html`, so `/gateway` was already served from `dist/gateway/index.html` through `$uri/` (an internal redirect, no 301). The only change: the fallback is now `/spa.html` so unknown routes do not receive the pre-rendered home page. The build always writes `spa.html`; deploy the whole `dist/` folder. Not tested against a real nginx (none on the build host); a Node server with the same try_files rules was used.
+
+### Before and after (Lighthouse 12, mobile preset, simulated slow 4G, same static server with gzip, 3 runs; host was busy, so runs vary)
+
+| Run | Before: perf / FCP / LCP / TBT | After: perf / FCP / LCP / TBT |
+|---|---|---|
+| Mobile 1 | 82 / 2.5 s / 3.7 s / 220 ms | 81 / 3.6 s / 3.6 s / 130 ms |
+| Mobile 2 | 69 / 2.5 s / 4.3 s / 510 ms | 83 / 2.7 s / 2.7 s / 360 ms |
+| Mobile 3 | 64 / 2.5 s / 4.4 s / 690 ms | 79 / 3.6 s / 3.6 s / 170 ms |
+| Desktop | 93 / 0.5 s / 1.3 s / 140 ms | 98 / 0.7 s / 0.7 s / 110 ms |
+
+Reading: median mobile LCP 4.3 s to 3.6 s (best run 2.7 s), median score 69 to 81. LCP now equals FCP: the hero paragraph is in the HTML. FCP itself did not improve (the old spinner counted as first paint at 2.5 s); it is bound by the render-blocking stylesheet. CLS went from 0 to 0.036 (headline reflows when the web font arrives); still "good" (under 0.1). An earlier run on a different static server without gzip was much worse, so compare only runs from the same server.
+
+Hydration was checked in Chromium for all 14 routes (English, Arabic, saved light theme): no hydration errors. One known race: if an API response lands before the page boundary finishes hydrating, React re-renders that boundary on the client (output stays correct, one console message).
+
 ## Biggest remaining costs
 
 | Cost | Size (gzip) | Idea |
@@ -38,7 +75,7 @@ Tried and dropped: painting the real headline from `index.html` before the app l
 | `vendor-data` (axios, react-query) | 33 kB | Swap axios for `fetch` in public calls |
 | Google Fonts | 4 files, about 120 kB on first visit | Self-host, subset, preload the two Latin files |
 
-**Highest value next step:** pre-render the public pages to static HTML at build time (for example `vite-plugin-ssg` style or a small Playwright script that saves each route's HTML into `dist`). The hero then paints with the HTML, which fixes mobile LCP and helps crawlers.
+**Next steps:** inline the critical CSS (FCP is now bound by the 15 kB gzip stylesheet plus connection setup on the simulated 4G link) and self-host the fonts (the headline reflows when Space Grotesk arrives, CLS 0.036).
 
 ## How to measure
 
@@ -49,3 +86,16 @@ npx lighthouse http://127.0.0.1:4173/ --only-categories=performance
 ```
 
 Run three times and report the range; mobile scores move by 5 or more between runs.
+
+## Final numbers on the merged `shv/finish` head (2026-12-15)
+
+Same method (local `vite preview` of the production build with pre-render, Lighthouse 13.7.0, 3 mobile runs, 1 desktop). Includes self-hosted fonts and the hydration fix.
+
+| Run | Perf | FCP | LCP | TBT | CLS |
+|---|---|---|---|---|---|
+| Mobile 1 | 87 | 3.1 s | 3.1 s | 90 ms | 0.001 |
+| Mobile 2 | 85 | 2.9 s | 2.9 s | 260 ms | 0.036 |
+| Mobile 3 | 87 | 3.1 s | 3.1 s | 80 ms | 0.001 |
+| Desktop | 98 | 0.6 s | 0.6 s | 100 ms | 0 |
+
+Accessibility 100, best practices 96, SEO 100.

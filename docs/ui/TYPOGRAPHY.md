@@ -18,7 +18,11 @@ Each stack lists the Latin font first and IBM Plex Sans Arabic second (`tailwind
 
 ### Loading
 
-Google Fonts, one stylesheet, `display=swap`, loaded without blocking first paint (`media="print"` then `onload`). The Arabic files have their own `unicode-range`, so English-only visits never download them.
+Self-hosted in `frontend/public/fonts/` (copies of the Google Fonts files, SIL Open Font License), described by `public/fonts/fonts.css`. Subsets: latin, latin-ext, arabic. Inter and Space Grotesk are variable fonts, so one file covers every weight. The two Latin files the first screen needs are preloaded in `index.html`; the stylesheet loads without blocking paint (`media="print"` then `onload`), `font-display: swap`. Each file has a `unicode-range`, so English-only visits never download the Arabic files and Arabic-only text never downloads Latin ones it does not use.
+
+No request goes to Google, so no visitor IP is shared with a third party and no extra connection is opened.
+
+File names are not hashed. If a font file is replaced, give it a new name so browsers do not keep the cached copy (nginx caches `/fonts/` for a year).
 
 ## Scale
 

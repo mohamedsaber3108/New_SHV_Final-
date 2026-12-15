@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-15: Finish pass (`shv/finish`)
+
+Frontend and docs. No migration, no backend change, no new dependency.
+
+- Build-time pre-render of 14 public pages; English visitors hydrate, Arabic and reduced-motion visitors render fresh. Mobile Lighthouse 85 to 87, LCP about 3 s (was about 4.1 s). Hydration error 421 on Home fixed.
+- Self-hosted fonts.
+- Sign-in and sign-up redesign; new password reset page (link hidden until email works).
+- Dashboard: honest status timeline, loading, empty and error states, mobile tabs, accessible settings.
+- Content pages: loading, empty and error states, Insights reading time and JSON-LD, Events calendar file, new 404.
+- Content API failures show errors with retry instead of empty lists.
+- Legal pages `noindex` while placeholder. Arabic apply track names.
+- Docs: `guides/AUTH.md`, `guides/DASHBOARD.md`, `ui/PAGES.md`; updated audit, routes, typography, performance, testing, deploy.
+
 ## 2026-12-14: Site-wide transformation (`shv/transform`)
 
 Frontend only. No migration, no backend change, no new runtime dependency.

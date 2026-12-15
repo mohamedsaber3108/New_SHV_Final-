@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import { AnimatedRoutes } from "@/App";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { contentApi } from "@/services/content";
 import { gatewayApi } from "@/services/gateway";
 import { renderPage } from "@/test/renderPage";
 
@@ -31,6 +32,8 @@ describe("routing", () => {
 
   it("existing routes still resolve", async () => {
     vi.spyOn(gatewayApi, "stats").mockResolvedValue([]);
+    // An empty published list shows the first-cohort note (a failed request now shows an error instead).
+    vi.spyOn(contentApi, "portfolio").mockResolvedValue([]);
     for (const [route, heading] of [
       ["/portfolio", /first cohort is forming/],
       ["/terms", /Terms/],

@@ -368,7 +368,8 @@
     "title": "SHV portfolio",
     "filter": "Filter by sector",
     "all": "All",
-    "seeAll": "See the full portfolio"
+    "seeAll": "See the full portfolio",
+    "error": "We could not load the portfolio. Check your connection and try again."
   },
   "apply": {
     "seo": {
@@ -754,7 +755,8 @@
         "title": "Portfolio",
         "body": "The strongest startups join the SHV portfolio."
       }
-    }
+    },
+    "error": "We could not load this section. Check your connection and try again."
   },
   "insights": {
     "title": "Insights",
@@ -764,7 +766,9 @@
     "seo": {
       "title": "Insights",
       "description": "Notes from SHV on running global tech programs and implementing them with startups in MENA & Africa."
-    }
+    },
+    "error": "We could not load the articles. Check your connection and try again.",
+    "readMin": "{n} min read"
   },
   "events": {
     "title": "Events",
@@ -775,7 +779,9 @@
     "seo": {
       "title": "Events",
       "description": "SHV events, demo days and workshops in MENA & Africa."
-    }
+    },
+    "error": "We could not load the events. Check your connection and try again.",
+    "addToCalendar": "Add to calendar"
   },
   "invest": {
     "title": "Invest alongside SHV",
@@ -792,9 +798,7 @@
     "fullName": "Full name",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "forgot": "Forgot password?",
     "continue": "Continue",
-    "errFields": "Please fill in all fields.",
     "errPassword": "Password must be at least 6 characters.",
     "errTerms": "Please agree to the terms.",
     "agree1": "I agree to the",
@@ -827,12 +831,40 @@
       "other": "Other"
     },
     "orContinue": "or continue with",
-    "google": "Continue with Google"
+    "google": "Continue with Google",
+    "errEmail": "Enter your email address.",
+    "errEmailInvalid": "Enter a valid email address, like name@example.com.",
+    "errPasswordRequired": "Enter your password.",
+    "errName": "Enter your full name.",
+    "passwordHint": "Use at least {min} characters.",
+    "strengthLabel": "Strength",
+    "signingIn": "Signing in…",
+    "signedIn": "Signed in",
+    "creating": "Creating account…",
+    "created": "Account created",
+    "forgot": "Forgot password?",
+    "reset": {
+      "title": "Reset your password",
+      "sub": "Enter your account email. If it exists, we send a reset link.",
+      "newTitle": "Choose a new password",
+      "newSub": "Use the link from your email to set a new password.",
+      "newPassword": "New password",
+      "send": "Send reset link",
+      "save": "Save new password",
+      "back": "Back to sign in",
+      "again": "Ask for a new link",
+      "fail": "Something went wrong. Try again.",
+      "sentTitle": "Check your email",
+      "sentBody": "If an account uses that email, a reset link is on its way.",
+      "doneNewTitle": "Password changed",
+      "doneNewBody": "You can sign in with your new password now."
+    }
   },
   "notFound": {
     "title": "Page not found",
     "body": "This page does not exist or has moved.",
-    "home": "Go home"
+    "home": "Go home",
+    "explore": "Where to next?"
   },
   "cookies": {
     "body": "We use cookies to keep the site working and to understand how it is used.",
@@ -912,7 +944,8 @@
       "dangerBody": "Deleting your account cannot be undone.",
       "delete": "Delete account",
       "confirmDelete": "Yes, delete it",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "deleteFail": "We could not delete the account. Please try again."
     },
     "v2": {
       "empty": "Apply once and your programs and milestones appear here.",
@@ -933,10 +966,33 @@
         "done": "Done",
         "in_progress": "In progress",
         "todo": "To do"
-      }
+      },
+      "errorTitle": "We could not load your dashboard"
     },
     "loadErrorTitle": "We could not load your application",
-    "loadErrorBody": "Check your connection and try again. Nothing was lost."
+    "loadErrorBody": "Check your connection and try again. Nothing was lost.",
+    "navLabel": "Dashboard",
+    "eventsErrorTitle": "We could not load events",
+    "timeline": {
+      "label": "Application progress",
+      "title": "Where your application stands",
+      "current": "current stage",
+      "done": "completed",
+      "upcoming": "not reached yet",
+      "updated": "Last updated {date}",
+      "hint": {
+        "submitted": "We have received your application.",
+        "under_review": "The SHV team is reading your application.",
+        "interview": "The team would like to talk with you. Check your email for next steps.",
+        "accepted": "Congratulations. Welcome to SHV.",
+        "declined": "Thank you for applying. We could not offer you a place this time. You are welcome to apply again later."
+      }
+    },
+    "track": {
+      "gateway": "Gateway",
+      "paid": "Paid",
+      "portfolio": "Portfolio"
+    }
   },
   "error": {
     "title": "Something went wrong",

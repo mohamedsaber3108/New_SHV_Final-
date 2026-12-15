@@ -1,12 +1,12 @@
 # SHV complete discovery and audit
 
-Date: 2026-12-14. Branch: `shv/transform` (from `final/main` at `90cded8`).
+Date: 2026-12-14, updated 2026-12-15. First pass: `shv/transform` (PR #4, deployed as `d1e8849`). Second pass: `shv/finish` (four parallel work streams plus fixes), see section 6.
 
 Status labels used below:
 
 - **IMPLEMENTED**: changed in code on this branch.
 - **TESTED**: covered by an automated test or checked in a real browser run (Playwright, axe, Lighthouse).
-- **DEPLOYED**: live on https://shv.usamif.com. Nothing in this change is deployed until the owner runs the update block in `guides/DEPLOY_UPDATE.md`.
+- **DEPLOYED**: live on https://shv.usamif.com. Everything in sections 3.1 to 3.7 marked IMPLEMENTED went live with `d1e8849` (checked 2026-12-15: new bundle, `sitemap.xml` 200 XML, `og-image.png` 200). Section 6 goes live with the next update.
 - **PENDING**: needs the owner, the server, or a later change.
 - **N/A**: checked and nothing to do.
 
@@ -88,7 +88,7 @@ Result: axe reports 0 violations on all 114 page loads after the change. Before:
 | P3 | The waitlist form pulled the form library (37 kB gzip) into the first Home render. | Loaded after first paint, with a same-size placeholder. | IMPLEMENTED, TESTED |
 | P4 | Route changes waited 0.3 s exit plus 0.5 s entry. | 0.22 s, and none with reduced motion. | IMPLEMENTED |
 | P5 | The old cursor re-scanned the whole page and re-attached listeners on every DOM change. | New cursor uses one set of window listeners and only animates while moving. | IMPLEMENTED |
-| P6 | Mobile Lighthouse performance: the old build scored 88 to 89, but its largest-paint element was the intro screen, which is removed from the page (Lighthouse lists no element for it). The real headline was never measured. The new build scores 76 to 82 with the real hero paragraph as the largest paint (about 4.1 s simulated on slow 4G). Desktop: 96 to 98. | PENDING: the next step is pre-rendering Home to static HTML at build time, see `quality/PERFORMANCE.md`. A quick experiment that painted the headline from `index.html` was tried and dropped: it did not move the simulated paint time and added layout shift. |
+| P6 | (Resolved in section 6 by pre-rendering.) Mobile Lighthouse performance: the old build scored 88 to 89, but its largest-paint element was the intro screen, which is removed from the page (Lighthouse lists no element for it). The real headline was never measured. The new build scores 76 to 82 with the real hero paragraph as the largest paint (about 4.1 s simulated on slow 4G). Desktop: 96 to 98. | PENDING: the next step is pre-rendering Home to static HTML at build time, see `quality/PERFORMANCE.md`. A quick experiment that painted the headline from `index.html` was tried and dropped: it did not move the simulated paint time and added layout shift. |
 
 ### 3.6 Production server
 
@@ -142,3 +142,38 @@ Ranked by value for SHV. None needs new claims.
 | Restore security headers on the server | `guides/DEPLOY_UPDATE.md` |
 | Decide if API docs stay public | Tell the developer |
 | Deploy this change | `guides/DEPLOY_UPDATE.md`, frontend-only block |
+
+## 6. Second pass (`shv/finish`)
+
+Done as four isolated work streams (speed, sign-in pages, dashboard, content pages), merged and then finished and verified together.
+
+| # | Item | Status |
+|---|---|---|
+| F1 | **Pre-rendered public pages.** `npm run build` renders 14 routes to static HTML in Node (no browser), each with its own title, description and canonical. English visitors hydrate it; Arabic and reduced-motion visitors get a fresh render with no flash of English. Failure keeps the normal SPA build. | IMPLEMENTED, TESTED |
+| F2 | **Mobile speed:** Lighthouse mobile 85 to 87 (was 76 to 82), LCP 2.9 to 3.1 s (was 4.0 to 4.3 s), CLS 0.001 to 0.036. Desktop 98. Same machine, local preview, 3 runs. | TESTED |
+| F3 | **Hydration errors:** a Suspense boundary around the Home waitlist form made React throw error 421 on load. Fixed (boundary created after mount); data updates during hydration are delivered as transitions. Every pre-rendered route loaded twice in English and Arabic: 0 hydration errors. | IMPLEMENTED, TESTED |
+| F4 | **Self-hosted fonts** (`public/fonts`, 420 kB on disk, only the subsets a page uses are downloaded). No request to Google. | IMPLEMENTED |
+| F5 | **Sign-in and sign-up redesign:** shared accessible field, inline server errors, show/hide password, real password rule (6 characters, from the backend serializer), 24 px checkbox, brand side panel with no invented content. | IMPLEMENTED, TESTED |
+| F6 | **Password reset page** `/reset-password` (request and confirm, matching the backend link format). The sign-in link to it stays hidden (`VITE_FEATURE_PASSWORD_RESET`) because the server does not send real email yet. | IMPLEMENTED, TESTED |
+| F7 | **Dashboard:** status timeline from the real `status` (no invented dates; declined shown honestly), loading, empty and error states on every panel, mobile tabs, accessible settings forms, delete-account failure no longer reported as success, unknown dashboard paths redirect to the overview. | IMPLEMENTED, TESTED |
+| F8 | **Content pages:** loading, empty and error states (About, Portfolio, Insights, Events), reading time and Article JSON-LD on Insights, upcoming and past split plus "Add to calendar" on Events, on-brand 404. | IMPLEMENTED, TESTED |
+| F9 | **Content API failures now show as errors** instead of empty lists (`services/content.ts`); one retry app-wide. Home falls back to the closing call to action. | IMPLEMENTED, TESTED |
+| F10 | Legal pages are `noindex` and out of the sitemap while their text is a placeholder. | IMPLEMENTED |
+| F11 | Arabic: apply track names translated. Untranslated Latin on Arabic pages is now only brand names (SHV Games, SHV Solutions, SHV Studio, Cohort 01). | IMPLEMENTED, TESTED |
+| F12 | Nested `<main>` on sign-in pages removed (Layout already has one). | IMPLEMENTED |
+
+Checks on the merged head: tsc clean; ESLint 0 errors (20 warnings, all pre-existing patterns in UI primitives and providers); Vitest 25 files, 154 tests passed; build with pre-render wrote 14 pages; crawl of 120 page loads (20 routes x 2 languages x 3 widths): 0 axe violations, 0 overflow, one h1 each.
+
+### Still pending after the second pass
+
+| Item | Who |
+|---|---|
+| Deploy `shv/finish` | Owner (command in `guides/DEPLOY_UPDATE.md`) |
+| nginx: security headers, `http2 on;`, `spa.html` fallback | Server, steps in `guides/DEPLOY_UPDATE.md` |
+| Unpublish the four seeded events, or confirm them | Owner, admin |
+| DNS for shv.usamif.co | Owner, registrar |
+| Real email (SMTP), then turn on `VITE_FEATURE_PASSWORD_RESET` | Owner, then developer |
+| Real legal text, then remove `noindex` from Legal | Owner |
+| Dated status history (backend model and API field) | Developer, backend change, see `guides/DASHBOARD.md` |
+| Framer Motion `LazyMotion` (about 20 kB gzip less JavaScript) | Developer, next pass |
+| Inline critical CSS to bring mobile first paint under 2.5 s | Developer, next pass |

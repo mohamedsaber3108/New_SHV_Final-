@@ -4,10 +4,11 @@ import Reveal from "@/components/motion/Reveal";
 import NetworkHub from "./NetworkHub";
 import { useI18n } from "@/i18n";
 import { useCohorts, type Cohort } from "@/services/gateway";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 // The form library (~37 kB gzip) loads after first paint; the band is below the fold.
 const WaitlistForm = lazy(() => import("@/components/forms/WaitlistForm"));
+const formFallback = <div className="min-h-[13rem] animate-pulse rounded-lg bg-surface-high/40" aria-hidden="true" />;
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 import { CtaLink } from "./PageHero";
@@ -61,6 +62,8 @@ export const CohortBand = () => {
   const { t, tOr } = useI18n();
   const { data: cohorts = [] } = useCohorts();
   const next = nextCohort(cohorts.filter((c) => c.pillar === "tech"));
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   return (
     <Section labelledBy="band-cohorts">
@@ -89,9 +92,16 @@ export const CohortBand = () => {
           ) : (
             <>
               <h3 className="mb-5 font-display text-xl font-semibold text-foreground">{t("home.cohorts.waitlistTitle")}</h3>
-              <Suspense fallback={<div className="min-h-[13rem] animate-pulse rounded-lg bg-surface-high/40" aria-hidden="true" />}>
-                <WaitlistForm cohort={next?.id} />
-              </Suspense>
+              {/* Placeholder until mounted (the pre-rendered HTML has it too). The Suspense boundary is only
+                  created after mount: a boundary in the pre-rendered HTML that updates before it hydrates
+                  makes React throw error #421. */}
+              {mounted ? (
+                <Suspense fallback={formFallback}>
+                  <WaitlistForm cohort={next?.id} />
+                </Suspense>
+              ) : (
+                formFallback
+              )}
             </>
           )}
         </Reveal>

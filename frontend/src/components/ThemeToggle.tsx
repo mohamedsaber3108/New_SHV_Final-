@@ -5,14 +5,17 @@ import { useT } from "@/i18n";
 
 const ThemeToggle = () => {
   const t = useT();
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window !== "undefined") {
-      return (localStorage.getItem("theme") as "dark" | "light") || "dark";
-    }
-    return "dark";
-  });
+  // First render is always "dark" so it matches the pre-rendered HTML; the saved choice is read after mount.
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    if (localStorage.getItem("theme") === "light") setTheme("light");
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     const root = document.documentElement;
     if (theme === "light") {
       root.classList.add("light");
@@ -20,7 +23,7 @@ const ThemeToggle = () => {
       root.classList.remove("light");
     }
     localStorage.setItem("theme", theme);
-  }, [theme]);
+  }, [theme, ready]);
 
   const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 

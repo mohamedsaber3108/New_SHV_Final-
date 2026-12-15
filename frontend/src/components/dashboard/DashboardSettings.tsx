@@ -1,14 +1,28 @@
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
 import { Camera, Save, Trash2, AlertTriangle } from "lucide-react";
 import { userApi } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
-import { useToast } from "@/hooks/use-toast";
 import { useT } from "@/i18n";
+import { btnPrimary, btnOutline } from "./DashboardStates";
+
+type Msg = { kind: "ok" | "error"; text: string } | null;
+
+/** Result line for a form. Shown only after the real API call settles. */
+const Feedback = ({ id, msg }: { id: string; msg: Msg }) => (
+  <p id={id} role={msg?.kind === "error" ? "alert" : "status"} className={`mt-3 min-h-[1.25rem] font-body text-sm ${msg?.kind === "error" ? "text-destructive" : "text-primary"}`}>
+    {msg?.text}
+  </p>
+);
+
+const apiMessage = (err: unknown, fallback: string) =>
+  (err as { response?: { data?: { message?: string } } })?.response?.data?.message || fallback;
+
+const inputCls =
+  "w-full rounded-lg border border-input bg-background px-4 py-2.5 font-body text-sm text-foreground placeholder:text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[invalid=true]:border-destructive";
+const card = "rounded-2xl border border-border bg-card p-6";
 
 const DashboardSettings = () => {
   const { user, signOut, refreshUser } = useAuth();
-  const { toast } = useToast();
   const t = useT();
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -25,6 +39,12 @@ const DashboardSettings = () => {
   const [newPassword, setNewPassword] = useState("");
   const [changingPw, setChangingPw] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [profileMsg, setProfileMsg] = useState<Msg>(null);
+  const [avatarMsg, setAvatarMsg] = useState<Msg>(null);
+  const [pwMsg, setPwMsg] = useState<Msg>(null);
+  const [pwFieldError, setPwFieldError] = useState("");
+  const [deleteMsg, setDeleteMsg] = useState<Msg>(null);
+  const newPwRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -39,20 +59,22 @@ const DashboardSettings = () => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
+    setAvatarMsg(null);
     try {
       await userApi.uploadAvatar(file);
       await refreshUser();
-      toast({ title: t("dash.s.avatarOk") });
+      setAvatarMsg({ kind: "ok", text: t("dash.s.avatarOk") });
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message || t("dash.s.uploadFail");
-      toast({ title: t("dash.s.uploadFail"), description: msg, variant: "destructive" });
+      setAvatarMsg({ kind: "error", text: `${t("dash.s.uploadFail")}. ${apiMessage(err, "")}`.trim() });
     } finally {
+      e.target.value = "";
       setUploading(false);
     }
   };
 
   const saveProfile = async () => {
     setSaving(true);
+    setProfileMsg(null);
     try {
       const [first, ...rest] = fullName.trim().split(" ");
       await userApi.updateMe({
@@ -64,36 +86,42 @@ const DashboardSettings = () => {
         notif_events: notifEvents,
       } as never);
       await refreshUser();
-      toast({ title: t("dash.s.profileOk") });
+      setProfileMsg({ kind: "ok", text: t("dash.s.profileOk") });
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message || t("dash.s.saveFail");
-      toast({ title: t("dash.s.error"), description: msg, variant: "destructive" });
+      setProfileMsg({ kind: "error", text: apiMessage(err, t("dash.s.saveFail")) });
     } finally {
       setSaving(false);
     }
   };
 
   const changePassword = async () => {
-    if (newPassword.length < 6) { toast({ title: t("dash.s.pwShort"), description: t("auth.errPassword"), variant: "destructive" }); return; }
+    setPwMsg(null);
+    if (newPassword.length < 6) {
+      setPwFieldError(`${t("dash.s.pwShort")}. ${t("auth.errPassword")}`);
+      newPwRef.current?.focus();
+      return;
+    }
+    setPwFieldError("");
     setChangingPw(true);
     try {
       await userApi.changePassword(currentPassword, newPassword);
-      toast({ title: t("dash.s.pwOk") });
+      setPwMsg({ kind: "ok", text: t("dash.s.pwOk") });
       setCurrentPassword(""); setNewPassword("");
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message || t("dash.s.pwFail");
-      toast({ title: t("dash.s.error"), description: msg, variant: "destructive" });
+      setPwMsg({ kind: "error", text: apiMessage(err, t("dash.s.pwFail")) });
     } finally {
       setChangingPw(false);
     }
   };
 
   const deleteAccount = async () => {
+    setDeleteMsg(null);
     try {
       await userApi.deleteMe();
       await signOut();
-    } catch {
-      toast({ title: t("dash.s.deleteSentTitle"), description: t("dash.s.deleteSent") });
+    } catch (err: unknown) {
+      // A failed request is a failure: never tell the user the request was sent.
+      setDeleteMsg({ kind: "error", text: apiMessage(err, t("dash.s.deleteFail")) });
     }
     setConfirmDelete(false);
   };
@@ -101,109 +129,106 @@ const DashboardSettings = () => {
   const initials = (user?.full_name || user?.email || "U").slice(0, 2).toUpperCase();
 
   return (
-    <div className="space-y-8 max-w-2xl">
-      <h1 className="font-display font-extrabold text-2xl text-foreground">{t("dash.nav.settings")}</h1>
+    <div className="max-w-2xl space-y-8">
+      <h1 className="font-display text-2xl font-extrabold text-foreground">{t("dash.nav.settings")}</h1>
 
       {/* Profile */}
-      <div className="glass rounded-xl p-6">
-        <h2 className="font-display font-semibold text-foreground mb-4">{t("dash.s.profile")}</h2>
-        <div className="flex items-center gap-5 mb-6">
-          <div className="relative group">
-            {user?.avatar_url ? (
-              <img src={user.avatar_url} alt={t("dash.s.avatar")} className="w-16 h-16 rounded-xl object-cover" />
-            ) : (
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-cyan to-purple flex items-center justify-center">
-                <span className="font-display font-bold text-lg text-cyan-foreground">{initials}</span>
-              </div>
-            )}
-            <button onClick={() => fileRef.current?.click()} aria-label={t("dash.s.changePhoto")}
-              className="absolute inset-0 rounded-xl bg-background/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-              <Camera size={18} className="text-foreground" />
+      <section aria-labelledby="set-profile" className={card}>
+        <h2 id="set-profile" className="mb-4 font-display font-semibold text-foreground">{t("dash.s.profile")}</h2>
+        <div className="mb-6 flex items-center gap-5">
+          {user?.avatar_url ? (
+            <img src={user.avatar_url} alt={t("dash.s.avatar")} className="h-16 w-16 rounded-xl object-cover" />
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-primary" aria-hidden="true">
+              <span className="font-display text-lg font-bold text-primary-foreground">{initials}</span>
+            </div>
+          )}
+          <div>
+            <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} aria-busy={uploading} className={btnOutline}>
+              <Camera size={14} aria-hidden="true" /> {uploading ? t("dash.s.uploading") : t("dash.s.changePhoto")}
             </button>
-            <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={uploadAvatar} />
-          </div>
-          <div>
-            <p className="font-body text-sm text-foreground">{uploading ? t("dash.s.uploading") : t("dash.s.changePhoto")}</p>
-            <p className="font-mono text-[10px] text-text-secondary">{t("dash.s.photoHint")}</p>
+            <p id="set-photo-hint" className="mt-1 font-mono text-[10px] text-text-secondary">{t("dash.s.photoHint")}</p>
+            <input ref={fileRef} type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={uploadAvatar} />
           </div>
         </div>
+        <Feedback id="set-avatar-msg" msg={avatarMsg} />
         <div className="space-y-4">
           <div>
-            <label className="font-body text-sm text-foreground block mb-1.5" htmlFor="settings-name">{t("auth.fullName")}</label>
-            <input id="settings-name" value={fullName} onChange={(e) => setFullName(e.target.value)}
-              className="w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-cyan" />
+            <label className="mb-1.5 block font-body text-sm text-foreground" htmlFor="settings-name">{t("auth.fullName")}</label>
+            <input id="settings-name" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} className={inputCls} />
           </div>
           <div>
-            <label className="font-body text-sm text-foreground block mb-1.5" htmlFor="settings-email">{t("auth.email")}</label>
-            <input id="settings-email" dir="ltr" value={user?.email || ""} disabled
-              className="w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-text-secondary opacity-60 cursor-not-allowed" />
+            <label className="mb-1.5 block font-body text-sm text-foreground" htmlFor="settings-email">{t("auth.email")}</label>
+            <input id="settings-email" dir="ltr" value={user?.email || ""} disabled className={`${inputCls} cursor-not-allowed opacity-60`} />
           </div>
           <div>
-            <label className="font-body text-sm text-foreground block mb-1.5" htmlFor="settings-linkedin">{t("dash.s.linkedin")}</label>
-            <input id="settings-linkedin" dir="ltr" value={linkedinUrl} onChange={(e) => setLinkedinUrl(e.target.value)} placeholder="https://linkedin.com/in/..."
-              className="w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-foreground placeholder:text-text-secondary focus:outline-none focus:ring-1 focus:ring-cyan" />
+            <label className="mb-1.5 block font-body text-sm text-foreground" htmlFor="settings-linkedin">{t("dash.s.linkedin")}</label>
+            <input id="settings-linkedin" dir="ltr" type="url" value={linkedinUrl} onChange={(e) => setLinkedinUrl(e.target.value)} placeholder="https://linkedin.com/in/..." className={inputCls} />
           </div>
         </div>
-        <motion.button onClick={saveProfile} disabled={saving}
-          className="mt-5 px-6 py-2.5 rounded-lg bg-cyan text-cyan-foreground font-body text-sm font-medium inline-flex items-center gap-2 disabled:opacity-50"
-          whileHover={{ boxShadow: "0 0 20px hsl(187 100% 50% / 0.3)" }} whileTap={{ scale: 0.97 }}>
-          <Save size={14} /> {saving ? t("dash.s.saving") : t("dash.s.save")}
-        </motion.button>
-      </div>
 
-      {/* Notifications */}
-      <div className="glass rounded-xl p-6">
-        <h2 className="font-display font-semibold text-foreground mb-4">{t("dash.s.notifications")}</h2>
-        <div className="space-y-4">
+        <h3 className="mb-3 mt-6 font-display text-sm font-semibold text-foreground">{t("dash.s.notifications")}</h3>
+        <div className="space-y-2">
           {[{ label: t("dash.s.notifEmail"), value: notifEmail, set: setNotifEmail },
             { label: t("dash.s.notifUpdates"), value: notifUpdates, set: setNotifUpdates },
             { label: t("dash.s.notifEvents"), value: notifEvents, set: setNotifEvents }].map((n) => (
-            <div key={n.label} className="flex items-center justify-between">
+            <div key={n.label} className="flex min-h-[44px] items-center justify-between gap-3">
               <span className="font-body text-sm text-foreground">{n.label}</span>
-              <button onClick={() => n.set(!n.value)} role="switch" aria-checked={n.value} aria-label={n.label} className={`w-10 h-5 rounded-full transition-colors relative ${n.value ? "bg-cyan" : "bg-surface-high"}`}>
-                <motion.div className="absolute top-0.5 w-4 h-4 rounded-full bg-foreground" animate={{ left: n.value ? 22 : 2 }} transition={{ duration: 0.2 }} />
+              <button type="button" onClick={() => n.set(!n.value)} role="switch" aria-checked={n.value} aria-label={n.label}
+                className={`relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${n.value ? "bg-primary" : "bg-surface-high"}`}>
+                <span aria-hidden="true" className={`absolute top-1 h-4 w-4 rounded-full bg-background transition-[inset-inline-start] motion-reduce:transition-none ${n.value ? "start-6" : "start-1"}`} />
               </button>
             </div>
           ))}
         </div>
-      </div>
+
+        <button type="button" onClick={saveProfile} disabled={saving} aria-busy={saving} aria-describedby="set-profile-msg" className={`${btnPrimary} mt-5 disabled:opacity-50`}>
+          <Save size={14} aria-hidden="true" /> {saving ? t("dash.s.saving") : t("dash.s.save")}
+        </button>
+        <Feedback id="set-profile-msg" msg={profileMsg} />
+      </section>
 
       {/* Change Password */}
-      <div className="glass rounded-xl p-6">
-        <h2 className="font-display font-semibold text-foreground mb-4">{t("dash.s.changePw")}</h2>
-        <div className="space-y-3">
-          <input type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} placeholder={t("dash.s.currentPw")} aria-label={t("dash.s.currentPw")} autoComplete="current-password"
-            className="w-full glass rounded-lg px-4 py-2.5 font-body text-sm text-foreground placeholder:text-text-secondary focus:outline-none focus:ring-1 focus:ring-cyan" />
-          <div className="flex gap-3">
-            <input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder={t("dash.s.newPw")} aria-label={t("dash.s.newPw")} autoComplete="new-password"
-              className="flex-1 glass rounded-lg px-4 py-2.5 font-body text-sm text-foreground placeholder:text-text-secondary focus:outline-none focus:ring-1 focus:ring-cyan" />
-            <motion.button onClick={changePassword} disabled={changingPw}
-              className="px-5 py-2.5 rounded-lg bg-surface-high text-foreground font-body text-sm disabled:opacity-50" whileTap={{ scale: 0.97 }}>
-              {changingPw ? t("dash.s.updating") : t("dash.s.update")}
-            </motion.button>
+      <section aria-labelledby="set-pw" className={card}>
+        <h2 id="set-pw" className="mb-4 font-display font-semibold text-foreground">{t("dash.s.changePw")}</h2>
+        <div className="space-y-4">
+          <div>
+            <label className="mb-1.5 block font-body text-sm text-foreground" htmlFor="settings-current-pw">{t("dash.s.currentPw")}</label>
+            <input id="settings-current-pw" dir="ltr" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} autoComplete="current-password" className={inputCls} />
+          </div>
+          <div>
+            <label className="mb-1.5 block font-body text-sm text-foreground" htmlFor="settings-new-pw">{t("dash.s.newPw")}</label>
+            <input id="settings-new-pw" ref={newPwRef} dir="ltr" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} autoComplete="new-password"
+              aria-invalid={pwFieldError ? true : undefined} aria-describedby={pwFieldError ? "settings-new-pw-err" : undefined} className={inputCls} />
+            {pwFieldError && <p id="settings-new-pw-err" role="alert" className="mt-1.5 font-body text-sm text-destructive">{pwFieldError}</p>}
           </div>
         </div>
-      </div>
+        <button type="button" onClick={changePassword} disabled={changingPw} aria-busy={changingPw} aria-describedby="set-pw-msg" className={`${btnOutline} mt-5 disabled:opacity-50`}>
+          {changingPw ? t("dash.s.updating") : t("dash.s.update")}
+        </button>
+        <Feedback id="set-pw-msg" msg={pwMsg} />
+      </section>
 
       {/* Danger Zone */}
-      <div className="rounded-xl border border-destructive/30 p-6">
-        <div className="flex items-center gap-2 mb-3">
-          <AlertTriangle size={16} className="text-destructive" />
-          <h2 className="font-display font-semibold text-destructive">{t("dash.s.danger")}</h2>
+      <section aria-labelledby="set-danger" className="rounded-2xl border border-destructive/30 p-6">
+        <div className="mb-3 flex items-center gap-2">
+          <AlertTriangle size={16} aria-hidden="true" className="text-destructive" />
+          <h2 id="set-danger" className="font-display font-semibold text-destructive">{t("dash.s.danger")}</h2>
         </div>
-        <p className="font-body text-sm text-text-secondary mb-4">{t("dash.s.dangerBody")}</p>
+        <p className="mb-4 font-body text-sm text-text-secondary">{t("dash.s.dangerBody")}</p>
         {!confirmDelete ? (
-          <button onClick={() => setConfirmDelete(true)}
-            className="px-5 py-2.5 rounded-lg border border-destructive/30 text-destructive font-body text-sm hover:bg-destructive/10 transition-colors">
-            <Trash2 size={14} className="inline me-2" aria-hidden="true" />{t("dash.s.delete")}
+          <button type="button" onClick={() => setConfirmDelete(true)}
+            className="btn-press inline-flex min-h-[44px] items-center rounded-lg border border-destructive/30 px-5 py-2.5 font-body text-sm text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Trash2 size={14} className="me-2" aria-hidden="true" />{t("dash.s.delete")}
           </button>
         ) : (
-          <div className="flex gap-3">
-            <button onClick={deleteAccount} className="px-5 py-2.5 rounded-lg bg-destructive text-destructive-foreground font-body text-sm">{t("dash.s.confirmDelete")}</button>
-            <button onClick={() => setConfirmDelete(false)} className="px-5 py-2.5 rounded-lg bg-surface-high text-foreground font-body text-sm">{t("dash.s.cancel")}</button>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" onClick={deleteAccount} className="btn-press min-h-[44px] rounded-lg bg-destructive px-5 py-2.5 font-body text-sm text-destructive-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("dash.s.confirmDelete")}</button>
+            <button type="button" onClick={() => setConfirmDelete(false)} className="btn-press min-h-[44px] rounded-lg bg-surface-high px-5 py-2.5 font-body text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{t("dash.s.cancel")}</button>
           </div>
         )}
-      </div>
+        <Feedback id="set-delete-msg" msg={deleteMsg} />
+      </section>
     </div>
   );
 };
