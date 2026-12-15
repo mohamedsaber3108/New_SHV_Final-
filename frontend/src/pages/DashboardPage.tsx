@@ -14,9 +14,9 @@ const DashboardPage = () => {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)]">
+    <div className="flex min-h-[calc(100vh-4rem)] flex-col md:flex-row">
       <DashboardSidebar collapsed={collapsed} setCollapsed={setCollapsed} />
-      <main className="flex-1 p-6 md:p-8 overflow-y-auto">
+      <main id="dashboard-main" className="min-w-0 flex-1 p-4 sm:p-6 md:p-8">
         <Routes>
           <Route index element={<DashboardOverview />} />
           {flags.dashboardV2 && <Route path="programs" element={<DashboardStartup />} />}
