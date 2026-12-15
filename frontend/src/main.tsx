@@ -2,7 +2,7 @@ import { startTransition } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { notifyManager } from "@tanstack/react-query";
 import App, { preloadRoute } from "./App.tsx";
-import { boot } from "./lib/hydration";
+import { boot, firstPass } from "./lib/hydration";
 import "./index.css";
 
 const container = document.getElementById("root")!;
@@ -29,6 +29,7 @@ if (canHydrate) {
   preloadRoute(path)
     .catch(() => undefined)
     .then(() => {
+      firstPass.active = true;
       hydrateRoot(container, <App />);
       window.setTimeout(() => {
         boot.hydrating = false;
