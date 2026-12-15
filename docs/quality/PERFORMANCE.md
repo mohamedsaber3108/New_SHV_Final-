@@ -100,6 +100,18 @@ Same method (local `vite preview` of the production build with pre-render, Light
 
 Accessibility 100, best practices 96, SEO 100.
 
+## Inline CSS on pre-rendered pages (2026-12-15)
+
+`scripts/prerender.mjs` puts the app stylesheet inside a `<style>` tag in each pre-rendered page, so the content paints without waiting for the CSS file. `spa.html` (sign-in, dashboard, 404) keeps the normal cached `<link>`. Cost: each pre-rendered HTML is about 23 kB gzip instead of about 2 kB.
+
+Interleaved A/B, same build, same moment, 3 mobile runs each (host load 13 to 21, so absolute numbers are noisy; the comparison is fair):
+
+| Run | Inline: perf / FCP | Link: perf / FCP |
+|---|---|---|
+| 1 | 87 / 3.0 s | 81 / 3.4 s |
+| 2 | 88 / 3.0 s | 73 / 3.4 s |
+| 3 | 76 / 3.4 s | 62 / 3.6 s |
+
 ## LazyMotion (2026-12-15)
 
 All motion components now use `m.*` inside one `<LazyMotion features={domAnimation}>` (in `AppProviders`, `src/App.tsx`). The navbar's active line is a CSS transition instead of a `layoutId` animation, because layout animation needs the larger feature set.

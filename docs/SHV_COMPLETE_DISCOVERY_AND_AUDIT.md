@@ -176,4 +176,4 @@ Checks on the merged head: tsc clean; ESLint 0 errors (20 warnings, all pre-exis
 | Real legal text, then remove `noindex` from Legal | Owner |
 | Dated status history (backend model and API field) | Developer, backend change, see `guides/DASHBOARD.md` |
 | Framer Motion `LazyMotion` | Done: 13 kB gzip less JavaScript (PR #6) |
-| Inline critical CSS to bring mobile first paint under 2.5 s | Developer, next pass |
+| Inline CSS on pre-rendered pages | Done: first paint about 0.3 s sooner in A/B (PR #7) |
