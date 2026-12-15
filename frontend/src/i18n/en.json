@@ -912,7 +912,8 @@
       "dangerBody": "Deleting your account cannot be undone.",
       "delete": "Delete account",
       "confirmDelete": "Yes, delete it",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "deleteFail": "We could not delete the account. Please try again."
     },
     "v2": {
       "empty": "Apply once and your programs and milestones appear here.",
@@ -933,10 +934,33 @@
         "done": "Done",
         "in_progress": "In progress",
         "todo": "To do"
-      }
+      },
+      "errorTitle": "We could not load your dashboard"
     },
     "loadErrorTitle": "We could not load your application",
-    "loadErrorBody": "Check your connection and try again. Nothing was lost."
+    "loadErrorBody": "Check your connection and try again. Nothing was lost.",
+    "navLabel": "Dashboard",
+    "eventsErrorTitle": "We could not load events",
+    "timeline": {
+      "label": "Application progress",
+      "title": "Where your application stands",
+      "current": "current stage",
+      "done": "completed",
+      "upcoming": "not reached yet",
+      "updated": "Last updated {date}",
+      "hint": {
+        "submitted": "We have received your application.",
+        "under_review": "The SHV team is reading your application.",
+        "interview": "The team would like to talk with you. Check your email for next steps.",
+        "accepted": "Congratulations. Welcome to SHV.",
+        "declined": "Thank you for applying. We could not offer you a place this time. You are welcome to apply again later."
+      }
+    },
+    "track": {
+      "gateway": "Gateway",
+      "paid": "Paid",
+      "portfolio": "Portfolio"
+    }
   },
   "error": {
     "title": "Something went wrong",
