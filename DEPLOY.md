@@ -25,7 +25,7 @@ Frontend flags, in `/var/www/shv/frontend/.env`, read at `npm run build`:
 
 This release has **backend changes and 2 migrations** (`events/0003`, `applications/0003`). Both are safe: one changes a default only, the other adds a table and writes one "submitted" row per existing application. No existing data is changed or removed.
 
-**1. Merge the PR** on GitHub: [PR #8](https://github.com/mohamedsaber3108/New_SHV_Final-/pull/8), `shv/overnight` into `main` in `mohamedsaber3108/New_SHV_Final-`. The server deploys from `main` of that repo (git remote `final`, local branch `live`).
+**1. Already done:** [PR #8](https://github.com/mohamedsaber3108/New_SHV_Final-/pull/8) and the audit-fix PR are merged into `main` in `mohamedsaber3108/New_SHV_Final-`. The server deploys from `main` of that repo (git remote `final`, local branch `live`).
 
 **2. SSH in** (or EC2 Instance Connect), then become root:
 
@@ -84,7 +84,31 @@ curl -s -o /dev/null -w "gateway %{http_code}\n" https://shv.usamif.com/gateway;
 
 Expect `gateway 200` (301 means step 6 is not done yet), `{"status": "ok", "db": true}`, and `schema 200` (or 403 if you set `API_DOCS_PUBLIC=False`).
 
-Undo the whole release: `cd /var/www/shv && git checkout -q -B live <previous commit>`, rebuild the frontend (step 4 from `cd frontend`), then `python manage.py migrate applications 0002 && python manage.py migrate events 0002` and restart gunicorn. The backup from step 3 restores data if ever needed.
+## Rollback
+
+Use this if the new release breaks the site. The live version before this release is `30051c9`.
+
+Run as root. First reverse the two migrations while the new code is still checked out (the old code does not know about the status history table):
+
+```
+cd /var/www/shv/backend && source venv/bin/activate && python manage.py migrate --noinput applications 0002 && python manage.py migrate --noinput events 0002
+```
+
+Then put the old code back, rebuild and restart:
+
+```
+cd /var/www/shv && git checkout -q -B live 30051c9 && cd frontend && npm ci --no-audit --no-fund && npm run build && systemctl restart shv-gunicorn && systemctl is-active shv-gunicorn
+```
+
+To roll back the nginx line: restore the `.bak` file from step 6 and run `nginx -t && systemctl reload nginx`.
+
+If data was lost, restore the step 3 backup (this replaces current data):
+
+```
+cd /var/www/shv/backend && source venv/bin/activate && python manage.py loaddata /root/shv-backups/db-YYYY-MM-DD-HHMM.json
+```
+
+Verify: the same command as step 7. After a rollback, `/gateway` answers 301 again (the old build), which is expected.
 
 **Set by hand (unchanged):** AWS security group open only on 80 and 443 (22 for SSH from your IP); DNS for `shv.usamif.co`; SMTP values in backend `.env`.
 

@@ -10,7 +10,9 @@
 - All tap targets are at least 24 px on mobile.
 - `API_DOCS_PUBLIC` switch to make the API docs staff-only.
 
-**Checks on the final head:** frontend tsc clean, ESLint 0 errors, Vitest 25 files / 156 tests passed, build OK with 14 pre-rendered pages; backend 150 tests passed, no missing migrations; crawl of 120 page loads (EN/AR, 1280/768/390): 0 axe violations, 0 page errors, 0 overflow.
+**Checks on the final head:** frontend tsc clean, ESLint 0 errors (20 warnings), Vitest 25 files / 156 tests passed, build OK with 14 pre-rendered pages; backend 150 tests passed, no missing migrations.
+
+**Audit on 2026-12-15 (fresh run on this head):** 34 browser page loads (17 routes x EN/AR, including sign-in, sign-up and reset): 0 axe violations, 0 page errors, 0 overflow, 0 small tap targets at 390 px. The audit found and fixed three real issues (task 28 below). A separate Lighthouse run was not repeated on this head; earlier numbers are in `docs/quality/PERFORMANCE.md`.
 
 **Blocked (needs you):** see "Needs from me". Nothing in the code is blocked.
 
@@ -20,7 +22,7 @@ Updated: 2026-12-15 (overnight run). Live on https://shv.usamif.com: `30051c9` (
 
 Branches: features on `shv/<topic>`, merged into the integration branch `shv/overnight` after build + lint + tests. `shv/overnight` goes to `main` through one PR that the owner merges. Nothing is pushed to `main` directly.
 
-## Overall: 100% of code tasks (27 of 27). Owner items are listed under "Needs from me".
+## Overall: 100% of code tasks (28 of 28). Owner items are listed under "Needs from me".
 
 ## Checklist
 
@@ -60,6 +62,7 @@ Branches: features on `shv/<topic>`, merged into the integration branch `shv/ove
 | 25 | Remaining touch targets under 24 px (lead form checkboxes, "See cohorts" link). Now 0 at 390 px | ✅ |
 | 26 | Switch to hide the API docs: `API_DOCS_PUBLIC=False` makes `/api/docs/`, `/api/redoc/`, `/api/schema/` staff-only (403 for others, tested in a fresh process). Default public | ✅ |
 | 27 | `DEPLOY.md` with the full deploy order (owner request via chat-3) | ✅ |
+| 28 | Independent audit fixes: skip link moved inside the navigation landmark, Portfolio keeps its h1 while loading, scroll-rise no longer fades text (contrast) | ✅ |
 
 ## Needs from me
 
