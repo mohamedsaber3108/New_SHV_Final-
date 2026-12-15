@@ -14,13 +14,13 @@
 
 **Blocked (needs you):** see "Needs from me". Nothing in the code is blocked.
 
-**What you do:** merge the PR, run the deploy commands at the end of this file, then the nginx step.
+**What you do:** merge the PR, then follow `DEPLOY.md` (same commands as the end of this file).
 
 Updated: 2026-12-15 (overnight run). Live on https://shv.usamif.com: `30051c9` (checked: fonts.css 200, pre-rendered pages served).
 
 Branches: features on `shv/<topic>`, merged into the integration branch `shv/overnight` after build + lint + tests. `shv/overnight` goes to `main` through one PR that the owner merges. Nothing is pushed to `main` directly.
 
-## Overall: 100% of code tasks (26 of 26). Owner items are listed under "Needs from me".
+## Overall: 100% of code tasks (27 of 27). Owner items are listed under "Needs from me".
 
 ## Checklist
 
@@ -59,6 +59,7 @@ Branches: features on `shv/<topic>`, merged into the integration branch `shv/ove
 | 24 | Application status history with dates: model + migration `applications/0003` (backfills only the true "submitted" date), admin inline, API `status_history`, dated dashboard timeline. Backend 148 passed, migration rehearsed forward and back on a scratch DB | ✅ |
 | 25 | Remaining touch targets under 24 px (lead form checkboxes, "See cohorts" link). Now 0 at 390 px | ✅ |
 | 26 | Switch to hide the API docs: `API_DOCS_PUBLIC=False` makes `/api/docs/`, `/api/redoc/`, `/api/schema/` staff-only (403 for others, tested in a fresh process). Default public | ✅ |
+| 27 | `DEPLOY.md` with the full deploy order (owner request via chat-3) | ✅ |
 
 ## Needs from me
 
