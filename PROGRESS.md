@@ -22,7 +22,7 @@ Updated: 2026-12-15 (overnight run). Live on https://shv.usamif.com: `30051c9` (
 
 Branches: features on `shv/<topic>`, merged into the integration branch `shv/overnight` after build + lint + tests. `shv/overnight` goes to `main` through one PR that the owner merges. Nothing is pushed to `main` directly.
 
-## Overall: 100% of code tasks (28 of 28). Owner items are listed under "Needs from me".
+## Overall: 100% of code tasks (29 of 29). Owner items are listed under "Needs from me".
 
 ## Checklist
 
@@ -63,6 +63,7 @@ Branches: features on `shv/<topic>`, merged into the integration branch `shv/ove
 | 26 | Switch to hide the API docs: `API_DOCS_PUBLIC=False` makes `/api/docs/`, `/api/redoc/`, `/api/schema/` staff-only (403 for others, tested in a fresh process). Default public | ✅ |
 | 27 | `DEPLOY.md` with the full deploy order (owner request via chat-3) | ✅ |
 | 28 | Independent audit fixes: skip link moved inside the navigation landmark, Portfolio keeps its h1 while loading, scroll-rise no longer fades text (contrast) | ✅ |
+| 29 | Build warning cleanup: `EndFirstPass` uses `useEffect` (no `useLayoutEffect` server warnings); hydration and axe checks rerun clean | ✅ |
 
 ## Needs from me
 

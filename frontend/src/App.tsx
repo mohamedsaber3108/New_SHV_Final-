@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import { firstPass } from "@/lib/hydration";
 import { HelmetProvider } from "react-helmet-async";
 import Layout from "@/components/Layout";
@@ -107,8 +107,10 @@ const LazyPage = ({ children }: { children: React.ReactNode }) => {
 };
 
 /** Ends the first hydration pass once the whole hydrated tree has committed. */
+// useEffect on purpose: useLayoutEffect does nothing during the server render and only adds warnings.
+// Clearing after the first client effect is enough: no user can navigate before effects have run.
 const EndFirstPass = () => {
-  useLayoutEffect(() => {
+  useEffect(() => {
     firstPass.active = false;
   }, []);
   return null;
